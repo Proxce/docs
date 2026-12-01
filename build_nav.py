@@ -669,9 +669,12 @@ def write_index(nav, tabs, root):
                 sections.append((item.get("item"), item.get("groups") or []))
         else:
             sections.append((None, tab.get("groups") or []))
-        # index.mdx is public: list only public groups, so sections behind the
-        # login (Advanced / Scoped APIs) are not advertised to signed-out visitors.
-        sections = [(h, [g for g in gs if g.get(PUBLIC_KEY)]) for h, gs in sections]
+        # index.mdx is public: a group is listed only for its public pages, so
+        # sections behind the login (Advanced / Scoped APIs) are never
+        # advertised. A group that is not public itself but holds public
+        # sub-groups (API Reference) is listed with those pages only.
+        sections = [(h, [(g, public_pages(g)) for g in gs]) for h, gs in sections]
+        sections = [(h, [(g, ps) for g, ps in gs if ps]) for h, gs in sections]
         sections = [(h, gs) for h, gs in sections if gs]
         if not sections:
             continue
@@ -680,9 +683,9 @@ def write_index(nav, tabs, root):
             if heading:
                 out += ["### %s" % heading, ""]
             out.append("<Columns cols={3}>")
-            for grp in groups:
-                n = len(flat_pages(grp["pages"]))
-                first = _first_page(grp["pages"])
+            for grp, shown in groups:
+                n = len(shown)
+                first = shown[0]
                 href = ' href="/%s"' % first if first else ""
                 out.append('  <Card title=%s%s%s>'
                            % (json.dumps(grp["group"]), _card_icon(grp.get("icon")), href))
@@ -691,6 +694,18 @@ def write_index(nav, tabs, root):
             out += ["</Columns>", ""]
     with open(os.path.join(root, INDEX_FILE), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(out).rstrip() + "\n")
+
+
+def public_pages(group, inherited=False):
+    """Pages of a docs.json group that are public (own flag or an ancestor's)."""
+    public = inherited or bool(group.get(PUBLIC_KEY))
+    out = []
+    for page in group.get("pages") or []:
+        if isinstance(page, dict):
+            out.extend(public_pages(page, public))
+        elif public:
+            out.append(page)
+    return out
 
 
 def flat_pages(pages):
