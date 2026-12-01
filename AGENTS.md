@@ -218,16 +218,35 @@ Groups nest (Windows > Windows Login > Windows Login V1); each nested group is a
 directory inside its parent's. Within a group the sidebar shows sub-groups,
 then its own pages, then its Videos group.
 
-**How to / Others.** A group's own pages are never listed loose: `build_nav.py`
-puts pages whose title contains "how to" in a **How to** group and the rest in
-**Others**, at every level, Videos groups included. Every nested group is
-written with `"expanded": false`, so the sidebar opens collapsed and only the
-group holding the current page is open. Mintlify sidebar headers cannot
-collapse, so each menu section gets exactly one header (its own name) and
-everything under it - sub-sections like Windows Login, then How to / Others /
-Videos - is a collapsible group. This holds for every tab, API Reference and
-Changelog included; groups with an explicit `pages` list (those two) or
-`"no_split": true` keep their order and are not split into How to / Others.
+**Sub-groups follow Intercom's collections.** Inside a group, `build_nav.py`
+files each page under the Intercom sub-collection it came from (read from
+`intercom_manifest.json`, `intercom_path`): Windows Login > Admin Guides, User
+Guides, ...; nested where Intercom nests them (Manage Agents > Advanced User
+Sync). The group's own parent collection, title-placed pages and unassigned
+pages sit at the group's root. Three keys in `navigation.json` shape it:
+
+- `collection_labels` (top level): raw Intercom name -> sidebar label, e.g.
+  "Getting Started with Supervisor App" -> "Getting Started". Unlisted names
+  lose the group's name and "Videos"/"Video Tutorials" affixes.
+- `root_collections` (per group): collections whose pages sit at the group's
+  root instead of in a sub-group (Windows Login V1/V2, the Videos groups).
+- `subgroup_order` (per group): label order, nested levels included; labels
+  not listed follow alphabetically.
+
+A new Intercom collection therefore shows up by itself on the next run. Give
+it a label or a place in `subgroup_order` only if the default reads badly.
+Root pages come first, then collection sub-groups, then nested navigation
+groups (V1, V2), then Videos. Every nested group is written with
+`"expanded": false`, so the sidebar opens collapsed and only the group holding
+the current page opens. Mintlify sidebar headers cannot collapse, so each menu
+section gets exactly one header (its own name) and everything under it is a
+collapsible group - API Reference and Changelog included, which keep their
+explicit `pages` order (as does any group with `"no_split": true`).
+
+The DeviceLock "User Guide" and "Platform Configuration" collections belong
+to Android DeviceLock; they were mapped to Windows Login by mistake (their
+names collide with Windows collections). Their 20 pages now live under
+`platforms/android/devicelock/`, with redirects from the old URLs.
 
 Video sidebar labels drop the "- Video Tutorial" suffix (`VIDEO_SUFFIX_RE` in
 `intercom_to_mintlify.py`): the page already sits in a Videos group, and with

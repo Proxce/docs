@@ -44,6 +44,54 @@
     "The Oloid Glossary :: The Oloid Glossary",
     "Oloid Platform Starter :: Oloid Platform Starter"
   ],
+  "$comment_collection_labels": "Sidebar labels for Intercom collections (raw collection name -> label). Unlisted collections use their name with the group's name trimmed. See build_nav.py.",
+  "collection_labels": {
+    "Chrome Vault - Accounts & Settings": "Accounts & Settings",
+    "Chrome Vault - Admin Guides": "Admin Guides",
+    "Chrome Vault - FAQs": "FAQs",
+    "Chrome Vault - Getting Started": "Getting Started",
+    "Chrome Vault - Installation & Configuration": "Installation & Configuration",
+    "Chrome Vault - User Guides": "User Guides",
+    "Chrome Vault- Platform Configuration": "Platform Configuration",
+    "Device Lock - Admin Mode": "Admin Mode",
+    "Device Lock - Admin Settings": "Admin Settings",
+    "Getting Started with Oloid Connect App": "Getting Started",
+    "Getting Started with Oloid Verify App": "Getting Started",
+    "Getting Started with Supervisor App": "Getting Started",
+    "Getting Started with WebKey": "Getting Started",
+    "Getting started on the Oloid Platform": "Getting Started on the Oloid Platform",
+    "Getting started on the Oloid Verify/Connect application": "Getting Started",
+    "Installation and Configuration of Supervisor App": "Installation and Configuration",
+    "Multi Factor Authentication (MFA) Configuration for Windows Login": "MFA Configuration for Windows Login",
+    "Oloid Connect Videos": "Oloid Connect",
+    "Oloid Connect for Passwordless Videos": "Oloid Connect for Passwordless",
+    "Oloid Connect iPhone - Installation and Configuration": "Installation and Configuration",
+    "Oloid Device Lock - Supporting Documents": "Supporting Documents",
+    "Oloid User Portal - Accounts and Settings": "Accounts and Settings",
+    "Oloid User Portal - Badge Management": "Badge Management",
+    "Oloid User Portal - Face Management": "Face Management",
+    "Oloid User Portal - NFC Management": "NFC Management",
+    "Oloid User Portal - PIN Management": "PIN Management",
+    "Oloid User Portal - Password Management": "Password Management",
+    "Oloid User Portal - QR Code Management": "QR Code Management",
+    "Oloid User Portal -Credential Management": "Credential Management",
+    "Oloid Verify - Admin Guides": "Admin Guides",
+    "Oloid Verify - Credential Management": "Credential Management",
+    "Oloid Verify - Installation & Configuration": "Installation & Configuration",
+    "Oloid Verify - User Guides": "User Guides",
+    "Oloid Verify - User Management": "User Management",
+    "Oloid Verify/Connect Videos": "Oloid Verify/Connect",
+    "Oloid Verify: Platform Configuration": "Platform Configuration",
+    "Passwordless Authenticator - Miscellaneous Docs": "Miscellaneous Docs",
+    "Passwordless Authenticator Videos": "Passwordless Authenticator",
+    "System for Cross-Domain Identity Management (SCIM) - Configuration Guide": "SCIM - Configuration Guide",
+    "WebKey Videos": "WebKey",
+    "Windows Login (Healthcare) - Epic Login Workflows": "Epic Login Workflows",
+    "Windows Login (Healthcare) - Overview and Setup": "Overview and Setup",
+    "Windows Login (Healthcare) - Tenant Admin Configuration": "Tenant Admin Configuration",
+    "Windows Login (Healthcare)- Reauthentication and User Switching": "Reauthentication and User Switching",
+    "Windows Login (Healthcare)-Video Tutorials": "Healthcare"
+  },
   "tabs": [
     {
       "tab": "Platforms & Solutions",
@@ -73,10 +121,8 @@
               },
               "collections": [
                 "Passwordless Authenticator :: Oloid Windows Passwordless Authenticator - Windows Login",
-                "Passwordless Authenticator :: Platform Configuration",
                 "Passwordless Authenticator :: Admin Guides- Windows Login",
                 "Passwordless Authenticator :: User Guides - Windows Login",
-                "Passwordless Authenticator :: User Guide",
                 "Passwordless Authenticator :: Windows Login - Supporting Documents",
                 "Passwordless Authenticator :: Windows Login- Presence Detection Guides"
               ],
@@ -102,6 +148,12 @@
                   "collections": [
                     "Passwordless Authenticator :: Windows Login v1.0",
                     "Passwordless Authenticator :: Windows Login v1 - Installation and Deployment"
+                  ],
+                  "root_collections": [
+                    "Windows Login v1.0"
+                  ],
+                  "subgroup_order": [
+                    "Installation and Deployment"
                   ]
                 },
                 {
@@ -124,8 +176,20 @@
                   },
                   "collections": [
                     "Passwordless Authenticator :: Windows Login v2.0"
+                  ],
+                  "root_collections": [
+                    "Windows Login v2.0"
                   ]
                 }
+              ],
+              "subgroup_order": [
+                "Admin Guides",
+                "User Guides",
+                "Presence Detection Guides",
+                "Supporting Documents",
+                "Windows Login V1",
+                "Windows Login V2",
+                "Installation and Deployment"
               ]
             },
             {
@@ -146,6 +210,16 @@
                 "Supervisor App :: Enroll Badge - Supervisor App",
                 "Supervisor App :: Accounts and Settings - Supervisor App",
                 "Supervisor App :: FAQs- Supervisor App"
+              ],
+              "subgroup_order": [
+                "Getting Started",
+                "Installation and Configuration",
+                "User Management",
+                "Credential Management",
+                "Accounts and Settings",
+                "Enroll Badge",
+                "Platform Configuration",
+                "FAQs"
               ]
             },
             {
@@ -181,8 +255,21 @@
                         ]
                       }
                     }
+                  ],
+                  "subgroup_order": [
+                    "Overview and Setup",
+                    "Reauthentication and User Switching",
+                    "Tenant Admin Configuration",
+                    "EPCS"
                   ]
                 }
+              ],
+              "subgroup_order": [
+                "Healthcare",
+                "Overview and Setup",
+                "Reauthentication and User Switching",
+                "Tenant Admin Configuration",
+                "EPCS"
               ]
             },
             {
@@ -195,8 +282,43 @@
                 "Passwordless Authenticator :: Videos- Windows Login (Presence Detection)",
                 "Supervisor App :: Videos-Supervisor App",
                 "Windows Login (Healthcare ) :: Windows Login (Healthcare)-Video Tutorials"
+              ],
+              "subgroup_order": [
+                "Windows Login",
+                "Windows Login (Presence Detection)",
+                "Windows Login 2.0",
+                "Supervisor App",
+                "Healthcare"
               ]
             }
+          ],
+          "subgroup_order": [
+            "Windows Login",
+            "Supervisor App",
+            "Industry Workflows",
+            "Videos",
+            "Admin Guides",
+            "User Guides",
+            "Presence Detection Guides",
+            "Supporting Documents",
+            "Windows Login V1",
+            "Windows Login V2",
+            "Getting Started",
+            "Installation and Configuration",
+            "User Management",
+            "Credential Management",
+            "Accounts and Settings",
+            "Enroll Badge",
+            "Platform Configuration",
+            "FAQs",
+            "Healthcare",
+            "Windows Login (Presence Detection)",
+            "Windows Login 2.0",
+            "Installation and Deployment",
+            "Overview and Setup",
+            "Reauthentication and User Switching",
+            "Tenant Admin Configuration",
+            "EPCS"
           ]
         },
         {
@@ -221,6 +343,10 @@
                 "Passwordless Authenticator :: Oloid iOS Passwordless Authenticator- Oloid Connect",
                 "Passwordless Authenticator :: Admin Guides - Oloid Connect for Passwordless",
                 "Passwordless Authenticator :: User Guides- Oloid Connect for Passwordless"
+              ],
+              "subgroup_order": [
+                "Admin Guides",
+                "User Guides"
               ]
             },
             {
@@ -242,6 +368,9 @@
                     ]
                   }
                 }
+              ],
+              "subgroup_order": [
+                "iOS Vault"
               ]
             },
             {
@@ -257,6 +386,10 @@
               "collections": [
                 "Oloid CloudKey :: Oloid CloudKey - User Guides",
                 "Oloid CloudKey :: Oloid CloudKey- Admin Guides"
+              ],
+              "subgroup_order": [
+                "User Guides",
+                "Admin Guides"
               ]
             },
             {
@@ -288,6 +421,15 @@
                     "Oloid Verify/Connect :: Oloid Verify: Platform Configuration",
                     "Oloid Verify/Connect :: Oloid Verify - User Guides",
                     "Oloid Verify/Connect :: Oloid Verify - User Management"
+                  ],
+                  "subgroup_order": [
+                    "Getting Started",
+                    "Installation & Configuration",
+                    "User Management",
+                    "Credential Management",
+                    "Admin Guides",
+                    "User Guides",
+                    "Platform Configuration"
                   ]
                 },
                 {
@@ -307,8 +449,32 @@
                     "Oloid Verify/Connect :: Oloid Connect: Installation & Configuration",
                     "Oloid Verify/Connect :: Oloid Connect - Credential Management",
                     "Oloid Verify/Connect :: Oloid Connect: Platform Configuration"
+                  ],
+                  "subgroup_order": [
+                    "Getting Started",
+                    "Installation & Configuration",
+                    "Platform Configuration",
+                    "Admin Guides",
+                    "Credential Management",
+                    "Oloid Connect for iPhone",
+                    "Installation and Configuration"
                   ]
                 }
+              ],
+              "subgroup_order": [
+                "Getting Started",
+                "Supporting Documents",
+                "General FAQs",
+                "OLOID Verify — iPad",
+                "OLOID Connect",
+                "Installation & Configuration",
+                "User Management",
+                "Credential Management",
+                "Admin Guides",
+                "User Guides",
+                "Platform Configuration",
+                "Oloid Connect for iPhone",
+                "Installation and Configuration"
               ]
             },
             {
@@ -319,8 +485,37 @@
                 "Oloid Verify/Connect :: Oloid Connect Videos",
                 "Oloid Verify/Connect :: Oloid Verify/Connect Videos",
                 "Passwordless Authenticator :: Oloid Connect for Passwordless Videos"
+              ],
+              "subgroup_order": [
+                "Oloid Connect for Passwordless",
+                "Oloid Connect",
+                "Oloid Verify/Connect"
               ]
             }
+          ],
+          "subgroup_order": [
+            "OLOID Connect for Passwordless",
+            "OLOID Vault",
+            "OLOID CloudKey",
+            "Time Clock",
+            "Videos",
+            "Admin Guides",
+            "User Guides",
+            "iOS Vault",
+            "Getting Started",
+            "Supporting Documents",
+            "General FAQs",
+            "OLOID Verify — iPad",
+            "OLOID Connect",
+            "Oloid Connect for Passwordless",
+            "Oloid Connect",
+            "Oloid Verify/Connect",
+            "Installation & Configuration",
+            "User Management",
+            "Credential Management",
+            "Platform Configuration",
+            "Oloid Connect for iPhone",
+            "Installation and Configuration"
           ]
         },
         {
@@ -345,7 +540,16 @@
                 "Passwordless Authenticator :: Oloid Android Passwordless Authenticator -DeviceLock",
                 "Passwordless Authenticator :: Device Lock - Admin Settings",
                 "Passwordless Authenticator :: Device Lock - Admin Mode",
-                "Passwordless Authenticator :: Oloid Device Lock - Supporting Documents"
+                "Passwordless Authenticator :: Oloid Device Lock - Supporting Documents",
+                "Passwordless Authenticator :: User Guide",
+                "Passwordless Authenticator :: Platform Configuration"
+              ],
+              "subgroup_order": [
+                "Admin Settings",
+                "Platform Configuration",
+                "User Guide",
+                "Supporting Documents",
+                "Admin Mode"
               ]
             },
             {
@@ -367,13 +571,20 @@
                     ]
                   }
                 }
+              ],
+              "subgroup_order": [
+                "Android Vault"
               ]
             },
             {
               "group": "OLOID CloudKey",
               "slug": "cloudkey",
               "icon": "cloud",
-              "pages_from": "platforms/ios/cloudkey"
+              "pages_from": "platforms/ios/cloudkey",
+              "subgroup_order": [
+                "User Guides",
+                "Admin Guides"
+              ]
             },
             {
               "group": "Zebra",
@@ -386,7 +597,10 @@
                 "from": [
                   "*"
                 ]
-              }
+              },
+              "root_collections": [
+                "Oloid Device Lock - Supporting Documents"
+              ]
             },
             {
               "group": "Videos",
@@ -394,8 +608,26 @@
               "icon": "circle-play",
               "collections": [
                 "Passwordless Authenticator :: Videos - Device Lock"
+              ],
+              "root_collections": [
+                "Videos - Device Lock"
               ]
             }
+          ],
+          "subgroup_order": [
+            "Android DeviceLock",
+            "OLOID Vault",
+            "OLOID CloudKey",
+            "Zebra",
+            "Videos",
+            "Admin Settings",
+            "Platform Configuration",
+            "User Guide",
+            "Supporting Documents",
+            "Admin Mode",
+            "Android Vault",
+            "User Guides",
+            "Admin Guides"
           ]
         },
         {
@@ -436,6 +668,12 @@
                 "Passwordless Authenticator :: Using WebKey",
                 "Passwordless Authenticator :: Platform Configuration - WebKey",
                 "Passwordless Authenticator :: Webkey- Supporting Documents"
+              ],
+              "subgroup_order": [
+                "Getting Started",
+                "Platform Configuration",
+                "Using WebKey",
+                "Supporting Documents"
               ]
             },
             {
@@ -464,8 +702,27 @@
                     "Oloid Chrome Vault :: Chrome Vault- Platform Configuration",
                     "Oloid Chrome Vault :: Chrome Vault - Accounts & Settings",
                     "Oloid Chrome Vault :: Chrome Vault - FAQs"
+                  ],
+                  "subgroup_order": [
+                    "Getting Started",
+                    "Installation & Configuration",
+                    "Platform Configuration",
+                    "Accounts & Settings",
+                    "Admin Guides",
+                    "User Guides",
+                    "FAQs"
                   ]
                 }
+              ],
+              "subgroup_order": [
+                "Web Vault (Chrome)",
+                "Getting Started",
+                "Installation & Configuration",
+                "Platform Configuration",
+                "Accounts & Settings",
+                "Admin Guides",
+                "User Guides",
+                "FAQs"
               ]
             },
             {
@@ -475,8 +732,28 @@
               "collections": [
                 "Passwordless Authenticator :: WebKey Videos",
                 "Oloid Chrome Vault :: Chrome Vault - Videos"
+              ],
+              "subgroup_order": [
+                "WebKey",
+                "Chrome Vault"
               ]
             }
+          ],
+          "subgroup_order": [
+            "WebKey",
+            "OLOID Vault",
+            "Videos",
+            "Getting Started",
+            "Platform Configuration",
+            "Using WebKey",
+            "Supporting Documents",
+            "Web Vault (Chrome)",
+            "Chrome Vault",
+            "Installation & Configuration",
+            "Accounts & Settings",
+            "Admin Guides",
+            "User Guides",
+            "FAQs"
           ]
         }
       ]
@@ -507,6 +784,13 @@
           },
           "collections": [
             "Oloid Platform - Enterprise Features :: Azure SSO Setup"
+          ],
+          "subgroup_order": [
+            "SSO Login Configuration",
+            "Create and Manage IDP Provider",
+            "Manage Agents",
+            "Azure SSO Setup",
+            "Advanced User Sync"
           ]
         },
         {
@@ -533,7 +817,10 @@
             "from": [
               "*"
             ]
-          }
+          },
+          "subgroup_order": [
+            "Miscellaneous Docs"
+          ]
         },
         {
           "group": "Epic",
@@ -546,6 +833,9 @@
           },
           "collections": [
             "Windows Login (Healthcare ) :: Windows Login (Healthcare) - Epic Login Workflows"
+          ],
+          "subgroup_order": [
+            "Epic Login Workflows"
           ]
         }
       ]
@@ -607,8 +897,50 @@
                 "Oloid Platform - Enterprise Features :: Manage Agents - Video Tutorials",
                 "Oloid Platform - Enterprise Features :: Oloid Platform Videos",
                 "Insights Dashboard - videos :: Insights Dashboard - videos"
+              ],
+              "root_collections": [
+                "Insights Dashboard - videos"
+              ],
+              "subgroup_order": [
+                "Accounts and Settings",
+                "Create and Manage Users",
+                "Create and Manage Reports",
+                "Create and Manage Groups",
+                "Create and Manage Applications",
+                "Create and Manage Connections",
+                "Create and Manage Shared Passwords",
+                "Create and Manage Consent Documents",
+                "Manage Agents",
+                "Credential Management",
+                "Create and Manage IDP profile"
               ]
             }
+          ],
+          "subgroup_order": [
+            "Getting Started",
+            "Getting Started on the Oloid Platform",
+            "Accounts and Settings",
+            "Create and Manage Applications",
+            "Create and Manage IDP Provider",
+            "Create and Manage Factor Sequence",
+            "Create and Manage Connections",
+            "Create and Manage Groups",
+            "Create and Manage Users",
+            "Create and Manage Shared Credentials",
+            "Create and Manage Consent Documents",
+            "Create and Manage Reports",
+            "Create and Manage Locations",
+            "Create and Manage Endpoints",
+            "Create and Manage Wiegand Access",
+            "Insights Dashboard",
+            "Manage Agents",
+            "Security, Encryption & Compliance",
+            "Videos",
+            "Advanced User Sync",
+            "Data Tables",
+            "Create and Manage Shared Passwords",
+            "Credential Management",
+            "Create and Manage IDP profile"
           ]
         },
         {
@@ -634,8 +966,18 @@
               "icon": "circle-play",
               "collections": [
                 "Supervisor Portal :: Supervisor Portal - Videos"
+              ],
+              "root_collections": [
+                "Supervisor Portal - Videos"
               ]
             }
+          ],
+          "subgroup_order": [
+            "Admin Settings",
+            "Accounts and Settings",
+            "Create & Manage Users",
+            "Create & Manage Shared Credentials",
+            "Videos"
           ]
         },
         {
@@ -664,8 +1006,22 @@
               "icon": "circle-play",
               "collections": [
                 "Oloid User Portal :: Oloid User Portal - Videos"
+              ],
+              "root_collections": [
+                "Oloid User Portal - Videos"
               ]
             }
+          ],
+          "subgroup_order": [
+            "Accounts and Settings",
+            "Credential Management",
+            "Videos",
+            "Face Management",
+            "Badge Management",
+            "PIN Management",
+            "Password Management",
+            "QR Code Management",
+            "NFC Management"
           ]
         }
       ]
@@ -700,6 +1056,9 @@
           "collections": [
             "Supporting Documents :: Supporting Documents",
             "Passwordless Authenticator :: Passwordless Authenticator- Supporting Documents"
+          ],
+          "subgroup_order": [
+            "Passwordless Authenticator"
           ]
         },
         {
@@ -711,6 +1070,10 @@
           "collections": [
             "Supporting Documents :: Supporting Videos",
             "Passwordless Authenticator :: Passwordless Authenticator Videos"
+          ],
+          "subgroup_order": [
+            "Passwordless Authenticator",
+            "Supporting Videos"
           ]
         }
       ]
@@ -1053,6 +1416,18 @@
             "Oloid Workflow :: Security",
             "Oloid Workflow :: Data Protection",
             "Oloid Workflow :: Set up 3rd party Applications"
+          ],
+          "subgroup_order": [
+            "Overview",
+            "Getting Started",
+            "Security",
+            "Data Protection",
+            "On-Prem Application Health",
+            "Accounts",
+            "Set up 3rd party Applications",
+            "Pre-built Flow Templates",
+            "CloudKey",
+            "How-to guides"
           ]
         },
         {
@@ -1072,6 +1447,22 @@
             "Oloid Platform - Enterprise Features :: PingOne MFA - Configuration Guides",
             "Oloid Platform - Enterprise Features :: PingOne MFA - User Guide",
             "Passwordless Authenticator :: Connecting to SSO systems"
+          ],
+          "subgroup_order": [
+            "SSO Login Configuration",
+            "MFA Configuration for Windows Login",
+            "Manage Agents",
+            "Okta SSO Setup",
+            "Auth0 SSO Setup",
+            "PingOne SSO Setup",
+            "Google SSO Setup",
+            "Duo SSO Setup",
+            "Workday SSO Setup",
+            "PingOne MFA - Configuration Guides",
+            "OKTA MFA - Configuration Guides",
+            "PingOne MFA - User Guide",
+            "OKTA MFA - User Guide",
+            "SCIM - Configuration Guide"
           ]
         },
         {
@@ -1084,6 +1475,11 @@
             "Passwordless Authenticator :: Passwordless Authenticator - Miscellaneous Docs",
             "Passwordless Authenticator :: Credential Management",
             "Passwordless Authenticator :: Reporting"
+          ],
+          "subgroup_order": [
+            "Miscellaneous Docs",
+            "Credential Management",
+            "Reporting"
           ]
         },
         {

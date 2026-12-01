@@ -305,48 +305,143 @@ def pages_for(grp, slug_parts, root, prefix=""):
 
 
 # ---------------------------------------------------------------------------
-#  How to / Others
+#  Sub-groups from Intercom collections
 # ---------------------------------------------------------------------------
-#  A group's own pages (the ones in its directory, not in a sub-group) are
-#  split in two collapsed groups: "How to" for pages whose title says
-#  "how to", "Others" for the rest. Groups with an explicit `pages` list
-#  (generated or hand-ordered: API Reference, Changelog) or `"no_split": true`
-#  keep their order untouched. Every nested group is collapsed by default.
+#  A group's own pages (the ones in its directory) are laid out the way
+#  Intercom filed them: one collapsed sub-group per sub-collection, nested
+#  where Intercom nests them (Manage Agents > Advanced User Sync), and the
+#  rest at the group's root. Which collection an article came from is read
+#  from intercom_manifest.json (its `intercom_path`). The rules:
+#
+#  - Root: pages placed by a title rule or with no collection, pages filed in
+#    the group's own parent collection, and pages of any collection listed in
+#    the group's `root_collections`.
+#  - The group's parent collection is the path prefix shared by at least 90%
+#    of its pages (a single shared collection steps up one level, so it can
+#    still be a sub-group). With no shared prefix - a Videos group fed from
+#    several products - each page is grouped by its last collection only.
+#  - Labels: `collection_labels` in navigation.json (raw Intercom name ->
+#    sidebar label), else the name with the group's and product names cut.
+#  - Order: the group's `subgroup_order` (labels), then alphabetical.
+#
+#  Groups with an explicit `pages` list (API Reference, Changelog) or
+#  `"no_split": true` keep their own order. Pages unknown to the manifest
+#  (written in Mintlify, not migrated) sit at the root. Every nested group is
+#  collapsed by default.
 
-HOWTO_LABEL, OTHERS_LABEL = "How to", "Others"
-HOWTO_RE = re.compile(r"(?i)\bhow\s*to\b")
-SPLIT_IDS, VIDEO_IDS = set(), set()
-_TITLES = {}
+MANIFEST_FILE = "intercom_manifest.json"
+ROOT_SHARE = 0.9
+UNASSIGNED = "_Unassigned"
+VIDEO_IDS = set()
+_MANIFEST = {}
 
 
-def page_title(root, page):
-    if page not in _TITLES:
-        title = ""
-        try:
-            with open(os.path.join(root, page + ".mdx"), encoding="utf-8") as fh:
-                head = fh.read(2000)
-            m = re.search(r'^title:\s*"?(.*?)"?\s*$', head, re.M)
-            title = m.group(1) if m else ""
-        except OSError:
-            pass
-        _TITLES[page] = title or page.rsplit("/", 1)[-1].replace("-", " ")
-    return _TITLES[page]
+def manifest_index(root):
+    """{page path without .mdx: (intercom path list, placed by title?)}"""
+    if root in _MANIFEST:
+        return _MANIFEST[root]
+    index = {}
+    path = os.path.join(root, MANIFEST_FILE)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        for art in data.get("articles") or []:
+            rel = (art.get("file") or "").replace("\\", "/")
+            if not rel.endswith(".mdx"):
+                continue
+            parts = [p.strip() for p in (art.get("intercom_path") or "").split(" / ") if p.strip()]
+            if parts == [UNASSIGNED]:
+                parts = []
+            index[rel[:-4]] = (parts, art.get("placed_by") == "title")
+    _MANIFEST[root] = index
+    return index
 
 
-def split_howto(pages, root, public):
-    howto = [p for p in pages if HOWTO_RE.search(page_title(root, p))]
-    rest = [p for p in pages if p not in howto]
-    out = []
-    for label, icon, items in ((HOWTO_LABEL, "list-check", howto),
-                               (OTHERS_LABEL, "folder-open", rest)):
-        if not items:
+def _squash(text):
+    return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
+
+
+def clean_label(raw, group_label, labels):
+    """Sidebar label for an Intercom collection name."""
+    if raw in labels:
+        return labels[raw]
+    text = re.sub(r"\s+", " ", raw).strip()
+    for name in (group_label, "Video Tutorials", "Videos", "Video"):
+        if not name:
             continue
-        g = {"group": label, "icon": icon, "expanded": False, "pages": items}
-        if public:
-            g[PUBLIC_KEY] = True
-        SPLIT_IDS.add(id(g))
-        out.append(g)
-    return out
+        esc = re.escape(name)
+        text = re.sub(r"(?i)^\s*%s\s*[-–:]\s*" % esc, "", text)
+        text = re.sub(r"(?i)\s*[-–:]\s*%s\s*$" % esc, "", text)
+    return text.strip(" -:") or raw
+
+
+def _majority_prefix(paths):
+    n = len(paths)
+    for k in range(max(len(p) for p in paths), 0, -1):
+        counts = {}
+        for p in paths:
+            if len(p) >= k:
+                counts[tuple(p[:k])] = counts.get(tuple(p[:k]), 0) + 1
+        if counts:
+            best, hits = max(counts.items(), key=lambda kv: kv[1])
+            if hits >= ROOT_SHARE * n:
+                return list(best)
+    return []
+
+
+def collection_groups(grp, pages, root, public, labels):
+    """(root pages, [sub-group entries]) for one group's own pages."""
+    index = manifest_index(root)
+    roots = set(grp.get("root_collections") or [])
+    label = grp.get("group") or ""
+    loose, items = [], []
+    for page in pages:
+        parts, by_title = index.get(page, ([], False))
+        if by_title or not parts or parts[-1] in roots:
+            loose.append(page)
+        else:
+            items.append((page, parts))
+
+    base = _majority_prefix([p for _, p in items]) if items else []
+    if items and all(p == base for _, p in items):
+        base = base[:-1]                    # one shared collection: keep it a sub-group
+
+    tree = {"kids": {}, "pages": []}
+    for page, parts in items:
+        if base and parts[:len(base)] == base:
+            rel = parts[len(base):]
+        else:
+            rel = parts[-1:]
+        if not rel:
+            loose.append(page)
+            continue
+        node = tree
+        for seg in rel:
+            node = node["kids"].setdefault(seg, {"kids": {}, "pages": []})
+        node["pages"].append(page)
+
+    # a top-level sub-group named like the group itself is the group's root
+    for raw in list(tree["kids"]):
+        if _squash(clean_label(raw, label, labels)) == _squash(label):
+            node = tree["kids"].pop(raw)
+            loose.extend(node["pages"])
+            tree["kids"].update(node["kids"])
+
+    order = {name: i for i, name in enumerate(grp.get("subgroup_order") or [])}
+
+    def build(node, depth):
+        out = []
+        for raw, kid in node["kids"].items():
+            name = clean_label(raw, label, labels)
+            entry = {"group": name, "expanded": False,
+                     "pages": sorted(kid["pages"]) + build(kid, depth + 1)}
+            if public:
+                entry[PUBLIC_KEY] = True
+            out.append(entry)
+        out.sort(key=lambda e: (order.get(e["group"], len(order)), e["group"].lower()))
+        return out
+
+    return sorted(loose), build(tree, 0)
 
 
 def collapse_nested(groups, depth=0):
@@ -394,10 +489,13 @@ def build_tabs(nav, root, report):
             for v in videos:
                 VIDEO_IDS.add(id(v))
             others = [c for c in children if c not in videos]
-            own = pages
             if grp.get("pages") is None and not grp.get("no_split"):
-                own = split_howto(pages, root, is_public)
-            entry = {"group": grp.get("group"), "pages": others + own + videos}
+                loose, subs = collection_groups(grp, pages, root, is_public,
+                                                nav.get("collection_labels") or {})
+                listed = loose + subs + others + videos
+            else:
+                listed = others + pages + videos
+            entry = {"group": grp.get("group"), "pages": listed}
             if grp.get("icon"):
                 entry["icon"] = grp["icon"]
             if grp.get("tag"):
