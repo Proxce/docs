@@ -2826,10 +2826,6 @@ def seo_frontmatter(head, rel, body, crumbs, base_url):
     url = "%s/%s" % (base_url.rstrip("/"), rel[:-4] if rel.endswith(".mdx") else rel)
     kept += [
         '"canonical": %s' % json.dumps(url),
-        '"og:title": %s' % json.dumps(title),
-        '"og:description": %s' % json.dumps(desc),
-        '"twitter:title": %s' % json.dumps(title),
-        '"twitter:description": %s' % json.dumps(desc),
     ]
     if rel.startswith("drafts/"):
         kept.append("boost: %s" % BOOST_DRAFTS)
@@ -3071,9 +3067,9 @@ def prune_stale(root, written, nav_dirs, build_nav):
 # --------------------------------------------------------------------------
 
 MANIFEST_FILE = "intercom_manifest.json"
-#: Where the docs are served, for `mintlify_url`. The deployment's default
-#: domain until the custom one is added; override with --docs-url.
-DOCS_BASE_URL = "https://oloid-999c42b2.mintlify.app"
+#: Where the docs are served, for `mintlify_url` and the `canonical` tag.
+#: The custom domain; override with --docs-url.
+DOCS_BASE_URL = "https://docs.oloid-demo.com"
 
 
 def _iso(epoch):
