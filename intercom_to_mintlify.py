@@ -2823,14 +2823,12 @@ def seo_frontmatter(head, rel, body, crumbs, base_url):
             kept.append(DERIVED_KEYWORDS_MARK)
             kept += ["  - %s" % json.dumps(k) for k in derived]
 
-    url = "%s/%s" % (base_url.rstrip("/"), rel[:-4] if rel.endswith(".mdx") else rel)
-    kept += [
-        '"canonical": %s' % json.dumps(url),
-        '"og:title": %s' % json.dumps(title),
-        '"og:description": %s' % json.dumps(desc),
-        '"twitter:title": %s' % json.dumps(title),
-        '"twitter:description": %s' % json.dumps(desc),
-    ]
+    # Canonical on public pages only: drafts are hidden or behind the login.
+    # og:/twitter: tags are not written (SEO_KEYS still strips old ones);
+    # Mintlify derives social previews from title and description itself.
+    if not rel.startswith("drafts/"):
+        url = "%s/%s" % (base_url.rstrip("/"), rel[:-4] if rel.endswith(".mdx") else rel)
+        kept.append('"canonical": %s' % json.dumps(url))
     if rel.startswith("drafts/"):
         kept.append("boost: %s" % BOOST_DRAFTS)
     elif "/%s/" % VIDEOS_DIR in "/%s" % rel:
@@ -3071,9 +3069,10 @@ def prune_stale(root, written, nav_dirs, build_nav):
 # --------------------------------------------------------------------------
 
 MANIFEST_FILE = "intercom_manifest.json"
-#: Where the docs are served, for `mintlify_url`. The deployment's default
-#: domain until the custom one is added; override with --docs-url.
-DOCS_BASE_URL = "https://oloid-999c42b2.mintlify.app"
+#: The main docs site: canonical tags and the manifest's `mintlify_url`.
+#: Override with --docs-url. zudoku_changelog.py, zudoku_api.py and
+#: build_nav.py use build_nav.SITE_URL - keep the two equal.
+DOCS_BASE_URL = "https://docs.oloid-demo.com"
 
 
 def _iso(epoch):

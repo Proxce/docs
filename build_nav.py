@@ -31,6 +31,11 @@ import unicodedata
 NAV_FILE = "navigation.json"
 DOCS_FILE = "docs.json"
 
+# The main docs site. Canonical tags on public pages point here; zudoku_changelog.py
+# and zudoku_api.py import it, and intercom_to_mintlify.py's DOCS_BASE_URL must
+# match it.
+SITE_URL = "https://docs.oloid-demo.com"
+
 # Directories that never hold documentation pages.
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "images", "logo",
              "output", "auth", ".claude", ".github",
@@ -245,6 +250,8 @@ def write_placeholders(nav, root, dry_run=False):
             fh.write("description: %s\n" % json.dumps(
                 "Articles for %s are on the way." % name))
             fh.write('icon: "hourglass-half"\n')
+            fh.write("canonical: %s\n" % json.dumps(
+                "%s/%s" % (SITE_URL, os.path.relpath(target, root).replace(os.sep, "/")[:-4])))
             fh.write("---\n\n")
             fh.write("{/* %s build_nav.py wrote it because the group has no pages; "
                      "it is deleted automatically once articles land here. */}\n\n"
@@ -653,6 +660,7 @@ def write_index(nav, tabs, root):
     out = ["---",
            "title: %s" % json.dumps(LANDING_TITLE),
            "description: %s" % json.dumps("Every OLOID guide and help article, by product"),
+           "canonical: %s" % json.dumps(SITE_URL + "/"),
            "public: true",
            "---",
            "",

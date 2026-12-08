@@ -77,16 +77,21 @@ Rules the run applies:
   it is kept.
 - **SEO fields are hidden in the frontmatter.** The polish (so every
   `--migrate` and `--polish`) rewrites each generated page's frontmatter with
-  `keywords`, `canonical`, `og:title`/`og:description`,
-  `twitter:title`/`twitter:description`, `boost` (0.7 for Videos, 0.5 for the
-  Drafts tab) and the custom fields `section`, `product`, `subsection`. None
+  `keywords`, `canonical`, `boost` (0.7 for Videos, 0.5 for the Drafts tab)
+  and the custom fields `section`, `product`, `subsection`. No `og:` or
+  `twitter:` keys are written (old ones are stripped); Mintlify builds social
+  previews from `title` and `description`. None
   of it renders; Mintlify emits it as meta tags and indexes `keywords` in
   search. Intercom's own keywords come first; the ones below the
   `# derived by intercom_to_mintlify.py` comment (short title, section path,
   H2/H3 headings, synonyms from `SYNONYMS`) are rebuilt on every run, 15 at
   most. Descriptions are Intercom's; a page with none gets its first
-  sentence. `canonical` uses `--docs-url`: after moving to a custom domain run
-  `--polish --docs-url https://<domain>`.
+  sentence. `canonical` points at the main site, `https://docs.oloid-demo.com`
+  (`build_nav.SITE_URL`, mirrored by `DOCS_BASE_URL` / `--docs-url`), on
+  public pages only: drafts and login-only pages get none. The changelog, API
+  reference, homepage and placeholder pages get theirs from their own
+  generators. To change domain, update both constants and re-run
+  `--polish`, `zudoku_changelog.py`, `zudoku_api.py` and `build_nav.py`.
 - `python intercom_to_mintlify.py --plan` shows where every article in
   `output/_all_articles.csv` will land, and which were placed by title, without
   a token. Run it after editing `navigation.json`.
