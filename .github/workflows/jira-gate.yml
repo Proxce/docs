@@ -1,0 +1,391 @@
+# Jira gate: a pull request into main ships only when its DOCU ticket is
+# Published, and a DOCU ticket follows its parent ticket (XD, CYB, CV).
+#
+# The path, end to end:
+#   1. Editor writes in Mintlify. The PR title starts with the DOCU key (DOCU-123).
+#   2. Reviewer approves the PR and moves the DOCU ticket to Approved.
+#      From here the DOCU ticket follows its parent: nobody moves it again.
+#   3. The parent ticket (XD-...) moves. Jira Automation sends
+#      "jira-parent-moved" with the parent key. This workflow finds every
+#      DOCU ticket under that parent (child tickets and linked tickets) and,
+#      when the parent's new status is in PARENT_STATUS_MAP, moves Approved
+#      DOCU tickets to Published. DOCU tickets not yet Approved get a comment.
+#      Nothing is ever moved backwards or unpublished.
+#   4. The sweep then merges every approved PR whose DOCU ticket is Published
+#      (oldest first), deletes the branch and comments the live links on Jira.
+#      Mintlify deploys main.
+#      A conflict sets the check to failed and comments once; the ticket stays
+#      Published and the PR merges on the next sweep after the branch is fixed.
+#   5. Every PR into main carries a "Jira gate" status: pending until its
+#      ticket is Published. Make it a required check on main.
+#   6. A sweep runs every 15 minutes, so a missed signal only delays things.
+#   Manual test: Actions > Jira gate > Run workflow, with a parent key and dry run.
+#
+# Secrets (Settings > Secrets and variables > Actions > Secrets):
+#   JIRA_BASE_URL    Scoped API token: https://api.atlassian.com/ex/jira/<cloudId>
+#                    Classic token:    https://proxce.atlassian.net
+#   JIRA_API_TOKEN   API token (scopes: read:jira-work, write:jira-work)
+#   JIRA_EMAIL       Email of the account that owns the token
+#
+# Variables (same page, Variables tab), all optional:
+#   JIRA_PROJECT_KEY       default "DOCU"
+#   JIRA_FOLLOW_STATUS     default "Approved"   DOCU status that follows the parent
+#   JIRA_PUBLISHED_STATUS  default "Published,MovedToProd"  any of these lets the PR merge
+#   PARENT_PROJECTS        default "XD,CYB,CV"
+#   PARENT_STATUS_MAP      default {"MovedToProd":"Published","Done":"Published"}
+#   DOCS_SITE_URL          default "https://docs.oloid-demo.com"
+#   MERGE_METHOD           default "squash" (merge | squash | rebase)
+
+name: Jira gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+  repository_dispatch:
+    types: [jira-parent-moved, jira-published]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      parent_key:
+        description: "Parent ticket that moved (e.g. XD-7776). Leave empty to just sweep."
+        required: false
+        type: string
+      dry_run:
+        description: "Dry run: log what would happen, change nothing"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write        # merge PRs, delete their branches
+  pull-requests: write   # comment on PRs
+  statuses: write        # set the "Jira gate" status
+
+# One sweep at a time, so two merges never race. A newer sweep replacing a
+# queued one loses nothing: every sweep checks every open PR.
+concurrency:
+  group: jira-gate-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          PROJECT_KEY: ${{ vars.JIRA_PROJECT_KEY || 'DOCU' }}
+          FOLLOW_STATUS: ${{ vars.JIRA_FOLLOW_STATUS || 'Approved' }}
+          PUBLISHED_STATUS: ${{ vars.JIRA_PUBLISHED_STATUS || 'Published,MovedToProd' }}
+          PARENT_PROJECTS: ${{ vars.PARENT_PROJECTS || 'XD,CYB,CV' }}
+          PARENT_STATUS_MAP: ${{ vars.PARENT_STATUS_MAP || '{"MovedToProd":"Published","Done":"Published"}' }}
+          SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://docs.oloid-demo.com' }}
+          MERGE_METHOD: ${{ vars.MERGE_METHOD || 'squash' }}
+        with:
+          script: |
+            // PR titles, branch names and Jira payloads are untrusted input: they are
+            // only ever handled as JS strings here, never passed to a shell.
+            const E = process.env;
+            const CONTEXT = 'Jira gate';
+            const { owner, repo } = context.repo;
+            const DOCU = E.PROJECT_KEY.toUpperCase();
+            const keyRe = new RegExp(`\\b(${DOCU}-\\d+)\\b`, 'i');
+            const anyKeyRe = /^[A-Z][A-Z0-9_]+-\d+$/;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const lc = s => String(s ?? '').trim().toLowerCase();
+
+            const inputs = context.payload.inputs || {};
+            // PUBLISHED_STATUS may list several: "Published,MovedToProd". The first is the name used in messages.
+            const PUBLISHED = E.PUBLISHED_STATUS.split(',').map(s => s.trim()).filter(Boolean);
+            const PUB = PUBLISHED[0];
+            const isPublished = s => PUBLISHED.some(p => lc(p) === lc(s));
+            const DRY = String(inputs.dry_run ?? 'false') === 'true';
+            const PARENT_PROJECTS = E.PARENT_PROJECTS.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+            // Parent status -> DOCU status, e.g. {"MovedToProd":"Published"}. Case-insensitive.
+            let STATUS_MAP;
+            try { STATUS_MAP = Object.fromEntries(Object.entries(JSON.parse(E.PARENT_STATUS_MAP)).map(([k, v]) => [lc(k), v])); }
+            catch (e) { core.setFailed(`PARENT_STATUS_MAP is not valid JSON: ${e.message}`); return; }
+
+            if (!E.JIRA_BASE_URL || !E.JIRA_API_TOKEN) {
+              core.setFailed('JIRA_BASE_URL and JIRA_API_TOKEN secrets are not set.');
+              return;
+            }
+            if (DRY) core.notice('DRY RUN: nothing will be moved, commented or merged.');
+            const jiraBase = E.JIRA_BASE_URL.replace(/\/+$/, '');
+            const jiraAuth = E.JIRA_EMAIL
+              ? 'Basic ' + Buffer.from(`${E.JIRA_EMAIL}:${E.JIRA_API_TOKEN}`).toString('base64')
+              : 'Bearer ' + E.JIRA_API_TOKEN;
+
+            async function jiraApi(method, path, body) {
+              const res = await fetch(`${jiraBase}/rest/api/${path}`, {
+                method,
+                headers: { Authorization: jiraAuth, Accept: 'application/json', 'Content-Type': 'application/json' },
+                body: body ? JSON.stringify(body) : undefined,
+              });
+              if (res.status === 404) return null;
+              if (!res.ok) throw new Error(`Jira ${method} ${path.split('?')[0]}: HTTP ${res.status}`);
+              return res.status === 204 ? {} : res.json();
+            }
+            const jira = (method, path, body) => jiraApi(method, `2/${path}`, body);
+
+            // A DOCU ticket: its status, and its parents (parent field + issue links
+            // to any ticket in PARENT_PROJECTS, whatever the link type).
+            const ticketCache = new Map();
+            async function ticket(key) {
+              if (!ticketCache.has(key)) {
+                const issue = await jira('GET', `issue/${key}?fields=status,parent,issuelinks`);
+                if (!issue) { ticketCache.set(key, null); }
+                else {
+                  const f = issue.fields, parents = [];
+                  const add = i => {
+                    if (i && PARENT_PROJECTS.includes(i.key.split('-')[0]) && !parents.some(p => p.key === i.key))
+                      parents.push({ key: i.key, status: i.fields?.status?.name ?? '' });
+                  };
+                  add(f.parent);
+                  for (const l of f.issuelinks || []) add(l.outwardIssue || l.inwardIssue);
+                  ticketCache.set(key, { key, status: f.status.name, parents });
+                }
+              }
+              return ticketCache.get(key);
+            }
+
+            async function jiraComment(key, text) {
+              if (DRY) { core.info(`[dry] would comment on ${key}: ${text}`); return; }
+              try { await jira('POST', `issue/${key}/comment`, { body: text }); }
+              catch (e) { core.warning(`Could not comment on ${key}: ${e.message}`); }
+            }
+
+            async function moveTicket(key, toStatus) {
+              if (DRY) {
+                core.info(`[dry] would move ${key} to ${toStatus}`);
+                const c = ticketCache.get(key); if (c) c.status = toStatus;   // so the dry sweep shows what would merge
+                return true;
+              }
+              try {
+                const { transitions } = await jira('GET', `issue/${key}/transitions`);
+                const t = transitions.find(t => lc(t.to.name) === lc(toStatus));
+                if (!t) { core.warning(`${key}: no transition to "${toStatus}" for this account`); return false; }
+                await jira('POST', `issue/${key}/transitions`, { transition: { id: t.id } });
+                const c = ticketCache.get(key); if (c) c.status = t.to.name;
+                return true;
+              } catch (e) { core.warning(`Could not move ${key}: ${e.message}`); return false; }
+            }
+
+            // Approved = GitHub says so, or (no review rule on the branch) at
+            // least one approval and no open change request.
+            function prApproved(pr) {
+              const states = pr.latestReviews.nodes.map(r => r.state);
+              return pr.reviewDecision === 'APPROVED' ||
+                (pr.reviewDecision === null && states.includes('APPROVED') && !states.includes('CHANGES_REQUESTED'));
+            }
+
+            // ---- Follow the parent ---------------------------------------------------
+            // A DOCU ticket in FOLLOW_STATUS (Approved) moves when a parent reaches a
+            // status in PARENT_STATUS_MAP, but only if it has an approved, non-draft PR
+            // into main: a ticket never says Published while nothing can go live.
+            // Tickets with no open PR are left completely alone (old tickets, other
+            // workflows). Never moves backwards: a ticket at the target is left alone.
+            const followed = new Set();          // each ticket once per run
+            async function followParent(key, { explain, pr }) {
+              if (followed.has(key)) return;
+              followed.add(key);
+              if (!pr) { core.info(`${key}: no open PR into main, not touching it`); return; }
+              const t = await ticket(key);
+              if (!t) return;
+              const hit = t.parents.find(p => STATUS_MAP[lc(p.status)]);
+              if (!hit) return;
+              const target = STATUS_MAP[lc(hit.status)];
+              if (lc(t.status) === lc(target) || isPublished(t.status)) return;
+              const say = text => explain ? jiraComment(key, text) : null;
+              if (lc(t.status) !== lc(E.FOLLOW_STATUS)) {
+                core.info(`${key}: parent ${hit.key} is ${hit.status}, but ${key} is ${t.status} (not ${E.FOLLOW_STATUS}), not moving`);
+                await say(`Parent ${hit.key} moved to ${hit.status}, but ${key} is still ${t.status}. ` +
+                  `Get the docs approved and move ${key} to ${E.FOLLOW_STATUS}; it will then move to ${target} automatically.`);
+                return;
+              }
+              if (pr.isDraft || !prApproved(pr)) {
+                core.info(`${key}: parent ${hit.key} is ${hit.status}, but PR #${pr.number} is ${pr.isDraft ? 'a draft' : 'not approved'}, not moving`);
+                await say(`Parent ${hit.key} moved to ${hit.status}, but PR ${pr.url} is ${pr.isDraft ? 'still a draft' : 'not approved yet'}. ` +
+                  `${key} will move to ${target} automatically once the PR is approved.`);
+                return;
+              }
+              if (await moveTicket(key, target)) {
+                core.notice(`${key}: ${E.FOLLOW_STATUS} -> ${target} because ${hit.key} is ${hit.status}`);
+                await jiraComment(key, `Moved to ${target} automatically: parent ${hit.key} is ${hit.status}.`);
+              }
+            }
+
+            // DOCU tickets under a parent: child tickets plus linked tickets.
+            async function docuTicketsOf(parentKey) {
+              const jql = `project = "${DOCU}" AND (parent = ${parentKey} OR issue in linkedIssues("${parentKey}"))`;
+              const out = [];
+              let token;
+              do {
+                const r = await jiraApi('POST', '3/search/jql', { jql, fields: ['status'], maxResults: 100, nextPageToken: token });
+                out.push(...(r?.issues || []).map(i => i.key));
+                token = r?.nextPageToken;
+              } while (token);
+              return out;
+            }
+
+            // ---- The gate --------------------------------------------------------------
+            async function setStatus(sha, state, description) {
+              if (DRY) { core.info(`[dry] status ${state}: ${description}`); return; }
+              await github.rest.repos.createCommitStatus({
+                owner, repo, sha, state, context: CONTEXT,
+                description: description.slice(0, 140), target_url: runUrl,
+              });
+            }
+
+            function liveLinks(files) {
+              return files
+                .filter(f => f.path.endsWith('.mdx') && !f.path.startsWith('drafts/') && f.changeType !== 'DELETED')
+                .map(f => f.path === 'index.mdx' ? `${E.SITE_URL}/` : `${E.SITE_URL}/${f.path.slice(0, -4)}`);
+            }
+
+            // Open PRs into main, oldest first, with what the gate needs.
+            async function openPRs(number) {
+              const q = `query($owner:String!, $repo:String!, $cursor:String) {
+                repository(owner:$owner, name:$repo) {
+                  pullRequests(states:OPEN, baseRefName:"main", first:50, after:$cursor, orderBy:{field:CREATED_AT, direction:ASC}) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { number title url isDraft headRefName headRefOid reviewDecision mergeable
+                            latestReviews(first:20) { nodes { state } }
+                            files(first:100) { nodes { path changeType } } }
+                  }
+                }
+              }`;
+              const out = [];
+              let cursor = null;
+              do {
+                const r = await github.graphql(q, { owner, repo, cursor });
+                const page = r.repository.pullRequests;
+                out.push(...page.nodes);
+                cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+              } while (cursor);
+              return number ? out.filter(p => p.number === number) : out;
+            }
+
+            // mergeable is UNKNOWN while GitHub computes it; ask again briefly.
+            async function settleMergeable(pr) {
+              for (let i = 0; i < 5 && pr.mergeable === 'UNKNOWN'; i++) {
+                await new Promise(r => setTimeout(r, E.MOCK ? 0 : 3000));
+                const r = await github.rest.pulls.get({ owner, repo, pull_number: pr.number });
+                pr.mergeable = r.data.mergeable === null ? 'UNKNOWN' : (r.data.mergeable ? 'MERGEABLE' : 'CONFLICTING');
+              }
+              return pr.mergeable;
+            }
+
+            function prKey(pr) {
+              const m = pr.title.match(keyRe) || pr.headRefName.match(keyRe);
+              return m ? m[1].toUpperCase() : null;
+            }
+
+            async function processPR(pr, allowMerge) {
+              const key = prKey(pr);
+              if (!key) {
+                await setStatus(pr.headRefOid, 'failure', `No ${DOCU} key in the PR title. Start the title with ${DOCU}-123.`);
+                core.info(`#${pr.number}: no Jira key`);
+                return;
+              }
+              // Catch up on a parent move whose signal was missed. Never comments.
+              if (allowMerge) await followParent(key, { explain: false, pr });
+              const t = await ticket(key);
+              if (!t) {
+                await setStatus(pr.headRefOid, 'failure', `${key} was not found in Jira.`);
+                core.info(`#${pr.number}: ${key} not found`);
+                return;
+              }
+              if (!isPublished(t.status)) {
+                const p = t.parents.map(p => `${p.key} ${p.status}`).join(', ');
+                await setStatus(pr.headRefOid, 'pending', `Waiting for ${key} to be ${PUB} (now: ${t.status}${p ? `; parent ${p}` : ''}).`);
+                core.info(`#${pr.number}: ${key} is ${t.status}, waiting`);
+                return;
+              }
+
+              await setStatus(pr.headRefOid, 'success', `${key} is ${t.status}.`);
+              if (!allowMerge) return;
+              if (pr.isDraft) { core.info(`#${pr.number}: draft, not merging`); return; }
+              if (!prApproved(pr)) {
+                core.warning(`#${pr.number}: ${key} is ${t.status} but the PR is not approved, not merging`);
+                return;
+              }
+
+              if (await settleMergeable(pr) === 'CONFLICTING') {
+                // The ticket stays Published (DOCU has no Published -> In Review move).
+                // The next sweep merges as soon as the conflict is fixed.
+                await setStatus(pr.headRefOid, 'failure', 'Conflicts with main. Update the branch in the Mintlify editor.');
+                core.warning(`#${pr.number}: conflicts with main, not merging ${key}`);
+                if (context.eventName === 'schedule') return;   // tell people once per signal, not every 15 minutes
+                const msg = `This PR conflicts with main, so ${key} could not go live. Update the branch in the Mintlify editor; it merges on the next sweep once the conflict is gone.`;
+                if (!DRY) await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: msg });
+                await jiraComment(key, `${msg}\nPR: ${pr.url}`);
+                return;
+              }
+
+              if (DRY) { core.notice(`[dry] would merge #${pr.number} for ${key}`); return; }
+              try {
+                await github.rest.pulls.merge({
+                  owner, repo, pull_number: pr.number,
+                  sha: pr.headRefOid,             // only merge what was checked
+                  merge_method: E.MERGE_METHOD,
+                  commit_title: `${pr.title} (#${pr.number})`,
+                });
+              } catch (e) {
+                core.warning(`#${pr.number}: merge refused: ${e.message}`);
+                return;                           // try again on the next sweep
+              }
+
+              try {
+                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${pr.headRefName}` });
+              } catch (e) { core.info(`#${pr.number}: branch not deleted: ${e.message}`); }
+
+              const links = liveLinks(pr.files.nodes);
+              await jiraComment(key, [
+                `Published: ${pr.url} merged into main. Live in about 2 minutes.`,
+                ...(links.length ? ['Pages:', ...links] : []),
+              ].join('\n'));
+              core.notice(`#${pr.number}: merged for ${key}`);
+            }
+
+            // ---- Entry -------------------------------------------------------------------
+            // pull_request: set the status for that PR only, never merge.
+            // Everything else: (1) if a parent ticket moved, move its DOCU tickets,
+            // (2) sweep every open PR and merge what is ready.
+            const ev = context.eventName;
+            let prs, allowMerge = true;
+            if (ev === 'pull_request') {
+              prs = await openPRs(context.payload.pull_request.number);
+              allowMerge = false;
+            } else if (ev === 'pull_request_review') {
+              if (context.payload.pull_request.base.ref !== 'main') return;
+              prs = await openPRs(context.payload.pull_request.number);
+            } else {
+              const raw = ev === 'workflow_dispatch' ? inputs.parent_key : context.payload.client_payload?.key;
+              const signal = String(raw ?? '').trim().toUpperCase();
+              if (signal) core.info(`Signal: ${signal}${context.payload.client_payload?.status ? ` -> ${context.payload.client_payload.status}` : ''}`);
+              prs = await openPRs();
+              if (signal && !anyKeyRe.test(signal)) core.warning(`Ignoring "${signal.slice(0, 40)}": not a Jira key.`);
+              else if (signal && PARENT_PROJECTS.includes(signal.split('-')[0])) {
+                const prByKey = new Map();
+                for (const pr of prs) { const k = prKey(pr); if (k && !prByKey.has(k)) prByKey.set(k, pr); }
+                const keys = await docuTicketsOf(signal);
+                core.info(`${signal}: ${keys.length} ${DOCU} ticket(s): ${keys.join(', ') || 'none'}`);
+                for (const k of keys) {
+                  try { await followParent(k, { explain: true, pr: prByKey.get(k) }); }
+                  catch (e) { core.warning(`${k}: ${e.message}`); }
+                }
+              }
+            }
+
+            for (const pr of prs) {
+              try { await processPR(pr, allowMerge); }
+              catch (e) { core.warning(`#${pr.number}: ${e.message}`); }
+            }
