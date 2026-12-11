@@ -3339,9 +3339,274 @@
               }
             ],
             "icon": "megaphone"
+          },
+          {
+            "item": "Guides",
+            "icon": "book-open",
+            "href": "https://docs.oloid-demo.com/guides/"
           }
         ],
         "icon": "folder-open"
+      },
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "hidden": true,
+        "anchors": [
+          {
+            "anchor": "Windows Login V2",
+            "icon": {
+              "style": "brands",
+              "name": "windows",
+              "library": "fontawesome"
+            },
+            "groups": [
+              {
+                "group": "Windows Login V2",
+                "public": true,
+                "pages": [
+                  "guides/windows-login-v2/before-you-begin",
+                  "guides/windows-login-v2/download-and-install",
+                  "guides/windows-login-v2/first-time-configuration",
+                  "guides/windows-login-v2/onboard-users-and-enroll-credentials",
+                  "guides/windows-login-v2/your-first-windows-login"
+                ],
+                "icon": "2"
+              }
+            ]
+          },
+          {
+            "anchor": "Supervisor App",
+            "icon": "user-tie",
+            "groups": [
+              {
+                "group": "Supervisor App",
+                "public": true,
+                "pages": [
+                  "guides/supervisor-app/before-you-begin",
+                  "guides/supervisor-app/download-and-install",
+                  "guides/supervisor-app/first-login-as-a-supervisor",
+                  "guides/supervisor-app/first-time-setup-and-endpoint-pairing",
+                  "guides/supervisor-app/add-your-first-user-and-enroll-credentials"
+                ],
+                "icon": "user-tie"
+              }
+            ]
+          },
+          {
+            "anchor": "Android DeviceLock",
+            "icon": "lock",
+            "groups": [
+              {
+                "group": "Android DeviceLock",
+                "public": true,
+                "pages": [
+                  "guides/android-devicelock/before-you-begin",
+                  "guides/android-devicelock/install-android-devicelock",
+                  "guides/android-devicelock/configure-your-first-device",
+                  "guides/android-devicelock/onboard-users-and-enroll-credentials",
+                  "guides/android-devicelock/your-first-device-unlock"
+                ],
+                "icon": "lock"
+              }
+            ]
+          },
+          {
+            "anchor": "WebKey",
+            "icon": "key",
+            "groups": [
+              {
+                "group": "WebKey",
+                "public": true,
+                "pages": [
+                  "guides/webkey/before-you-begin",
+                  "guides/webkey/initial-administrator-configuration",
+                  "guides/webkey/add-users-and-assign-access",
+                  "guides/webkey/enroll-your-authentication-credentials",
+                  "guides/webkey/your-first-webkey-login"
+                ],
+                "icon": "key"
+              }
+            ]
+          },
+          {
+            "anchor": "OLOID Connect for Passwordless",
+            "icon": "mobile-screen",
+            "groups": [
+              {
+                "group": "OLOID Connect for Passwordless",
+                "public": true,
+                "pages": [
+                  "guides/oloid-connect-for-passwordless/before-you-begin",
+                  "guides/oloid-connect-for-passwordless/download-and-install",
+                  "guides/oloid-connect-for-passwordless/first-administrator-login",
+                  "guides/oloid-connect-for-passwordless/configure-and-pair-your-first-endpoint",
+                  "guides/oloid-connect-for-passwordless/onboard-users-and-enroll-credentials",
+                  "guides/oloid-connect-for-passwordless/your-first-application-login"
+                ],
+                "icon": "mobile-screen"
+              }
+            ]
+          },
+          {
+            "anchor": "OLOID Vault",
+            "icon": "vault",
+            "groups": [
+              {
+                "group": "Web Vault (Chrome)",
+                "public": true,
+                "pages": [
+                  "guides/oloid-vault/web-vault-chrome/before-you-begin",
+                  "guides/oloid-vault/web-vault-chrome/install-the-chrome-extension",
+                  "guides/oloid-vault/web-vault-chrome/first-time-setup-and-login",
+                  "guides/oloid-vault/web-vault-chrome/set-up-your-first-credentials",
+                  "guides/oloid-vault/web-vault-chrome/use-your-saved-credentials"
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "chrome",
+                  "library": "fontawesome"
+                }
+              },
+              {
+                "group": "Android Vault",
+                "public": true,
+                "pages": [
+                  "guides/oloid-vault/android-vault/before-you-begin",
+                  "guides/oloid-vault/android-vault/download-and-install",
+                  "guides/oloid-vault/android-vault/first-time-setup-and-login",
+                  "guides/oloid-vault/android-vault/set-up-your-first-credentials",
+                  "guides/oloid-vault/android-vault/use-your-saved-credentials"
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "android",
+                  "library": "fontawesome"
+                }
+              },
+              {
+                "group": "iOS Vault",
+                "public": true,
+                "pages": [
+                  "guides/oloid-vault/ios-vault/before-you-begin",
+                  "guides/oloid-vault/ios-vault/download-and-install",
+                  "guides/oloid-vault/ios-vault/first-time-setup-and-login",
+                  "guides/oloid-vault/ios-vault/set-up-your-first-credentials",
+                  "guides/oloid-vault/ios-vault/use-your-saved-credentials"
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "apple",
+                  "library": "fontawesome"
+                }
+              }
+            ]
+          },
+          {
+            "anchor": "Time Clock",
+            "icon": "clock",
+            "groups": [
+              {
+                "group": "OLOID Verify",
+                "public": true,
+                "pages": [
+                  "guides/time-clock/oloid-verify/before-you-begin",
+                  "guides/time-clock/oloid-verify/download-and-install",
+                  "guides/time-clock/oloid-verify/administrator-login-and-first-time-setup",
+                  "guides/time-clock/oloid-verify/onboard-users-and-enroll-credentials",
+                  "guides/time-clock/oloid-verify/your-first-time-clock-authentication"
+                ],
+                "icon": "tablet-screen-button"
+              },
+              {
+                "group": "OLOID Connect",
+                "public": true,
+                "pages": [
+                  "guides/time-clock/oloid-connect/before-you-begin",
+                  "guides/time-clock/oloid-connect/download-and-install",
+                  "guides/time-clock/oloid-connect/administrator-login-and-first-time-setup",
+                  "guides/time-clock/oloid-connect/configure-and-pair-your-time-clock-endpoint",
+                  "guides/time-clock/oloid-connect/onboard-users-and-enroll-credentials",
+                  "guides/time-clock/oloid-connect/your-first-clock-in-and-clock-out"
+                ],
+                "icon": "mobile-screen-button"
+              }
+            ]
+          },
+          {
+            "anchor": "OLOID Platform",
+            "icon": "building",
+            "groups": [
+              {
+                "group": "Tenant Admin Portal",
+                "public": true,
+                "pages": [
+                  "guides/oloid-platform/tenant-admin-portal/access-the-portal-and-log-in",
+                  "guides/oloid-platform/tenant-admin-portal/configure-your-organization",
+                  "guides/oloid-platform/tenant-admin-portal/add-administrators-and-supervisors",
+                  "guides/oloid-platform/tenant-admin-portal/add-your-first-users-and-groups",
+                  "guides/oloid-platform/tenant-admin-portal/set-up-your-first-application-and-connection"
+                ],
+                "icon": "shield-halved"
+              },
+              {
+                "group": "Supervisor Portal",
+                "public": true,
+                "pages": [
+                  "guides/oloid-platform/supervisor-portal/before-you-begin",
+                  "guides/oloid-platform/supervisor-portal/access-the-portal-and-log-in",
+                  "guides/oloid-platform/supervisor-portal/find-and-manage-users",
+                  "guides/oloid-platform/supervisor-portal/enroll-your-first-users-credentials"
+                ],
+                "icon": "display"
+              },
+              {
+                "group": "User Portal",
+                "public": true,
+                "pages": [
+                  "guides/oloid-platform/user-portal/access-the-portal-from-your-invitation",
+                  "guides/oloid-platform/user-portal/log-in-for-the-first-time",
+                  "guides/oloid-platform/user-portal/complete-your-enrollment",
+                  "guides/oloid-platform/user-portal/view-and-manage-your-credentials"
+                ],
+                "icon": "user"
+              }
+            ]
+          },
+          {
+            "anchor": "Device-Specific Setup",
+            "icon": "microchip",
+            "groups": [
+              {
+                "group": "Zebra",
+                "public": true,
+                "pages": [
+                  "guides/device-specific-setup/zebra/supported-devices-and-prerequisites",
+                  "guides/device-specific-setup/zebra/install-and-configure-the-oloid-application",
+                  "guides/device-specific-setup/zebra/onboard-your-first-device-and-user",
+                  "guides/device-specific-setup/zebra/complete-your-first-authentication"
+                ],
+                "icon": "barcode"
+              },
+              {
+                "group": "Linux & Thin Clients",
+                "public": true,
+                "pages": [
+                  "guides/device-specific-setup/linux-and-thin-clients/supported-configurations-and-prerequisites",
+                  "guides/device-specific-setup/linux-and-thin-clients/installation-and-deployment",
+                  "guides/device-specific-setup/linux-and-thin-clients/first-time-configuration",
+                  "guides/device-specific-setup/linux-and-thin-clients/user-onboarding",
+                  "guides/device-specific-setup/linux-and-thin-clients/your-first-login"
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "linux",
+                  "library": "fontawesome"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -3498,6 +3763,11 @@
       "source": "/platforms/windows/windows-login/tenant-admin-portal-how-to-configure-theme-tab-for-devicelock-app",
       "destination": "/platforms/android/devicelock/tenant-admin-portal-how-to-configure-theme-tab-for-devicelock-app",
       "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/windows-login-v2/before-you-begin",
+      "permanent": false
     }
   ],
   "api": {
