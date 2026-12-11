@@ -3568,7 +3568,8 @@
                   "guides/oloid-platform/user-portal/log-in-for-the-first-time",
                   "guides/oloid-platform/user-portal/complete-your-enrollment",
                   "guides/oloid-platform/user-portal/view-and-manage-your-credentials"
-                ]
+                ],
+                "icon": "user"
               }
             ]
           },
@@ -3584,7 +3585,8 @@
                   "guides/device-specific-setup/zebra/install-and-configure-the-oloid-application",
                   "guides/device-specific-setup/zebra/onboard-your-first-device-and-user",
                   "guides/device-specific-setup/zebra/complete-your-first-authentication"
-                ]
+                ],
+                "icon": "barcode"
               },
               {
                 "group": "Linux & Thin Clients",
@@ -3595,7 +3597,12 @@
                   "guides/device-specific-setup/linux-and-thin-clients/first-time-configuration",
                   "guides/device-specific-setup/linux-and-thin-clients/user-onboarding",
                   "guides/device-specific-setup/linux-and-thin-clients/your-first-login"
-                ]
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "linux",
+                  "library": "fontawesome"
+                }
               }
             ]
           }
