@@ -3355,7 +3355,11 @@
         "anchors": [
           {
             "anchor": "Windows Login V2",
-            "icon": "windows",
+            "icon": {
+              "style": "brands",
+              "name": "windows",
+              "library": "fontawesome"
+            },
             "groups": [
               {
                 "group": "Windows Login V2",
@@ -3366,13 +3370,14 @@
                   "guides/windows-login-v2/first-time-configuration",
                   "guides/windows-login-v2/onboard-users-and-enroll-credentials",
                   "guides/windows-login-v2/your-first-windows-login"
-                ]
+                ],
+                "icon": "2"
               }
             ]
           },
           {
             "anchor": "Supervisor App",
-            "icon": "user-shield",
+            "icon": "user-tie",
             "groups": [
               {
                 "group": "Supervisor App",
@@ -3383,13 +3388,14 @@
                   "guides/supervisor-app/first-login-as-a-supervisor",
                   "guides/supervisor-app/first-time-setup-and-endpoint-pairing",
                   "guides/supervisor-app/add-your-first-user-and-enroll-credentials"
-                ]
+                ],
+                "icon": "user-tie"
               }
             ]
           },
           {
             "anchor": "Android DeviceLock",
-            "icon": "android",
+            "icon": "lock",
             "groups": [
               {
                 "group": "Android DeviceLock",
@@ -3400,7 +3406,8 @@
                   "guides/android-devicelock/configure-your-first-device",
                   "guides/android-devicelock/onboard-users-and-enroll-credentials",
                   "guides/android-devicelock/your-first-device-unlock"
-                ]
+                ],
+                "icon": "lock"
               }
             ]
           },
@@ -3417,13 +3424,14 @@
                   "guides/webkey/add-users-and-assign-access",
                   "guides/webkey/enroll-your-authentication-credentials",
                   "guides/webkey/your-first-webkey-login"
-                ]
+                ],
+                "icon": "key"
               }
             ]
           },
           {
             "anchor": "OLOID Connect for Passwordless",
-            "icon": "fingerprint",
+            "icon": "mobile-screen",
             "groups": [
               {
                 "group": "OLOID Connect for Passwordless",
@@ -3435,7 +3443,8 @@
                   "guides/oloid-connect-for-passwordless/configure-and-pair-your-first-endpoint",
                   "guides/oloid-connect-for-passwordless/onboard-users-and-enroll-credentials",
                   "guides/oloid-connect-for-passwordless/your-first-application-login"
-                ]
+                ],
+                "icon": "mobile-screen"
               }
             ]
           },
@@ -3452,7 +3461,12 @@
                   "guides/oloid-vault/web-vault-chrome/first-time-setup-and-login",
                   "guides/oloid-vault/web-vault-chrome/set-up-your-first-credentials",
                   "guides/oloid-vault/web-vault-chrome/use-your-saved-credentials"
-                ]
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "chrome",
+                  "library": "fontawesome"
+                }
               },
               {
                 "group": "Android Vault",
@@ -3463,7 +3477,12 @@
                   "guides/oloid-vault/android-vault/first-time-setup-and-login",
                   "guides/oloid-vault/android-vault/set-up-your-first-credentials",
                   "guides/oloid-vault/android-vault/use-your-saved-credentials"
-                ]
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "android",
+                  "library": "fontawesome"
+                }
               },
               {
                 "group": "iOS Vault",
@@ -3474,7 +3493,12 @@
                   "guides/oloid-vault/ios-vault/first-time-setup-and-login",
                   "guides/oloid-vault/ios-vault/set-up-your-first-credentials",
                   "guides/oloid-vault/ios-vault/use-your-saved-credentials"
-                ]
+                ],
+                "icon": {
+                  "style": "brands",
+                  "name": "apple",
+                  "library": "fontawesome"
+                }
               }
             ]
           },
@@ -3491,7 +3515,8 @@
                   "guides/time-clock/oloid-verify/administrator-login-and-first-time-setup",
                   "guides/time-clock/oloid-verify/onboard-users-and-enroll-credentials",
                   "guides/time-clock/oloid-verify/your-first-time-clock-authentication"
-                ]
+                ],
+                "icon": "tablet-screen-button"
               },
               {
                 "group": "OLOID Connect",
@@ -3503,13 +3528,14 @@
                   "guides/time-clock/oloid-connect/configure-and-pair-your-time-clock-endpoint",
                   "guides/time-clock/oloid-connect/onboard-users-and-enroll-credentials",
                   "guides/time-clock/oloid-connect/your-first-clock-in-and-clock-out"
-                ]
+                ],
+                "icon": "mobile-screen-button"
               }
             ]
           },
           {
             "anchor": "OLOID Platform",
-            "icon": "cloud",
+            "icon": "building",
             "groups": [
               {
                 "group": "Tenant Admin Portal",
@@ -3520,7 +3546,8 @@
                   "guides/oloid-platform/tenant-admin-portal/add-administrators-and-supervisors",
                   "guides/oloid-platform/tenant-admin-portal/add-your-first-users-and-groups",
                   "guides/oloid-platform/tenant-admin-portal/set-up-your-first-application-and-connection"
-                ]
+                ],
+                "icon": "shield-halved"
               },
               {
                 "group": "Supervisor Portal",
@@ -3530,7 +3557,8 @@
                   "guides/oloid-platform/supervisor-portal/access-the-portal-and-log-in",
                   "guides/oloid-platform/supervisor-portal/find-and-manage-users",
                   "guides/oloid-platform/supervisor-portal/enroll-your-first-users-credentials"
-                ]
+                ],
+                "icon": "display"
               },
               {
                 "group": "User Portal",
