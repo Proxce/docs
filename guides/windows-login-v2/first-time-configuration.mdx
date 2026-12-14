@@ -1,3 +1,90 @@
 ---
 title: "First-Time Configuration"
 ---
+
+Windows Login only works once it is configured in the Oloid Tenant Admin Portal. You create a Windows Login application, link it to your user directory through a Connection, and choose which credentials users can sign in with. These are one-time settings; Oloid recommends keeping the defaults unless you need a change.
+
+**Tip:** you can complete this configuration before installing on devices. The Auto-Pair encoded string used during installation is generated in the same portal.
+
+## Before you start
+
+•       You have Tenant Admin access.
+
+•       Your user directory or identity source is available to connect.
+
+•       You know which credentials users will sign in with (for example, Badge + PIN, or Face).
+
+## Step 1: Create the Windows Login application
+
+1.      Log in to the **Tenant Admin Portal**.
+
+2.      On the **Applications** page, click **Create Application** (top right).
+
+3.      Enter an **Application Name** (no special characters) and set **Application Type** to **Passwordless**. Click **Next**.
+
+4.      On **Select Passwordless Use Case**, select **Windows Login** and click **Create**.
+
+The configuration page opens with these tabs: **Details**, **Authenticator**, **Theme**, **Configure**, **Health Setup** and **Connections**. Click **Save** after each change.
+
+Reference: [How to create and configure Windows Login application](https://oloid.help/en/articles/9352266-windows-login-how-to-create-and-configure-windows-login-application-in-the-tenant-admin-portal).
+
+## Step 2: Create and map a Connection
+
+A Connection links the application to the users who may sign in.
+
+1.      Create a Connection to your user source. See [How to create Connections](https://oloid.help/en/articles/8294297-how-to-create-connection).
+
+2.      In the application, open the **Connections** tab, click **\+ Add Connections**, select the Connection and click **Add**. See [How to Map Connection to Application](https://oloid.help/en/articles/8304594-how-to-map-connection-to-application).
+
+Users are added and assigned to this Connection in [Onboard Users & Enroll Credentials](https://oloid.help/en/articles/8463554-user-onboarding).
+
+## Step 3: Enable authentication factors
+
+On the **Authenticator** tab, turn on the credentials users will sign in with. Primary credentials identify the user; MFA credentials add a second factor.
+
+| Type | Credential | Setup guide |
+| :-- | :-- | :-- |
+| Username | Emp ID / Primary ID, or Email (optional **Remember Username**) | [Enable Username](https://oloid.help/en/articles/11891786-windows-login-how-to-enable-username-for-windows-login-in-the-tenant-admin-portal) |
+| Primary | Face | [Configure Face](https://oloid.help/en/articles/11476775-windows-login-how-to-configure-face-credential-for-windows-login-in-the-tenant-admin-portal) |
+| Primary | Badge ID | [Configure Badge ID](https://oloid.help/en/articles/14698260-windows-login-how-to-configure-badge-id-for-windows-login) |
+| Primary | QR Code | [Enable QR Code](https://oloid.help/en/articles/11484322-windows-login-how-to-enable-qr-code-credential-for-windows-login-in-the-tenant-admin-portal) |
+| Primary | NFC/ID | [Enable NFC/ID](https://oloid.help/en/articles/11891768-windows-login-how-to-enable-nfc-id-credential-for-windows-login-in-the-tenant-admin-portal) |
+| MFA | PIN | [Configure PIN](https://oloid.help/en/articles/11484425-windows-login-how-to-configure-pin-credential-in-the-tenant-admin-portal) |
+| MFA | Password | [Configure Password](https://oloid.help/en/articles/11507597-windows-login-how-to-configure-password-credential-for-windows-login) |
+| MFA | Duo | [Enable Duo MFA](https://oloid.help/en/articles/12412511-windows-login-how-to-enable-duo-mfa-credential-for-windows-login-in-the-tenant-admin-portal) |
+| MFA | TOTP | [Enable TOTP](https://oloid.help/en/articles/17766656-windows-login-2-0-how-to-enable-totp-for-windows-login-in-the-tenant-admin-portal) |
+
+PingOne and Okta MFA are also available on this tab.
+
+**Example combinations:** Badge ID + PIN for shared workstations, or Face for personal devices.
+
+## Step 4: Recommended settings on the Configure tab
+
+Open **Configure > Settings** and review these options. The first two are needed for users to self-enroll from the device.
+
+| Setting | What it does |
+| :-- | :-- |
+| Allow Credential Updates and Enrollment | Lets users enroll or update their own credentials from the Windows Login app ([guide](https://oloid.help/en/articles/10912821-windows-login-how-to-enable-credential-updates-and-enrollment-for-windows-login)) |
+| Enable Windows Default Domain | Pre-fills the domain so users verify with their Windows account during enrollment ([guide](https://oloid.help/en/articles/12266470-windows-login-how-to-enable-windows-default-domain-for-windows-login-in-the-tenant-admin-portal)) |
+| Validate Windows Credential | Checks that the user's Windows credentials are still valid before signing in |
+| Enable Auto Launch Mode | Opens Windows Login automatically on the lock screen, with an optional login-screen timeout |
+| Enable Badge Out | Lets users sign out of Windows by tapping their badge ([guide](https://oloid.help/en/articles/10616183-windows-login-how-to-configure-badge-out-option)) |
+| Master Admin override passcode | Sets a device-admin passcode for the Supervisor App |
+| Apply Endpoint Template | Applies a saved endpoint template when a device pairs |
+| Enable Proxy Configuration | Sends traffic through a proxy (URL, port, username, password) |
+
+If you use rf IDEAS card readers, upload the reader configuration on the **rf IDEAS** tab. See [How to configure rf IDEAS readers](https://oloid.help/en/articles/9399762-windows-login-how-to-configure-rf-ideas-readers-for-nfc-tag).
+
+## Step 5: Optional V2 settings
+
+These settings are specific to Windows Login V2. Defaults work for most first deployments.
+
+•       **Operating modes and cache validity:** choose how devices authenticate online, offline or in hybrid mode, and how long cached user data stays valid. See [Configure Operating Modes and Hybrid Cache Validity](https://oloid.help/en/articles/17212124-windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache-validity-for-windows-login-application) and [Set User Cache Validity](https://oloid.help/en/articles/15431849-windows-login-2-0-how-to-set-user-cache-validity).
+
+•       **Post-login apps:** launch configured applications automatically after sign-in. See [Enable Windows Post-login Module](https://oloid.help/en/articles/15457971-windows-login-v2-0-how-to-enable-windows-post-login-module).
+
+•       **Presence detection alerts:** see [Configure Windows Alert for presence detection](https://oloid.help/en/articles/15701076-windows-login-v2-0-how-to-configure-windows-alert-for-presence-detection).
+
+•       **Branding:** customise the login screen on the **Theme** tab.
+
+**Next step:** Onboard Users & Enroll Credentials

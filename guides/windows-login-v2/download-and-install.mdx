@@ -1,3 +1,94 @@
 ---
 title: "Download & Install Windows Login V2"
 ---
+
+Installing Windows Login V2 takes three steps: download the installer from the Tenant Admin Portal, run the setup wizard on the device, then restart. Windows Login V2 is delivered through the unified **Windows Authenticator** installer, labelled _Oloid Passwordless Login_ on the device.
+
+## Before you start
+
+•       You have Tenant Admin access to the Oloid Tenant Admin Portal.
+
+•       You are a local administrator on the Windows device.
+
+•       The device meets the requirements in [Before You Begin: Requirements & Prerequisites](https://oloid.help/en/articles/13670511-windows-login-v2-0-hardware-and-software-requirements).
+
+•       To pair automatically during setup, have the Auto-Pair config **encoded string** (TEXT format) ready from the Tenant Admin Portal. See [How to Generate and Download Auto-Pair config file](https://oloid.help/en/articles/10441578-windows-login-how-to-generate-and-download-auto-pair-config-file-for-windows-login-in-tenant-admin-portal).
+
+## Step 1: Download the installer
+
+1.      Log in to the **Tenant Admin Portal**.
+
+2.      Click the **User profile** icon at the bottom left of the menu panel.
+
+3.      Select **Tenant Settings**.
+
+4.      Open the **Oloid Apps** tab and go to **Windows Authenticator App V2 Login**.
+
+5.      Choose a version from the **Win-Login-Installer** dropdown and click the **Download** icon.
+
+The installer file saves to your local device. Copy it to each endpoint you plan to install on. Reference: [How to download Windows Login v2.0 installer](https://oloid.help/en/articles/15069295-windows-login-v2-0-how-to-download-windows-login-v2-0-installer-file-from-tenant-admin-portal).
+
+## Step 2: Run the setup wizard
+
+1.      Double-click the **Oloid Passwordless Login** installer file, then click **Start**.
+
+2.      Accept the **End-User License Agreement** and click **Next**.
+
+3.      Keep the default **Destination Folder** and click **Next**.
+
+4.      On the **Capabilities** screen, select the features you need and click **Next**.
+
+5.      On the **Proxy Settings** screen, choose how the device reaches Oloid services and click **Next**.
+
+6.      On the **Autopair Settings** screen, choose a pairing method and click **Next**.
+
+7.      On **Ready to Install**, click **Install**.
+
+### Choosing capabilities
+
+| Capability | What it does | Default |
+| :-- | :-- | :-- |
+| Local Cache Server | Lets users sign in from locally stored data when the network is down or slow | Selected |
+| On-device Face Recognition | Matches faces locally on the device, including offline | Optional |
+| Presence Detection | Detects the user for hands-free login and locks the device when they leave | Optional |
+| Oloid Launcher | Opens configured apps and workflows right after sign-in | Optional |
+| EPIC Integration | Passwordless access into Epic workflows | Optional |
+
+### Choosing a proxy option
+
+•       **None:** connect to Oloid services directly.
+
+•       **Use Local System Proxy:** use the proxy already configured in Windows.
+
+•       **Use Explicit Proxy:** enter a specific proxy server in the **URL** field.
+
+### Choosing a pairing method
+
+•       **Automatic (recommended):** paste the Auto-Pair **encoded string** into the text box. The device pairs itself after the restart.
+
+•       **Manual:** pair after installation, either through the Supervisor App ([guide](https://oloid.help/en/articles/9059601-windows-login-how-to-manually-pair-the-supervisor-app)) or with an Auto-Pair config file on the lock screen ([guide](https://oloid.help/en/articles/17087934-windows-login-how-to-pair-windows-login-app-in-lock-screen-using-auto-pair-config-file)).
+
+## Step 3: Finish and restart
+
+1.      If prompted, install the required components: **Microsoft Visual C++**, **Microsoft [ASP.NET](http://ASP.NET)** and **Windows Desktop Runtime**. For each, accept the license terms, click **Install**, then **Close**. If no prompt appears, skip to the next step.
+
+2.      On **Completing the Oloid Passwordless Login Setup Wizard**, click **Finish**.
+
+3.      When asked to restart, click **Yes**. A restart is required.
+
+**How to confirm it worked:** after the restart, the Oloid app icon appears on the desktop, and the Oloid option appears under **Sign-in options** on the Windows lock screen. Apache CouchDB is installed automatically for the local cache.
+
+Full walkthrough with screenshots: [How to Install and Auto-Pair Windows Login v2.0 App](https://oloid.help/en/articles/13670102-windows-login-v2-0-how-to-install-and-auto-pair-windows-login-v2-0-app).
+
+## Deploying to many devices
+
+For fleet rollouts, install silently and pair automatically instead of running the wizard on each device:
+
+| Method | Guide |
+| :-- | :-- |
+| Microsoft Intune | [Deploy using Microsoft Intune](https://oloid.help/en/articles/15357528-windows-login-v2-0-how-to-deploy-windows-login-v2-0-using-microsoft-intune-mdm) |
+| Microsoft Configuration Manager (SCCM) | [Deploy using SCCM](https://oloid.help/en/articles/15529405-windows-login-v2-0-how-to-deploy-windows-login-v2-0-using-microsoft-configuration-manager-sccm) |
+| ManageEngine Endpoint Central | [Deploy using ManageEngine](https://oloid.help/en/articles/15201297-windows-login-v2-0-how-to-deploy-windows-login-v2-0-using-manageengine-endpoint-central-mdm) |
+| Command line / script | [Deploy using Command Line](https://oloid.help/en/articles/15885299-windows-login-v2-0-how-to-deploy-windows-passwordless-2-0-using-command-line) |
+
+**Next step:** First-Time Configuration
