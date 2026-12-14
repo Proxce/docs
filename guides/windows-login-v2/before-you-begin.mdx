@@ -1,3 +1,72 @@
 ---
 title: "Before You Begin: Requirements & Prerequisites"
 ---
+
+Check every item on this page before you install Windows Login V2. A device that misses a requirement may install but fail to authenticate users.
+
+## Overview
+
+Windows Login V2 is Oloid's passwordless sign-in for Windows. Users unlock a Windows device with Face, Badge, NFC/ID, QR Code or PIN instead of typing a password, and factors can be chained for multi-factor authentication (MFA).
+
+V2 adds online and offline authentication through a local cache, fast user switching, a unified installer, silent and MDM-based deployment, and automatic device pairing during installation. See [Windows Login v2.0 - Overview](https://oloid.help/en/articles/14634022-windows-login-v2-0-overview) for the full feature list.
+
+**Who this guide is for:** IT administrators preparing endpoints and tenant access before the first rollout.
+
+## System requirements
+
+Each Windows endpoint must meet these minimums.
+
+| Component | Minimum requirement |
+| :-- | :-- |
+| Operating system | Windows 10 or later |
+| RAM | 8 GB or more |
+| Hard disk | 256 GB or more |
+| Camera (for Face) | Built-in camera, or an external webcam at 1280 × 720 minimum; 1920 × 1080 recommended |
+| Card reader (for Badge / NFC) | A supported card reader connected to the device |
+| Badge or NFC ID | Issued to each user who will sign in with that credential |
+
+Windows Login may not work correctly on devices without a working camera or NFC module, or with less than 8 GB of RAM. For supported card types, see [Oloid Supported Card Types](https://oloid.help/en/articles/9900195-oloid-supported-card-types). Full details: [Windows Login v2.0 - Hardware and Software Requirements](https://oloid.help/en/articles/13670511-windows-login-v2-0-hardware-and-software-requirements).
+
+**Installed for you:** the installer handles prerequisite components such as .NET, Windows Desktop Runtime, Microsoft Visual C++, [ASP.NET](http://ASP.NET) and Apache CouchDB. You do not need to install them beforehand.
+
+## Access and account prerequisites
+
+•       **Tenant Admin access:** you need a Tenant Admin account in the Oloid Tenant Admin Portal to create the Windows Login application, download the installer and generate pairing files.
+
+•       **Local administrator rights:** the person installing must be a local administrator on each Windows device.
+
+•       **User directory:** users must exist in the Oloid Portal and be assigned to a Connection. See [User Onboarding](https://oloid.help/en/articles/8463554-user-onboarding).
+
+•       **Matching Windows accounts:** for self-enrollment from the device, each user's Primary ID or email ID must match their Windows system account name.
+
+•       **Deployment tool (optional):** for fleet rollouts, have Microsoft Intune, Microsoft Configuration Manager (SCCM) or ManageEngine Endpoint Central ready.
+
+## Network and environment readiness
+
+Windows Login V2 must reach Oloid services from every endpoint. Ask your network team to allow the URLs listed for your environment:
+
+| Environment | URL whitelisting guide |
+| :-- | :-- |
+| Production (US) | [Network URL Whitelisting – PROD (US)](https://oloid.help/en/articles/15135602-windows-login-v2-0-network-url-whitelisting-requirements-for-prod-us-environment) |
+| Production (EU) | [Network URL Whitelisting – PROD (EU)](https://oloid.help/en/articles/15135914-windows-login-v2-0-network-url-whitelisting-requirements-for-prod-eu-environment) |
+| Preview / UAT | [Network URL Whitelisting – Preview/UAT](https://oloid.help/en/articles/15134881-windows-login-v2-0-network-url-whitelisting-requirements-for-preview-uat-environment) |
+
+If devices reach the internet through a proxy, note the proxy address. The installer asks whether to connect directly, use the device's system proxy, or use an explicit proxy URL.
+
+## Readiness checklist
+
+•       ☐ Endpoints run Windows 10 or later with 8 GB RAM and 256 GB disk
+
+•       ☐ Camera and/or card reader connected for the credentials you plan to use
+
+•       ☐ Tenant Admin Portal access confirmed
+
+•       ☐ Local administrator rights on each device
+
+•       ☐ Users created in the Oloid Portal and assigned to a Connection
+
+•       ☐ Oloid URLs whitelisted for your environment
+
+•       ☐ Proxy details collected (if applicable)
+
+**Next step:** Download & Install Windows Login V2
