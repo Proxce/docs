@@ -3768,6 +3768,94 @@
       "source": "/guides",
       "destination": "/guides/windows-login-v2/before-you-begin",
       "permanent": false
+    },
+    {
+      "source": "/platforms/windows",
+      "destination": "/products/windows"
+    },
+    {
+      "source": "/platforms/ios",
+      "destination": "/products/ios"
+    },
+    {
+      "source": "/platforms/android",
+      "destination": "/products/android"
+    },
+    {
+      "source": "/platforms/linux",
+      "destination": "/products/linux"
+    },
+    {
+      "source": "/platforms/web",
+      "destination": "/products/web"
+    },
+    {
+      "source": "/integrations/entra-id",
+      "destination": "/products/entra-id"
+    },
+    {
+      "source": "/integrations/workspace-one",
+      "destination": "/products/workspace-one"
+    },
+    {
+      "source": "/integrations/citrix",
+      "destination": "/products/citrix"
+    },
+    {
+      "source": "/integrations/epic",
+      "destination": "/products/epic"
+    },
+    {
+      "source": "/platform/tenant-admin-portal",
+      "destination": "/products/tenant-admin-portal"
+    },
+    {
+      "source": "/platform/supervisor-portal",
+      "destination": "/products/supervisor-portal"
+    },
+    {
+      "source": "/platform/user-portal",
+      "destination": "/products/user-portal"
+    },
+    {
+      "source": "/reference/troubleshooting",
+      "destination": "/products/troubleshooting"
+    },
+    {
+      "source": "/reference/qrg",
+      "destination": "/products/qrg"
+    },
+    {
+      "source": "/reference/supporting-documents",
+      "destination": "/products/supporting-documents"
+    },
+    {
+      "source": "/reference/product-videos",
+      "destination": "/products/product-videos"
+    },
+    {
+      "source": "/api-reference",
+      "destination": "/products/api-reference"
+    },
+    {
+      "source": "/more/workflow",
+      "destination": "/products/workflow"
+    },
+    {
+      "source": "/more/sso-and-mfa",
+      "destination": "/products/sso-and-mfa"
+    },
+    {
+      "source": "/more/passwordless-authenticator",
+      "destination": "/products/passwordless-authenticator"
+    },
+    {
+      "source": "/more/api-guides",
+      "destination": "/products/api-guides"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/products/changelog"
     }
   ],
   "api": {
@@ -3778,6 +3866,19 @@
     },
     "playground": {
       "display": "interactive"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Help center",
+        "href": "https://oloid.help/en/"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Contact support",
+      "href": "mailto:support@oloid.ai"
     }
   }
 }
