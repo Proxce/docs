@@ -24,9 +24,23 @@
     "build_nav.py turns this into docs.json. Edit this file, never docs.json."
   ],
   "navbar": {
-    "$comment": "The Support button is hidden for now. Move an entry from `hidden_links` back into `links` to bring it back.",
-    "links": [],
+    "$comment": "Navbar links and the primary button (Mintlify navbar). Move an entry to hidden_links to park it.",
+    "links": [
+      {
+        "label": "Help center",
+        "href": "https://oloid.help/en/"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Contact support",
+      "href": "mailto:support@oloid.ai"
+    },
     "hidden_links": [
+      {
+        "label": "System status",
+        "href": "https://oloid.statuspage.io/"
+      },
       {
         "label": "Support",
         "href": "mailto:support@oloid.help"
@@ -91,6 +105,83 @@
     "Windows Login (Healthcare) - Tenant Admin Configuration": "Tenant Admin Configuration",
     "Windows Login (Healthcare)- Reauthentication and User Switching": "Reauthentication and User Switching",
     "Windows Login (Healthcare)-Video Tutorials": "Healthcare"
+  },
+  "homepage": {
+    "$comment": "Front page (index.mdx), rendered by build_nav.write_index and styled by homepage.css. chips/featured take a page path or {group: <top-level group name>}. chips icon: monitor, phone, play, file, book. changelog maps a top-level group to its changelog page; colors pins a card's icon tile (blue, slate, green, violet, cyan, indigo, amber, teal, rose).",
+    "title": "OLOID Documentation",
+    "subtitle": "Find answers, follow guides, and watch product walkthroughs.",
+    "chips": [
+      {
+        "label": "Windows Login",
+        "icon": "monitor",
+        "page": "platforms/windows/windows-login/how-to-install-and-configure-windows-login-agent-app"
+      },
+      {
+        "label": "Device Lock",
+        "icon": "phone",
+        "page": "platforms/android/devicelock/devicelock-app-hardware-and-software-requirements"
+      },
+      {
+        "label": "Videos & How-tos",
+        "icon": "play",
+        "page": "videos"
+      }
+    ],
+    "featured": [
+      {
+        "label": "Shared devices",
+        "page": "platforms/windows/windows-login/how-to-install-and-configure-windows-login-agent-app",
+        "blurb": "Install the Windows Login agent on a PC and connect it to your OLOID tenant."
+      },
+      {
+        "label": "Passwordless sign-in",
+        "page": "platforms/ios/connect-passwordless/getting-started-with-oloid-connect-app-for-passwordless"
+      },
+      {
+        "label": "Identity & access",
+        "page": "platforms/web/webkey/webkey-overview"
+      }
+    ],
+    "changelog": {
+      "Windows": "changelog/windows",
+      "iOS / iPadOS": "changelog/ios",
+      "Android": "changelog/android",
+      "Web & Browsers": "changelog/webkey",
+      "Tenant Admin Portal": "changelog/admin-portal",
+      "User Portal": "changelog/user-portal"
+    },
+    "colors": {
+      "Windows": "blue",
+      "iOS / iPadOS": "slate",
+      "Android": "green",
+      "Web & Browsers": "violet",
+      "Microsoft Entra ID": "blue",
+      "Tenant Admin Portal": "cyan",
+      "User Portal": "rose",
+      "Oloid Workflow": "amber",
+      "Passwordless Authenticator": "indigo"
+    },
+    "footer": {
+      "copyright": "© 2026 OLOID Inc.",
+      "links": [
+        {
+          "label": "Help center",
+          "href": "https://oloid.help/en/"
+        },
+        {
+          "label": "Contact support",
+          "href": "mailto:support@oloid.ai"
+        },
+        {
+          "label": "System status",
+          "href": "https://oloid.statuspage.io/"
+        },
+        {
+          "label": "OLOID.com",
+          "href": "https://www.oloid.com/"
+        }
+      ]
+    }
   },
   "tabs": [
     {

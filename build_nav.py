@@ -635,73 +635,728 @@ def build_tabs(nav, root, report):
 
 INDEX_FILE = "index.mdx"
 LANDING_TITLE = "OLOID documentation"
-LANDING_HEADER = ("Set up and use every OLOID product. Pick a section below, "
-                  "or use the tabs above.")
+LANDING_HEADER = ("Find answers, follow setup guides, and watch product "
+                  "walkthroughs.")
+HOMEPAGE_CSS = "homepage.css"
+MAX_FILTERS = 12                    # homepage.css carries rules for this many tabs
+VIDEO_GROUP_RE = re.compile(r"\bvideos?\b", re.I)
+# Icon-tile colours, cycled over the product cards (classes in homepage.css).
+# A group can pin its own with homepage.colors in navigation.json.
+TILE_COLOURS = ["blue", "slate", "green", "violet", "cyan", "indigo",
+                "amber", "teal", "rose"]
+
+# Line icons (lucide), written as JSX.
+_SVG_OPEN = ('<svg className="oh-i" aria-hidden="true" viewBox="0 0 24 24" fill="none" '
+             'stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">')
+SVG = {
+    "search": '<path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" /><path d="m21 21-4.3-4.3" />',
+    "sparkles": ('<path d="M9.94 14.06A2 2 0 0 0 8.5 12.62L2.37 11.04a.5.5 0 0 1 0-.96'
+                 'L8.5 8.46A2 2 0 0 0 9.94 7.02l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13'
+                 'a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0'
+                 '-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z" /><path d="M20 3v4" />'
+                 '<path d="M22 5h-4" />'),
+    "monitor": ('<path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />'
+                '<path d="M8 21h8" /><path d="M12 17v4" />'),
+    "phone": ('<path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />'
+              '<path d="M12 18h.01" />'),
+    "play": ('<path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718'
+             'l-4.997 2.997A1 1 0 0 1 9 14.996z" /><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0" />'),
+    "file": ('<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706'
+             'l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />'
+             '<path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" />'
+             '<path d="M16 13H8" /><path d="M16 17H8" />'),
+    "files": ('<path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8z" />'
+              '<path d="M15 2v6h6" /><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8'
+              'a2 2 0 0 0 1.73-1" />'),
+    "book": ('<path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2'
+             'L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2'
+             'H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />'),
+    "history": ('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />'
+                '<path d="M3 3v5h5" /><path d="M12 7v5l4 2" />'),
+    "arrow": '<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />',
+    "chat": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />',
+    "external": ('<path d="M15 3h6v6" /><path d="M10 14 21 3" />'
+                 '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />'),
+}
 
 
-def _card_icon(icon):
-    """docs.json icon (a name, or {name, style}) -> Card attributes."""
+def _svg(name):
+    return _SVG_OPEN + SVG[name] + "</svg>"
+
+
+def _jsx(text):
+    """A JSX text node that is safe whatever the text holds."""
+    return "{%s}" % json.dumps(str(text), ensure_ascii=False)
+
+
+def _attr(text):
+    """A JSX attribute value (an expression, so quotes and & are safe)."""
+    return "{%s}" % json.dumps(str(text), ensure_ascii=False)
+
+
+def _icon_tag(icon, size=22):
     if isinstance(icon, dict):
-        attrs = ' icon="%s"' % icon.get("name", "")
-        if icon.get("style"):
-            attrs += ' iconType="%s"' % icon["style"]
-        return attrs
-    return ' icon="%s"' % icon if icon else ""
+        name, style = icon.get("name", ""), icon.get("style")
+    else:
+        name, style = icon, None
+    if not name:
+        return ""
+    attrs = ' icon="%s"' % name
+    if style:
+        attrs += ' iconType="%s"' % style
+    return "<Icon%s size={%d} />" % (attrs, size)
 
 
-def _first_page(pages):
-    flat = flat_pages(pages)
-    return flat[0] if flat else None
+def _front_matter(root, page):
+    """{title, sidebarTitle, description} read from a page's frontmatter."""
+    out = {}
+    path = os.path.join(root, page + ".mdx")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read(8000)
+    except OSError:
+        return out
+    m = re.match(r"---\s*\n(.*?)\n---", text, re.S)
+    if not m:
+        return out
+    for key in ("title", "sidebarTitle", "description"):
+        km = re.search(r"^%s:\s*(.+)$" % key, m.group(1), re.M)
+        if km:
+            val = km.group(1).strip()
+            if val[:1] in "\"'":
+                try:
+                    val = json.loads(val) if val[0] == '"' else val.strip("'")
+                except ValueError:
+                    val = val.strip("\"'")
+            out[key] = val
+    return out
+
+
+def _sub_links(root, grp, limit=3):
+    """(label, href) for a product card: its biggest sub-groups, else its pages."""
+    subs = []
+    for i, page in enumerate(grp.get("pages") or []):
+        if isinstance(page, dict):
+            shown = public_pages(page, bool(grp.get(PUBLIC_KEY)))
+            if shown and not VIDEO_GROUP_RE.search(page.get("group", "")):
+                subs.append((-len(shown), i, page["group"], shown[0]))
+    if subs:
+        subs.sort()
+        return [(label, "/" + first) for _, _, label, first in subs[:limit]]
+    out = []
+    for page in public_pages(grp)[:limit]:
+        fm = _front_matter(root, page)
+        out.append((fm.get("sidebarTitle") or fm.get("title") or page, "/" + page))
+    return out
+
+
+def _video_pages(group, inherited=False, inside=False):
+    """Public pages that sit in a Videos group, at any depth."""
+    public = inherited or bool(group.get(PUBLIC_KEY))
+    inside = inside or bool(VIDEO_GROUP_RE.search(group.get("group", "")))
+    out = []
+    for page in group.get("pages") or []:
+        if isinstance(page, dict):
+            out.extend(_video_pages(page, public, inside))
+        elif public and inside:
+            out.append(page)
+    return out
+
+
+def _plural(n, noun):
+    return "%d %s%s" % (n, noun, "" if n == 1 else "s")
 
 
 def write_index(nav, tabs, root):
-    """A card per section of every visible tab, with its article count."""
+    """The front page, modelled on oloid-docs.passwordless.chatgpt.site.
+
+    Dark hero with search + AI Search, two path cards, a filterable product
+    grid, featured articles and a footer. Styled by homepage.css (scoped
+    under .oloid-home); homepage.js wires the hero buttons. Content knobs
+    live in the `homepage` block of navigation.json.
+    """
+    home = nav.get("homepage") or {}
     drafts = (drafts_tab(nav) or {}).get("tab")
+
+    # (tab name, [(top-level group, its public pages, icon)]) - public only,
+    # so sections behind the login (Advanced / Scoped APIs) are never shown.
+    sections = []
+    for tab in tabs:
+        if tab["tab"] == drafts:
+            continue
+        groups = []
+        for item in tab.get("menu") or [tab]:
+            for grp in item.get("groups") or []:
+                shown = public_pages(grp)
+                if shown:
+                    groups.append((grp, shown, item.get("icon") or grp.get("icon")))
+        if groups:
+            sections.append((tab["tab"], groups))
+    if len(sections) > MAX_FILTERS:
+        print("  ! homepage: %d tabs, homepage.css filters only %d"
+              % (len(sections), MAX_FILTERS))
+
+    by_name = {g["group"]: shown for _, gs in sections for g, shown, _ in gs}
+    icon_of = {g["group"]: icon for _, gs in sections for g, _, icon in gs}
+    all_pages, videos = set(), set()
+    group_videos = {}
+    for _, gs in sections:
+        for grp, shown, _ in gs:
+            all_pages.update(shown)
+            vids = set(_video_pages(grp))
+            group_videos[grp["group"]] = vids
+            videos |= vids
+    articles = {p for p in all_pages
+                if p not in videos and not p.startswith(("changelog/", "api-reference/"))}
+
+    def target(entry):
+        if entry.get("page"):
+            return entry["page"]
+        shown = by_name.get(entry.get("group") or "")
+        return shown[0] if shown else None
+
+    pinned = home.get("colors") or {}
+    colour_of, n_card = {}, 0
+    for _, gs in sections:
+        for grp, _, _ in gs:
+            colour_of[grp["group"]] = pinned.get(grp["group"]) or \
+                TILE_COLOURS[n_card % len(TILE_COLOURS)]
+            n_card += 1
+
+    slug_of = {p["name"]: p["slug"] for p in _products(nav, tabs, root)}
+
+    title = home.get("title") or LANDING_TITLE
     out = ["---",
            "title: %s" % json.dumps(LANDING_TITLE),
            "description: %s" % json.dumps("Every OLOID guide and help article, by product"),
            "canonical: %s" % json.dumps(SITE_URL + "/"),
            "public: true",
+           'mode: "custom"',
            "---",
            "",
-           "{/* generated by build_nav.py - edit navigation.json, not this file */}",
+           "{/* generated by build_nav.py - edit navigation.json (\"homepage\"), not this file */}",
            "",
-           LANDING_HEADER,
-           ""]
+           '<div className="oloid-home not-prose">',
+           # ---- hero
+           '<section className="oh-hero">',
+           '  <div className="oh-wrap oh-hero-wrap">',
+           '    <div className="oh-art" aria-hidden="true"></div>',
+           '    <div className="oh-hero-copy">',
+           '      <h1 className="oh-title">%s</h1>' % _jsx(title),
+           '      <p className="oh-sub">%s</p>' % _jsx(home.get("subtitle") or LANDING_HEADER),
+           ]
+    out += _search_row()
+    chips = [(c.get("label"), target(c), c.get("icon") or "file")
+             for c in home.get("chips") or []]
+    chips = [c for c in chips if c[0] and c[1]]
+    if chips:
+        out.append('      <div className="oh-quick" role="navigation" aria-label="Quick links">')
+        for label, page, icon in chips:
+            out.append('        <a href="/%s">%s%s</a>'
+                       % (page, _svg(icon if icon in SVG else "file"), _jsx(label)))
+        out.append('      </div>')
+    out += ['    </div>', '  </div>', '</section>',
+            '<div className="oh-wrap oh-body">']
+
+    # ---- path cards
+    video_first = sorted(videos)[0] if videos else None
+    video_href = "/" + VIDEOS_FILE if videos else None
+    paths = [("blue", "files", "Help articles", len(articles),
+              "Find setup instructions and troubleshooting tips.", "/" + KB_FILE)]
+    if videos and video_href:
+        paths.append(("violet", "play", "Product videos", len(videos),
+                      "Watch short walkthroughs of OLOID apps and admin tasks.",
+                      video_href))
+    out.append('<section className="oh-paths">')
+    for colour, icon, label, n, blurb, href in paths:
+        out += ['  <a className="oh-path oh-%s" href="%s">' % (colour, href),
+                '    <span className="oh-symbol">%s</span>' % _svg(icon),
+                '    <span className="oh-path-info">',
+                '      <span className="oh-path-title">%s<span className="oh-badge">%s</span></span>'
+                % (_jsx(label), _jsx("{:,}".format(n))),
+                '      <span className="oh-path-desc">%s</span>' % _jsx(blurb),
+                '    </span>',
+                '    %s' % _svg("arrow").replace('className="oh-i"', 'className="oh-i oh-path-arrow"'),
+                '  </a>']
+    out.append('</section>')
+
+    # ---- product grid, filtered by CSS radio buttons (no script needed)
+    changelog = home.get("changelog") or {}
+    out += ['<section className="oh-products">',
+            '  <input type="radio" name="oh-filter" id="oh-f-0" className="oh-radio" defaultChecked />']
+    for i in range(1, len(sections) + 1):
+        out.append('  <input type="radio" name="oh-filter" id="oh-f-%d" className="oh-radio" />' % i)
+    out += ['  <div className="oh-head">',
+            '    <h2 className="oh-h2" id="browse-by-product">Browse by product</h2>',
+            '    <div className="oh-filters" role="group" aria-label="Filter products">',
+            '      <label htmlFor="oh-f-0">All</label>']
+    for i, (name, _) in enumerate(sections, 1):
+        out.append('      <label htmlFor="oh-f-%d">%s</label>' % (i, _jsx(name)))
+    out += ['    </div>', '  </div>', '  <div className="oh-grid">']
+    for i, (name, groups) in enumerate(sections, 1):
+        for grp, shown, icon in groups:
+            gname = grp["group"]
+            n_art = sum(1 for p in shown if p in articles)
+            n_vid = len(group_videos.get(gname) or ())
+            out += ['    <div className="oh-card" data-tab="%d">' % i,
+                    '      <a className="oh-main" href="/%s/%s">' % (PRODUCTS_DIR, slug_of[gname]),
+                    '        <span className="oh-symbol oh-%s">%s</span>'
+                    % (colour_of[gname], _icon_tag(icon)),
+                    '        <span className="oh-card-title">%s</span>' % _jsx(gname),
+                    '      </a>']
+            links = _sub_links(root, grp)
+            if links:
+                out.append('      <div className="oh-topics">')
+                for label, href in links:
+                    out.append('        <a href="%s">%s</a>' % (href, _jsx(label)))
+                out.append('      </div>')
+            out.append('      <div className="oh-totals">')
+            if n_art:
+                out.append('        <a href="/%s">%s%s</a>'
+                           % (next(p for p in shown if p in articles), _svg("file"),
+                              _jsx(_plural(n_art, "article"))))
+            elif not n_vid:
+                out.append('        <a href="/%s">%s%s</a>'
+                           % (shown[0], _svg("file"), _jsx(_plural(len(shown), "page"))))
+            if n_vid:
+                out.append('        <a href="/%s">%s%s</a>'
+                           % (sorted(group_videos[gname], key=shown.index)[0], _svg("play"),
+                              _jsx(_plural(n_vid, "video"))))
+            log = changelog.get(gname)
+            if log and os.path.isfile(os.path.join(root, log + ".mdx")):
+                out.append('        <a className="oh-history" href="/%s" title=%s>%s<span>Changes</span></a>'
+                           % (log, _attr(gname + " changelog"), _svg("history")))
+            out += ['      </div>', '    </div>']
+    out += ['  </div>', '</section>']
+
+    # ---- featured pages
+    featured = []
+    for entry in home.get("featured") or []:
+        page = target(entry)
+        if not page or page not in all_pages:
+            print("  ! homepage: featured page not public or not found: %s" % page)
+            continue
+        fm = _front_matter(root, page)
+        where = next((g["group"] for _, gs in sections for g, shown, _ in gs
+                      if page in shown), "")
+        featured.append((page, entry.get("label") or where, where,
+                         entry.get("title") or fm.get("title") or page,
+                         entry.get("blurb") or fm.get("description") or ""))
+    if featured:
+        out += ['<section className="oh-featured">',
+                '  <div className="oh-head">',
+                '    <h2 className="oh-h2">Featured articles</h2>',
+                '    <a className="oh-more" href="#browse-by-product">Browse all products%s</a>'
+                % _svg("arrow"),
+                '  </div>',
+                '  <div className="oh-glist">']
+        for page, label, where, ftitle, blurb in featured:
+            out += ['    <a className="oh-journey" href="/%s">' % page,
+                    '      <span className="oh-entry-label"><span className="oh-symbol oh-%s">%s</span>%s</span>'
+                    % (colour_of.get(where, "blue"), _icon_tag(icon_of.get(where), 18), _jsx(label)),
+                    '      <span className="oh-entry-title">%s</span>' % _jsx(ftitle)]
+            if blurb:
+                out.append('      <span className="oh-entry-desc">%s</span>' % _jsx(blurb))
+            out += ['      <span className="oh-entry-foot">%s<span>Read article</span></span>' % _svg("book"),
+                    '    </a>']
+        out += ['  </div>', '</section>']
+    out.append('</div>')
+
+    # ---- footer
+    out += _footer(nav)
+    out.append('</div>')
+    with open(os.path.join(root, INDEX_FILE), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(out).rstrip() + "\n")
+
+
+# ---------------------------------------------------------------------------
+#  Product, Knowledge Base and Videos pages (same look as the front page)
+# ---------------------------------------------------------------------------
+#  products/<slug>.mdx  one landing page per top-level group (a product card)
+#  knowledge-base.mdx    every help article, by product and section
+#  videos.mdx            every product video, by product
+#  None sits in a tab (mode: custom, no sidebar), like index.mdx. Each carries
+#  GENERATED_PAGE_MARK; a products/ page with the mark that a run did not
+#  write is deleted. The product folders (/platforms/windows, ...) redirect to
+#  their product page: those redirects are rewritten in docs.json on each run
+#  (every redirect whose destination starts with /products/ is replaced).
+
+PRODUCTS_DIR = "products"
+KB_FILE = "knowledge-base"
+VIDEOS_FILE = "videos"
+GENERATED_PAGE_MARK = "generated by build_nav.py"
+SECTION_LINKS = 5                   # article links shown per section card
+VIDEO_TILES = 9                     # videos shown per product on /videos
+
+
+def _slug(text):
+    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+
+
+class _Titles(object):
+    """Page path -> short title, read from frontmatter once."""
+    def __init__(self, root):
+        self.root, self.cache = root, {}
+
+    def __call__(self, page):
+        if page not in self.cache:
+            fm = _front_matter(self.root, page)
+            t = fm.get("sidebarTitle") or fm.get("title") or page.rsplit("/", 1)[-1]
+            self.cache[page] = VIDEO_SUFFIX_TITLE_RE.sub("", t).strip() or t
+        return self.cache[page]
+
+
+VIDEO_SUFFIX_TITLE_RE = re.compile(r"\s*[-–]\s*video tutorials?\s*$", re.I)
+
+
+def _products(nav, tabs, root):
+    """Every top-level group on the front page, with what its pages need."""
+    drafts = (drafts_tab(nav) or {}).get("tab")
+    home = nav.get("homepage") or {}
+    pinned = home.get("colors") or {}
+    # a top-level group's folder is its tab slug + its own slug (navigation.json)
+    folders = {}
+    for t in nav.get("tabs") or []:
+        for g in t.get("groups") or []:
+            if g.get("group") and g.get("slug"):
+                folders.setdefault(g["group"], "/".join(x for x in (t.get("slug"), g["slug"]) if x))
+    out, used, n = [], set(), 0
     for tab in tabs:
         if tab["tab"] == drafts:
             continue
-        sections = []                       # (heading or None, [groups])
-        if tab.get("menu"):
-            for item in tab["menu"]:
-                sections.append((item.get("item"), item.get("groups") or []))
-        else:
-            sections.append((None, tab.get("groups") or []))
-        # index.mdx is public: a group is listed only for its public pages, so
-        # sections behind the login (Advanced / Scoped APIs) are never
-        # advertised. A group that is not public itself but holds public
-        # sub-groups (API Reference) is listed with those pages only.
-        sections = [(h, [(g, public_pages(g)) for g in gs]) for h, gs in sections]
-        sections = [(h, [(g, ps) for g, ps in gs if ps]) for h, gs in sections]
-        sections = [(h, gs) for h, gs in sections if gs]
-        if not sections:
+        for item in tab.get("menu") or [tab]:
+            for grp in item.get("groups") or []:
+                shown = public_pages(grp)
+                if not shown:
+                    continue
+                videos = _video_pages(grp)
+                folder = folders.get(grp["group"])
+                if not folder:
+                    folder = os.path.commonpath(shown) if len(shown) > 1 else os.path.dirname(shown[0])
+                    folder = folder.replace(os.sep, "/")
+                slug = _slug(folder.rsplit("/", 1)[-1] or grp["group"])
+                if slug in used:
+                    slug = _slug(folder.replace("/", "-"))
+                used.add(slug)
+                out.append({
+                    "name": grp["group"], "tab": tab["tab"], "group": grp,
+                    "icon": item.get("icon") or grp.get("icon"),
+                    "pages": shown, "videos": [p for p in shown if p in set(videos)],
+                    "folder": folder, "slug": slug,
+                    "colour": pinned.get(grp["group"]) or TILE_COLOURS[n % len(TILE_COLOURS)],
+                })
+                n += 1
+    # an article is a page in no Videos group anywhere (the front page's rule)
+    all_videos = set()
+    for prod in out:
+        all_videos.update(prod["videos"])
+    for prod in out:
+        prod["articles"] = [p for p in prod["pages"] if p not in all_videos
+                            and not p.startswith(("changelog/", "api-reference/"))]
+    return out
+
+
+def _sections(prod):
+    """[(label, [public pages])] for a product: its root pages, then sub-groups.
+
+    Videos groups are left out here (the product page lists them apart).
+    """
+    grp = prod["group"]
+    public = bool(grp.get(PUBLIC_KEY))
+    loose, subs = [], []
+    for page in grp.get("pages") or []:
+        if isinstance(page, dict):
+            if VIDEO_GROUP_RE.search(page.get("group", "")):
+                continue
+            shown = public_pages(page, public)
+            if shown:
+                subs.append((page["group"], shown))
+        elif public:
+            loose.append(page)
+    vids = set(prod["videos"])
+    loose = [p for p in loose if p not in vids]
+    out = ([("General", loose)] if loose else []) + subs
+    return out
+
+
+def _page_head(title, description, canonical_path, mode="custom"):
+    return ["---",
+            "title: %s" % json.dumps(title, ensure_ascii=False),
+            "description: %s" % json.dumps(description, ensure_ascii=False),
+            "canonical: %s" % json.dumps(SITE_URL + canonical_path),
+            "public: true",
+            'mode: "%s"' % mode,
+            "---",
+            "",
+            "{/* %s - edit navigation.json (\"homepage\"), not this file */}" % GENERATED_PAGE_MARK,
+            ""]
+
+
+def _search_row(placeholder="Search the docs…"):
+    """The hero search box (AI Search inside it) and the separate Ask AI button."""
+    return ['      <div className="oh-search-row">',
+            '        <div className="oh-search-box">',
+            '          <button type="button" className="oh-search" data-oloid-open="search" aria-label="Search the docs">',
+            '            %s' % _svg("search"),
+            '            <span className="oh-search-text">%s</span>' % _jsx(placeholder),
+            '            <kbd className="oh-kbd">Ctrl K</kbd>',
+            '          </button>',
+            '          <button type="button" className="oh-ai" data-oloid-open="assistant" title="Ask Mintlify\'s AI assistant">',
+            '            %s' % _svg("sparkles"),
+            '            <span>AI Search</span>',
+            '          </button>',
+            '        </div>',
+            '        <button type="button" className="oh-ask" data-oloid-open="ask" title="Chat with Ask Oloid">',
+            '          %s' % _svg("chat"),
+            '          <span>Ask AI</span>',
+            '        </button>',
+            '      </div>']
+
+
+def _sub_hero(crumbs, title, sub, icon_html=""):
+    """A shorter hero band for the inner pages, with breadcrumbs."""
+    out = ['<section className="oh-hero oh-hero-sm">',
+           '  <div className="oh-wrap oh-hero-wrap">',
+           '    <div className="oh-art" aria-hidden="true"></div>',
+           '    <div className="oh-hero-copy">',
+           '      <div className="oh-crumbs" role="navigation" aria-label="Breadcrumb">']
+    for i, (label, href) in enumerate(crumbs):
+        if i:
+            out.append('        <span className="oh-crumb-sep">/</span>')
+        out.append('        <a href="%s">%s</a>' % (href, _jsx(label)))
+    out.append('      </div>')
+    if icon_html:
+        out.append('      <div className="oh-hero-title-row">%s<h1 className="oh-title">%s</h1></div>'
+                   % (icon_html, _jsx(title)))
+    else:
+        out.append('      <h1 className="oh-title">%s</h1>' % _jsx(title))
+    out.append('      <p className="oh-sub">%s</p>' % _jsx(sub))
+    out += _search_row()
+    out += ['    </div>', '  </div>', '</section>']
+    return out
+
+
+def _section_card(label, pages, titles, more_href, anchor=None, limit=SECTION_LINKS):
+    out = ['    <div className="oh-sec"%s>' % (' id="%s"' % anchor if anchor else ""),
+           '      <a className="oh-sec-head" href="/%s">' % pages[0],
+           '        <span className="oh-sec-title">%s</span>' % _jsx(label),
+           '        <span className="oh-sec-count">%s</span>' % _jsx(str(len(pages))),
+           '      </a>',
+           '      <ul className="oh-sec-list">']
+    for page in pages[:limit]:
+        out.append('        <li><a href="/%s">%s</a></li>' % (page, _jsx(titles(page))))
+    out.append('      </ul>')
+    rest = len(pages) - limit
+    if rest > 0:
+        out.append('      <a className="oh-sec-more" href="%s">%s%s</a>'
+                   % (more_href, _jsx("View all %d" % len(pages)), _svg("arrow")))
+    out.append('    </div>')
+    return out
+
+
+def _video_tiles(pages, titles, limit=None):
+    out = ['  <div className="oh-vgrid">']
+    for page in pages[:limit] if limit else pages:
+        out.append('    <a className="oh-vtile" href="/%s"><span className="oh-vplay">%s</span>'
+                   '<span className="oh-vtitle">%s</span></a>' % (page, _svg("play"), _jsx(titles(page))))
+    out.append('  </div>')
+    return out
+
+
+def _footer(nav):
+    foot = (nav.get("homepage") or {}).get("footer") or {}
+    out = ['<div className="oh-footer" role="contentinfo">',
+           '  <div className="oh-wrap oh-footer-wrap">',
+           '    <span>%s</span>' % _jsx(foot.get("copyright") or "© OLOID Inc.")]
+    if foot.get("links"):
+        out.append('    <div className="oh-footer-links" role="navigation" aria-label="Footer">')
+        for link in foot["links"]:
+            out.append('      <a href=%s%s>%s</a>'
+                       % (_attr(link["href"]),
+                          ' target="_blank" rel="noopener noreferrer"' if link["href"].startswith("http") else "",
+                          _jsx(link["label"])))
+        out.append('    </div>')
+    out += ['  </div>', '</div>']
+    return out
+
+
+def _write(root, rel, lines):
+    path = os.path.join(root, rel + ".mdx")
+    os.makedirs(os.path.dirname(path) or root, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines).rstrip() + "\n")
+
+
+def _articles_of(prod):
+    return prod["articles"]
+
+
+def write_product_pages(nav, tabs, root):
+    """products/<slug>.mdx for every product card. Returns the written paths."""
+    titles = _Titles(root)
+    changelog = (nav.get("homepage") or {}).get("changelog") or {}
+    written = []
+    for prod in _products(nav, tabs, root):
+        arts, vids = _articles_of(prod), prod["videos"]
+        bits = []
+        if arts:
+            bits.append(_plural(len(arts), "article"))
+        if vids:
+            bits.append(_plural(len(vids), "video"))
+        if not bits:
+            bits.append(_plural(len(prod["pages"]), "page"))
+        sub = "%s in %s." % (" and ".join(bits), prod["tab"])
+        icon = '<span className="oh-symbol oh-symbol-lg oh-%s">%s</span>' % (prod["colour"], _icon_tag(prod["icon"], 26))
+        rel = "%s/%s" % (PRODUCTS_DIR, prod["slug"])
+        out = _page_head(prod["name"], "%s documentation: %s" % (prod["name"], sub.rstrip(".")), "/" + rel)
+        out.append('<div className="oloid-home not-prose">')
+        out += _sub_hero([("Home", "/"), (prod["tab"], "/#browse-by-product")],
+                         prod["name"], sub, icon)
+        out.append('<div className="oh-wrap oh-body">')
+        # quick facts row
+        out.append('<div className="oh-facts">')
+        if arts:
+            out.append('  <a href="#sections">%s%s</a>' % (_svg("file"), _jsx(_plural(len(arts), "article"))))
+        if vids:
+            out.append('  <a href="#videos">%s%s</a>' % (_svg("play"), _jsx(_plural(len(vids), "video"))))
+        log = changelog.get(prod["name"])
+        if log and os.path.isfile(os.path.join(root, log + ".mdx")):
+            out.append('  <a href="/%s">%s<span>Changelog</span></a>' % (log, _svg("history")))
+        out.append('  <a href="/%s">%s<span>Open in the docs</span></a>' % (prod["pages"][0], _svg("book")))
+        out.append('</div>')
+        secs = _sections(prod)
+        if secs:
+            out += ['<section className="oh-sections">',
+                    '  <div className="oh-head"><h2 className="oh-h2" id="sections">Sections</h2></div>',
+                    '  <div className="oh-sec-grid">']
+            for label, pages in secs:
+                anchor = "s-" + _slug(label)
+                out += _section_card(label, pages, titles, "/" + pages[0], anchor)
+            out += ['  </div>', '</section>']
+        if vids:
+            out += ['<section className="oh-videos">',
+                    '  <div className="oh-head"><h2 className="oh-h2" id="videos">Videos</h2>'
+                    '<a className="oh-more" href="/videos">All product videos%s</a></div>' % _svg("arrow")]
+            out += _video_tiles(vids, titles)
+            out.append('</section>')
+        out.append('</div>')
+        out += _footer(nav)
+        out.append('</div>')
+        _write(root, rel, out)
+        written.append(rel)
+    # retire product pages from groups that no longer exist
+    pdir = os.path.join(root, PRODUCTS_DIR)
+    if os.path.isdir(pdir):
+        for name in os.listdir(pdir):
+            rel = "%s/%s" % (PRODUCTS_DIR, name[:-4])
+            if name.endswith(".mdx") and rel not in written:
+                path = os.path.join(pdir, name)
+                with open(path, encoding="utf-8") as fh:
+                    if GENERATED_PAGE_MARK in fh.read(2000):
+                        os.remove(path)
+    return written
+
+
+def _filter_bar(names):
+    out = ['  <input type="radio" name="oh-filter" id="oh-f-0" className="oh-radio" defaultChecked />']
+    for i in range(1, len(names) + 1):
+        out.append('  <input type="radio" name="oh-filter" id="oh-f-%d" className="oh-radio" />' % i)
+    out.append('  <div className="oh-filters oh-filters-left" role="group" aria-label="Filter by area">')
+    out.append('    <label htmlFor="oh-f-0">All</label>')
+    for i, name in enumerate(names, 1):
+        out.append('    <label htmlFor="oh-f-%d">%s</label>' % (i, _jsx(name)))
+    out.append('  </div>')
+    return out
+
+
+def write_kb_page(nav, tabs, root):
+    """knowledge-base.mdx: every help article, by product and section."""
+    titles = _Titles(root)
+    prods = [p for p in _products(nav, tabs, root) if _articles_of(p)]
+    tab_names = []
+    for p in prods:
+        if p["tab"] not in tab_names:
+            tab_names.append(p["tab"])
+    total = len({a for p in prods for a in _articles_of(p)})
+    out = _page_head("Knowledge Base", "Every OLOID help article, by product", "/" + KB_FILE)
+    out.append('<div className="oloid-home not-prose">')
+    out += _sub_hero([("Home", "/")], "Knowledge Base",
+                     "%s across %d products: setup instructions, admin guides and troubleshooting."
+                     % ("{:,} articles".format(total), len(prods)))
+    out += ['<div className="oh-wrap oh-body">', '<section className="oh-products">']
+    out += _filter_bar(tab_names)
+    for p in prods:
+        arts = set(_articles_of(p))
+        out += ['  <div className="oh-kb-block oh-card-filter" data-tab="%d">' % (tab_names.index(p["tab"]) + 1),
+                '    <div className="oh-kb-head">',
+                '      <a className="oh-main" href="/%s/%s">' % (PRODUCTS_DIR, p["slug"]),
+                '        <span className="oh-symbol oh-%s">%s</span>' % (p["colour"], _icon_tag(p["icon"])),
+                '        <span className="oh-card-title">%s</span>' % _jsx(p["name"]),
+                '      </a>',
+                '      <span className="oh-kb-count">%s</span>' % _jsx(_plural(len(arts), "article")),
+                '      <a className="oh-more" href="/%s/%s">Product page%s</a>' % (PRODUCTS_DIR, p["slug"], _svg("arrow")),
+                '    </div>',
+                '    <div className="oh-sec-grid">']
+        for label, pages in _sections(p):
+            pages = [x for x in pages if x in arts]
+            if pages:
+                out += _section_card(label, pages, titles,
+                                     "/%s/%s#s-%s" % (PRODUCTS_DIR, p["slug"], _slug(label)))
+        out += ['    </div>', '  </div>']
+    out += ['</section>', '</div>']
+    out += _footer(nav)
+    out.append('</div>')
+    _write(root, KB_FILE, out)
+    return len(tab_names)
+
+
+def write_videos_page(nav, tabs, root):
+    """videos.mdx: every product video, by product."""
+    titles = _Titles(root)
+    prods = [p for p in _products(nav, tabs, root) if p["videos"]]
+    tab_names = []
+    for p in prods:
+        if p["tab"] not in tab_names:
+            tab_names.append(p["tab"])
+    total = len({v for p in prods for v in p["videos"]})
+    out = _page_head("Videos & How-tos", "Every OLOID product walkthrough video, by product", "/" + VIDEOS_FILE)
+    out.append('<div className="oloid-home not-prose">')
+    out += _sub_hero([("Home", "/")], "Videos & How-tos",
+                     "%s: short walkthroughs of OLOID apps and admin tasks." % _plural(total, "video"))
+    out += ['<div className="oh-wrap oh-body">', '<section className="oh-products">']
+    out += _filter_bar(tab_names)
+    for p in prods:
+        out += ['  <div className="oh-kb-block oh-card-filter" data-tab="%d">' % (tab_names.index(p["tab"]) + 1),
+                '    <div className="oh-kb-head">',
+                '      <a className="oh-main" href="/%s/%s">' % (PRODUCTS_DIR, p["slug"]),
+                '        <span className="oh-symbol oh-%s">%s</span>' % (p["colour"], _icon_tag(p["icon"])),
+                '        <span className="oh-card-title">%s</span>' % _jsx(p["name"]),
+                '      </a>',
+                '      <span className="oh-kb-count">%s</span>' % _jsx(_plural(len(p["videos"]), "video"))]
+        if len(p["videos"]) > VIDEO_TILES:
+            out.append('      <a className="oh-more" href="/%s/%s#videos">%s%s</a>'
+                       % (PRODUCTS_DIR, p["slug"], _jsx("All %d videos" % len(p["videos"])), _svg("arrow")))
+        out.append('    </div>')
+        out += ["  " + l for l in _video_tiles(p["videos"], titles, VIDEO_TILES)]
+        out.append('  </div>')
+    out += ['</section>', '</div>']
+    out += _footer(nav)
+    out.append('</div>')
+    _write(root, VIDEOS_FILE, out)
+    return len(tab_names)
+
+
+def product_redirects(nav, tabs, root):
+    """[{source, destination}] from each product's folder to its product page."""
+    out = []
+    for prod in _products(nav, tabs, root):
+        folder = prod["folder"].strip("/")
+        if not folder or os.path.isfile(os.path.join(root, folder + ".mdx")):
             continue
-        out += ["## %s" % tab["tab"], ""]
-        for heading, groups in sections:
-            if heading:
-                out += ["### %s" % heading, ""]
-            out.append("<Columns cols={3}>")
-            for grp, shown in groups:
-                n = len(shown)
-                first = shown[0]
-                href = ' href="/%s"' % first if first else ""
-                out.append('  <Card title=%s%s%s>'
-                           % (json.dumps(grp["group"]), _card_icon(grp.get("icon")), href))
-                out.append("    %d article%s" % (n, "" if n == 1 else "s"))
-                out.append("  </Card>")
-            out += ["</Columns>", ""]
-    with open(os.path.join(root, INDEX_FILE), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(out).rstrip() + "\n")
+        out.append({"source": "/" + folder,
+                    "destination": "/%s/%s" % (PRODUCTS_DIR, prod["slug"])})
+    return out
 
 
 def public_pages(group, inherited=False):
@@ -899,7 +1554,8 @@ def main():
           % (len(placed), "to write" if args.dry_run else "written", len(retired)))
 
     # index.mdx is in no tab, but it is the page at / and must stay
-    stranded = orphans(root, listed + report["hidden_pages"] + [INDEX_FILE[:-4]])
+    stranded = orphans(root, listed + report["hidden_pages"] + [INDEX_FILE[:-4], KB_FILE, VIDEOS_FILE])
+    stranded = [p for p in stranded if not p.startswith(PRODUCTS_DIR + "/")]
     if stranded:
         print("\n%d page(s) on disk that no group claims:" % len(stranded))
         for page in stranded[:15]:
@@ -914,6 +1570,12 @@ def main():
     with open(docs_path, encoding="utf-8") as fh:
         docs = json.load(fh)
     docs["navigation"] = {"tabs": tabs}
+    # product folders -> product pages; every redirect into /products/ is ours
+    kept = [r for r in docs.get("redirects") or []
+            if not str(r.get("destination", "")).startswith("/%s/" % PRODUCTS_DIR)]
+    ours = product_redirects(nav, tabs, root)
+    taken = {r.get("source") for r in kept}
+    docs["redirects"] = kept + [r for r in ours if r["source"] not in taken]
     navbar = nav.get("navbar") or {}
     if navbar.get("links") is not None or navbar.get("primary"):
         keep = {k: v for k, v in navbar.items()
@@ -926,6 +1588,11 @@ def main():
     print("\nwritten to %s" % docs_path)
     write_index(nav, tabs, root)
     print("written to %s" % os.path.join(root, INDEX_FILE))
+    products = write_product_pages(nav, tabs, root)
+    write_kb_page(nav, tabs, root)
+    write_videos_page(nav, tabs, root)
+    print("written: %d product pages, %s.mdx, %s.mdx, %d product redirects"
+          % (len(products), KB_FILE, VIDEOS_FILE, len(ours)))
     return 0
 
 
