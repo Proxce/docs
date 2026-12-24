@@ -171,7 +171,8 @@
                               "platforms/windows/windows-login/v1/setting-up-and-using-windows-login"
                             ],
                             "public": true
-                          }
+                          },
+                          "test-document"
                         ],
                         "icon": "1",
                         "public": true,
