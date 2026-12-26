@@ -61,9 +61,9 @@ on:
         default: true
 
 permissions:
-  contents: write        # merge PRs, delete their branches
-  pull-requests: write   # comment on PRs
-  statuses: write        # set the "Jira gate" status
+  contents: write # merge PRs, delete their branches
+  pull-requests: write # comment on PRs
+  statuses: write # set the "Jira gate" status
 
 # One sweep at a time, so two merges never race. A newer sweep replacing a
 # queued one loses nothing: every sweep checks every open PR.
@@ -86,6 +86,9 @@ jobs:
           PUBLISHED_STATUS: ${{ vars.JIRA_PUBLISHED_STATUS || 'Published,MovedToProd' }}
           PARENT_PROJECTS: ${{ vars.PARENT_PROJECTS || 'XD,CYB,CV' }}
           PARENT_STATUS_MAP: ${{ vars.PARENT_STATUS_MAP || '{"MovedToProd":"Published","Done":"Published"}' }}
+          ROLLBACK_FROM: ${{ vars.ROLLBACK_FROM || 'To Test' }}
+          ROLLBACK_TO: ${{ vars.ROLLBACK_TO || 'Backlog,To Do,Selected for Development,In Progress,Dev Done,Reopened' }}
+          ROLLBACK_DOCU_STATUS: ${{ vars.ROLLBACK_DOCU_STATUS || 'Draft' }}
           SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://docs.oloid-demo.com' }}
           MERGE_METHOD: ${{ vars.MERGE_METHOD || 'squash' }}
         with:
@@ -186,6 +189,34 @@ jobs:
                 (pr.reviewDecision === null && states.includes('APPROVED') && !states.includes('CHANGES_REQUESTED'));
             }
 
+                        const ROLLBACK_TO = E.ROLLBACK_TO.split(',').map(lc).filter(Boolean);
+
+            // Time of the newest status change that matches, or 0.
+            async function lastMove(key, match) {
+              const issue = await jira('GET', `issue/${key}?fields=status&expand=changelog`);
+              const times = (issue?.changelog?.histories || [])
+                .filter(h => h.items.some(i => i.field === 'status' && match(lc(i.fromString), lc(i.toString))))
+                .map(h => Date.parse(h.created));
+              return Math.max(0, ...times);
+            }
+
+            async function rollBack(t) {
+              if (lc(t.status) !== lc(E.FOLLOW_STATUS)) return false;
+              for (const p of t.parents) {
+                if (!ROLLBACK_TO.includes(lc(p.status))) continue;
+                const back = await lastMove(p.key, (from, to) => from === lc(E.ROLLBACK_FROM) && ROLLBACK_TO.includes(to));
+                if (!back) continue;             // the parent never came back from To Test
+                const approved = await lastMove(t.key, (from, to) => to === lc(E.FOLLOW_STATUS));
+                if (approved > back) continue;   // approved again after the rollback
+                if (!await moveTicket(t.key, E.ROLLBACK_DOCU_STATUS)) return true;
+                core.notice(`${t.key}: ${E.FOLLOW_STATUS} -> ${E.ROLLBACK_DOCU_STATUS} because ${p.key} went back to ${p.status}`);
+                await jiraComment(t.key, `Moved back to ${E.ROLLBACK_DOCU_STATUS} automatically: parent ${p.key} went from ${E.ROLLBACK_FROM} back to ${p.status}. ` +
+                  `Check the docs, then move ${t.key} to ${E.FOLLOW_STATUS} again.`);
+                return true;
+              }
+              return false;
+            }
+
             // ---- Follow the parent ---------------------------------------------------
             // A DOCU ticket in FOLLOW_STATUS (Approved) moves when a parent reaches a
             // status in PARENT_STATUS_MAP, but only if it has an approved, non-draft PR
@@ -199,6 +230,7 @@ jobs:
               if (!pr) { core.info(`${key}: no open PR into main, not touching it`); return; }
               const t = await ticket(key);
               if (!t) return;
+              if (await rollBack(t)) return;
               const hit = t.parents.find(p => STATUS_MAP[lc(p.status)]);
               if (!hit) return;
               const target = STATUS_MAP[lc(hit.status)];
