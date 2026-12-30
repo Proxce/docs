@@ -172,6 +172,7 @@
                             ],
                             "public": true
                           },
+                          "platforms/windows/windows-login/test-doc",
                           "test-document"
                         ],
                         "icon": "1",
