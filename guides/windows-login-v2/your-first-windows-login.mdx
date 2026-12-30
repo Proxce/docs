@@ -1,3 +1,59 @@
 ---
 title: "Your First Windows Login"
 ---
+
+Your first passwordless sign-in happens on the Windows lock screen through **Login with OLOID**. It works once the device is installed, paired and the user has an enrolled credential.
+
+## Check before you sign in
+
+- [ ] Windows Login V2 is installed and the device was restarted
+- [ ] The device is paired with your tenant
+- [ ] The credentials you will use are enabled on the application's **Authenticator** tab
+- [ ] The user has those credentials enrolled (for example, a Badge ID and a PIN)
+- [ ] The camera or card reader is connected
+
+## Sign in: Badge + PIN example
+
+The screens are the same for every method up to step 3; only the credential prompt changes.
+
+1. On the Windows lock screen, click **Sign-in options**.
+2. Select the **Windows Login app** icon.
+3. Click **Login with OLOID**. The Windows Login app opens on the **Scan Badge** screen.
+4. Tap your badge on the badge reader.
+5. When **Enter PIN** appears, type your PIN and click **Submit**.
+
+You are signed in to Windows. If your account has more than one Windows password stored in Oloid, a **Choose Your Account** screen appears first; pick the account to use.
+
+<Tip>
+  **Tip:** if **Auto Launch Mode** is on, the Windows Login app opens automatically on the lock screen and you can skip steps 1–3.
+</Tip>
+
+Reference: [How to log in using Badge and PIN](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-badge-and-pin) · [Video tutorial](/platforms/windows/videos/how-to-log-in-to-windows-device-using-badge-and-pin-video-tutorial)
+
+## Other sign-in methods
+
+| Credential | Single factor | With PIN | With Duo |
+| --- | --- | --- | --- |
+| Badge | [Badge](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-badge) | [Badge + PIN](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-badge-and-pin) | [Badge ID + Duo](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-badge-id-and-duo) |
+| Face | [Face](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-face) | [Face + PIN enrollment](/platforms/windows/windows-login/windows-login-how-to-enroll-a-face-and-pin-credential-for-mfa-from) | [Face + Duo](/platforms/windows/windows-login/windows-login-how-to-login-to-windows-device-using-face-and-duo) |
+| NFC/ID | [NFC](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-nfc) | [NFC + PIN](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-nfc-and-pin) | [NFC/ID + Duo](/platforms/windows/windows-login/windows-login-how-to-login-to-windows-device-using-nfc-id-and-duo) |
+| QR Code | [QR Code](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-qr-code) | [QR Code + PIN](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-qr-code-and-pin) | [QR Code + Duo](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-qr-code-and-duo) |
+| Username | [Username + Face](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-username-and-face) | — | — |
+
+Badge + Password is also supported: [guide](/platforms/windows/windows-login/windows-login-how-to-log-in-to-windows-device-using-badge-and-password).
+
+## Signing out
+
+Lock or sign out as usual from Windows. If **Badge Out** is enabled, users can also tap their badge to sign out. See [How to log out using Badge](/platforms/windows/windows-login/windows-login-how-to-log-out-of-windows-system-using-badge).
+
+## If sign-in fails
+
+- **No Login with OLOID option:** restart the device and confirm it is paired with your tenant.
+- **Badge or NFC not read:** check the reader is connected and the card type is supported ([supported card types](/more/passwordless-authenticator/oloid-supported-card-types)).
+- **Credential not recognised:** confirm it is enrolled for this user and enabled on the application.
+- **Forgot PIN:** see [Reset PIN using Badge and Forgot PIN](/platforms/windows/windows-login/windows-login-how-to-reset-pin-in-windows-login-using-badge-and).
+- **Windows password expired:** see [How to update expired Windows Credential](/platforms/windows/windows-login/how-to-update-expired-windows-credential).
+
+For anything else, see the [Windows Passwordless Authenticator – Troubleshooting Guide](/platforms/windows/windows-login/windows-passwordless-authenticator-troubleshooting-guide) or contact [Oloid Support](mailto:support@oloid.ai).
+
+**You're set up.** Explore the Admin Guides to add presence detection, post-login apps and more.
