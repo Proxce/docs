@@ -9,7 +9,7 @@
   },
   "appearance": {
     "default": "light",
-    "strict": false
+    "strict": true
   },
   "background": {
     "color": {
