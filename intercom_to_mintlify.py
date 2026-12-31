@@ -571,6 +571,7 @@ DEFAULT_PAGE_ICON = "file-lines"
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 
 import argparse
+import csv
 import hashlib
 import html
 import json
@@ -582,6 +583,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -1777,9 +1779,7 @@ def build_mdx(article, body_mdx, icon=None, keywords=None):
     desc = re.sub(r"\s+", " ", desc)[:160] or first_sentence(body_mdx)
 
     fm = ["---", "title: %s" % json.dumps(title)]
-    sidebar = short_title(title)
-    if sidebar and sidebar != title:
-        fm.append("sidebarTitle: %s" % json.dumps(sidebar))
+    fm.append("sidebarTitle: %s" % json.dumps(title))
     if desc:
         fm.append("description: %s" % json.dumps(desc))
     if icon:
@@ -2133,7 +2133,8 @@ def download_image(url, root, article_id, dry_run, stats):
         return rel
     try:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        req = urllib.request.Request(clean, headers={"User-Agent": "Mozilla/5.0"})
+        # some images answer 404 unless the signed URL is used
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
         with open(dest, "wb") as fh:
@@ -2647,16 +2648,13 @@ def rewrite_article_links(body, index, stats):
 
 
 def fix_sidebar_title(head):
-    """Recompute sidebarTitle in a frontmatter block from its title."""
+    """The sidebar shows the full title."""
     title = read_title(head)
     if not title:
         return head
-    want = short_title(title)
     head = SIDEBAR_LINE_RE.sub("", head)
-    if want and want != title:
-        head = TITLE_LINE_RE.sub(lambda m: "%s\nsidebarTitle: %s" % (m.group(0), json.dumps(want)),
-                                 head, count=1)
-    return head
+    return TITLE_LINE_RE.sub(lambda m: "%s\nsidebarTitle: %s" % (m.group(0), json.dumps(title)),
+                             head, count=1)
 
 
 # --------------------------------------------------------------------------
@@ -2772,6 +2770,71 @@ def _fm_string(lines, key):
     return ""
 
 
+EMPTY_PAGE = "drafts/unassigned/empty-in-intercom.mdx"
+
+#: The team's frontmatter format, in order. Any other key follows these.
+PAGE_KEYS = ("title", "sidebarTitle", "description", "icon", "keywords", "canonical",
+             "section", "product", "subsection", "jira_ids")
+
+
+def frontmatter_blocks(lines):
+    """{key: its lines} of a frontmatter block, in order."""
+    blocks, key = {}, ""
+    for line in lines:
+        m = FM_KEY_RE.match(line)
+        key = m.group(2) if m else key
+        blocks.setdefault(key, []).append(line)
+    return blocks
+
+
+def generated_pages(root, build_nav):
+    """{article id: page} of the generated pages on disk; a public page wins
+    over a draft. Not read from the manifest: a dry run rewrites that."""
+    found = {}
+    for rel, path in iter_mdx(root, build_nav):
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        m = SOURCE_RE.search(text) if GENERATED_MARKER in text else None
+        if m and (m.group(1) not in found or found[m.group(1)].startswith("drafts/")):
+            found[m.group(1)] = rel[:-4]
+    return found
+
+
+def write_empty_list(root, records):
+    """The page that lists the articles with no content, which get no page."""
+    rows = sorted((r["title"], r["id"], r["intercom_path"].replace(" / ", " > ").strip("_"))
+                  for r in records if not r["file"])
+    cell = lambda t: mdx_escape(t).replace("|", "\\|")
+    lines = ["---", 'title: "Articles with no content in Intercom"',
+             'sidebarTitle: "Articles with no content in Intercom"',
+             'description: "Intercom articles that hold a title and no usable text, so they have no page."',
+             'icon: "file-circle-xmark"', "---", "",
+             "{/* Written by intercom_to_mintlify.py --migrate. Do not edit; re-run. */}", "",
+             "%d articles exist in Intercom with a title and no usable content." % len(rows), "",
+             "| Title | Intercom ID | Collection |", "| :-- | :-- | :-- |"]
+    lines += ["| %s | %s | %s |" % (cell(t), i, cell(c)) for t, i, c in rows]
+    with open(os.path.join(root, EMPTY_PAGE), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def hand_added(root, page, copy=None):
+    """Frontmatter lines a regenerated page must keep: its Jira tickets (those
+    on its drafts/intercom copy too) and every key this script does not write,
+    such as `groups`, which limits who can read the page."""
+    lines = []
+    ids = page_jira_ids(root, page)
+    ids += [i for i in page_jira_ids(root, copy) if i not in ids]
+    if ids:
+        lines += ["jira_ids:"] + ["  - %s" % json.dumps(i) for i in ids]
+    if page:
+        with open(os.path.join(root, page + ".mdx"), encoding="utf-8") as fh:
+            head = fh.read().split("\n---\n", 1)[0].split("\n")[1:]
+        for key, block in frontmatter_blocks(head).items():
+            if key and key not in PAGE_KEYS and key not in SEO_KEYS:
+                lines += block
+    return lines
+
+
 def seo_frontmatter(head, rel, body, crumbs, base_url):
     """Rewrite a generated page's frontmatter with its hidden SEO fields."""
     lines = head.rstrip("\n").split("\n")
@@ -2828,18 +2891,19 @@ def seo_frontmatter(head, rel, body, crumbs, base_url):
     # Mintlify derives social previews from title and description itself.
     if not rel.startswith("drafts/"):
         url = "%s/%s" % (base_url.rstrip("/"), rel[:-4] if rel.endswith(".mdx") else rel)
-        kept.append('"canonical": %s' % json.dumps(url))
+        kept.append("canonical: %s" % json.dumps(url))
     if rel.startswith("drafts/"):
         kept.append("boost: %s" % BOOST_DRAFTS)
     elif "/%s/" % VIDEOS_DIR in "/%s" % rel:
         kept.append("boost: %s" % BOOST_VIDEOS)
-    if crumbs:
-        kept.append("section: %s" % json.dumps(crumbs[0]))
-    if len(crumbs) > 1:
-        kept.append("product: %s" % json.dumps(crumbs[1]))
-    if len(crumbs) > 2:
-        kept.append("subsection: %s" % json.dumps(" > ".join(crumbs[2:])))
-    return "---\n%s\n---\n" % "\n".join(kept)
+    crumbs = list(crumbs or [])
+    kept.append("section: %s" % json.dumps(crumbs[0] if crumbs else ""))
+    kept.append("product: %s" % json.dumps(crumbs[1] if len(crumbs) > 1 else ""))
+    kept.append("subsection: %s" % json.dumps(" > ".join(crumbs[2:])))
+    blocks = frontmatter_blocks(kept)
+    blocks.setdefault("jira_ids", ["jira_ids: []"])
+    order = [k for k in PAGE_KEYS if k in blocks] + [k for k in blocks if k not in PAGE_KEYS]
+    return "---\n%s\n---\n" % "\n".join(l for k in order for l in blocks[k])
 
 
 # --------------------------------------------------------------------------
@@ -3331,23 +3395,34 @@ def migrate(args, root):
     excluded = excluded_keys(nav, build_nav)
     unmapped_dir = unmapped_directory(nav, build_nav)
 
-    sys.stderr.write("[1/3] GET /help_center/collections ...\n")
-    _raw, paths = fetchlib.fetch_collections(args.api_key)
-    sys.stderr.write("      %d collections\n" % len(paths))
+    known = generated_pages(root, build_nav)
+    copies = copied_pages(root)
+    if args.in_place:
+        sys.stderr.write("[1/3] GET collections and articles ...\n")
+        _raw, paths, articles = copy_fetch(args.api_key, fetchlib, args.limit)
+        sys.stderr.write("      %d articles; downloading new images ...\n" % len(articles))
+        if not args.no_download_images:
+            copy_images(articles, root, args.dry_run)
+    else:
+        sys.stderr.write("[1/3] GET /help_center/collections ...\n")
+        _raw, paths = fetchlib.fetch_collections(args.api_key)
+        sys.stderr.write("      %d collections\n" % len(paths))
 
-    sys.stderr.write("[2/3] GET /articles ...\n")
-    summaries = fetchlib.fetch_article_list(args.api_key, args.limit)
-    sys.stderr.write("      %d articles\n" % len(summaries))
+        sys.stderr.write("[2/3] GET /articles ...\n")
+        summaries = fetchlib.fetch_article_list(args.api_key, args.limit)
+        sys.stderr.write("      %d articles\n" % len(summaries))
 
-    sys.stderr.write("[3/3] GET /articles/{id} ...\n")
-    cache = os.path.join(root, args.cache_dir, "articles")
-    articles = fetchlib.fetch_article_bodies(args.api_key, summaries, cache,
-                                             refresh=args.refresh)
+        sys.stderr.write("[3/3] GET /articles/{id} ...\n")
+        cache = os.path.join(root, args.cache_dir, "articles")
+        articles = fetchlib.fetch_article_bodies(args.api_key, summaries, cache,
+                                                 refresh=args.refresh)
 
     img_stats = {"saved": 0, "reused": 0, "bytes": 0,
                  "large": [], "oversize": [], "failed": []}
     written, skipped_empty, unmapped, by_rule = [], [], {}, []
-    used_paths, touched = {}, set()
+    # --in-place: a new article must not take the path of an existing page
+    used_paths = {page: aid for aid, page in known.items()} if args.in_place else {}
+    touched, promoted = set(), []
     records = []                       # one per article, for the manifest
     skipped_excluded = {}
     dry_pages = {}                     # --dry-run: rel -> page text never written
@@ -3422,9 +3497,24 @@ def migrate(args, root):
         if rel in used_paths and used_paths[rel] != article_id:
             slug = "%s-%s" % (slug, article_id)      # two articles, one slug
             rel = "%s/%s" % (directory.replace(os.sep, "/"), slug)
+        old = known.get(article_id)
+        keep_lines = hand_added(root, old, copies.get(article_id))
+        limited = any(l.startswith("groups:") for l in keep_lines)
+        if args.in_place and old:
+            # The URL stays. Only a hidden draft whose article is published now,
+            # and has a product, moves into the main navigation - unless someone
+            # limited who can read it.
+            if (old.startswith("drafts/") and art.get("state") == "published"
+                    and not rel.startswith("drafts/") and not limited):
+                promoted.append((old, rel))
+            else:
+                rel = old
+                directory, slug = os.path.split(rel)
         used_paths[rel] = article_id
 
         page = build_mdx(art, body_mdx, icon=DEFAULT_PAGE_ICON, keywords=keywords)
+        if keep_lines:
+            page = page.replace("\n---\n", "\n%s\n---\n" % "\n".join(keep_lines), 1)
         if args.dry_run:
             dry_pages[rel] = page               # linted below, as if written
         else:
@@ -3453,7 +3543,16 @@ def migrate(args, root):
             sys.stderr.write("      wrote %d pages\n" % len(written))
 
     dropped, pruned = 0, []
-    if not args.dry_run:
+    done = {w["path"] for w in written}
+    leftover = [rel for rel, path in iter_mdx(root, build_nav) if rel not in done
+                and rel[:-4] not in {o for o, _n in promoted}
+                and GENERATED_MARKER in open(path, encoding="utf-8").read()]
+    if args.in_place and not args.dry_run:
+        for old, _new in promoted:
+            os.remove(os.path.join(root, old + ".mdx"))
+        for directory in sorted(touched):
+            dropped += 1 if drop_placeholder(os.path.join(root, directory)) else 0
+    elif not args.dry_run:
         for directory in sorted(touched):
             dropped += 1 if drop_placeholder(os.path.join(root, directory)) else 0
         failed = [str(a.get("id")) for a in articles if a.get("_fetch_error")]
@@ -3467,6 +3566,9 @@ def migrate(args, root):
         else:
             nav_dirs = {"/".join(parts) for _g, parts, _c in build_nav.iter_groups(nav)}
             pruned = prune_stale(root, [w["path"] for w in written], nav_dirs, build_nav)
+
+    if not args.dry_run and not args.limit:
+        write_empty_list(root, records)
 
     sys.stderr.write("[4/4] polishing pages and links ...\n")
     polish = polish_tree(root, build_nav, dry_run=args.dry_run, base_url=args.docs_url)
@@ -3495,6 +3597,18 @@ def migrate(args, root):
     print("Placeholders : %d removed (group now has real pages)" % dropped)
     print("Stale pages  : %d deleted (generated by an earlier run, not written this time)"
           % len(pruned))
+    if args.in_place:
+        print("New pages    : %d" % len([w for w in written if w["id"] not in known]))
+        for w in written:
+            if w["id"] not in known:
+                print("   + %s" % w["path"])
+        print("Published now: %d draft(s) moved into the main navigation" % len(promoted))
+        for old, new in promoted:
+            print("   %s -> %s" % (old, new))
+        print("Kept as is   : %d page(s) whose article is gone or empty in Intercom"
+              % (0 if args.limit else len(leftover)))
+        for rel in ([] if args.limit else leftover):
+            print("   ? %s" % rel)
     print("Images       : %d saved, %d reused, %d failed"
           % (img_stats["saved"], img_stats["reused"], len(img_stats["failed"])))
     print_polish(polish)
@@ -3543,6 +3657,471 @@ def migrate(args, root):
     return 0
 
 
+# --------------------------------------------------------------------------
+# --to-drafts: every article, in one folder
+# --------------------------------------------------------------------------
+#  Writes a copy of every Intercom article under drafts/intercom/, in
+#  sub-folders that mirror the oloid.help collection tree, plus an index page
+#  there and a searchable map in migration-map/. The main pages, docs.json and
+#  navigation.json are not touched. Same GET endpoints as --migrate.
+# --------------------------------------------------------------------------
+
+COPY_DIR = "drafts/intercom"
+COPY_MAP_DIR = "migration-map"
+COPY_THREADS = 8
+COPY_UNASSIGNED = "Unassigned"
+
+# Deliberately does not contain GENERATED_MARKER: --migrate deletes every page
+# that carries that one and that it did not write itself.
+COPY_MARKER = "Drafts copy written by --to-drafts - re-running overwrites this file."
+
+# Unpublished articles are in here, so the whole folder is limited to the user
+# groups that already guard Drafts > Unassigned.
+COPY_ACCESS = 'groups: ["oloid", "test"]\nnoindex: true'
+
+# Collection name in Intercom -> folder. Anything else is slugified.
+COPY_FOLDERS = {
+    "Oloid Platform - Enterprise Features": "tenant-admin-portal",
+    "Supervisor Portal": "supervisor-portal",
+    "Oloid User Portal": "user-portal",
+    "Oloid Chrome Vault": "oloid-vault/chrome-vault",
+    "Oloid CloudKey": "cloudkey",
+    "Oloid Android Passwordless Authenticator -DeviceLock": "devicelock",
+    "Oloid Web Passwordless Login -WebKey": "webkey",
+}
+
+
+# Sidebar titles only. The page title is never changed.
+SIDEBAR_WHERE_RE = re.compile(
+    r"\s+(?:in|from|using|through|via)\s+(?:the\s+)?(?:Oloid\s+)?"
+    r"(?:Tenant Admin|Supervisor|User)\s+Portal\s*$", re.I)
+# "Product - How to ...", whatever dash or spacing the title uses
+SIDEBAR_HOWTO_RE = re.compile(r"^(?:.{2,60}?\s*[-\u2013\u2014:]\s*)?(?:how to|steps to)\s+", re.I)
+ACRONYM_RE = re.compile(r"\(([A-Z]{2,5})\)")
+
+
+def use_acronyms(text):
+    """"Multi-Factor Authentication (MFA)" -> "MFA", when the initials match."""
+    for m in reversed(list(ACRONYM_RE.finditer(text))):
+        words = list(re.finditer(r"[A-Za-z]+", text[:m.start()]))[-len(m.group(1)):]
+        if "".join(w.group(0)[0] for w in words).upper() == m.group(1):
+            text = text[:words[0].start()] + m.group(1) + text[m.end():]
+    return text
+
+
+# {article title: sidebar title}, written by an LLM and edited by hand. A title
+# that is not listed (a new or renamed article) gets the rule-made label.
+SIDEBAR_FILE = "sidebar_titles.json"
+SIDEBAR_PRODUCTS = [
+    (r"chrome vault|vault \(chrom|chrome ?/ ?chromium", "Chrome Vault"),
+    (r"web ?key", "WebKey"), (r"cloud ?key", "CloudKey"), (r"device ?lock", "DeviceLock"),
+    (r"m-tag", "M-Tag"), (r"supervisor app", "Supervisor App"),
+    (r"windows (?:login|device|passwordless|authenticator)", "Windows Login"),
+    (r"oloid verify/connect", "Verify/Connect"), (r"oloid connect", "Oloid Connect"),
+    (r"oloid verify", "Oloid Verify"), (r"workflow", "Workflow"),
+    (r"supervisor portal", "Supervisor Portal"), (r"user portal", "User Portal"),
+    (r"tenant admin portal|admin portal", "Admin Portal")]
+
+
+def with_product(label, title):
+    """"Edit Details Tab" -> "Edit Details Tab (WebKey)", from the full title."""
+    for pattern, name in SIDEBAR_PRODUCTS:
+        if re.search(pattern, title, re.I):
+            return label if re.search(pattern, label, re.I) else "%s (%s)" % (label, name)
+    return label
+
+
+def sidebar_labels(title, written=None, product=False):
+    """Sidebar titles for `title`, best first. The later ones are used when two
+    pages in a folder would otherwise read the same. `product` names the
+    product, for a folder that does not say which one it is about."""
+    chosen = (written or {}).get(re.sub(r"\s+", " ", title).strip())
+    base = short_title(title)
+    short = re.sub(r"\bApplication\b", "App", use_acronyms(base))
+    task = SIDEBAR_HOWTO_RE.sub("", short)
+    task = (task[:1].upper() + task[1:]).rstrip(" .")
+    least = SIDEBAR_WHERE_RE.sub("", task)
+    best = chosen or (least if len(least) >= 8 else task)
+    named = with_product(best, title)
+    if product:
+        best = named
+    video = best + " (Video)" if VIDEO_SUFFIX_RE.search(title) else named
+    return [best, video, task, base, title]
+
+
+def copy_sidebar_titles(records, root):
+    """Give each written page the best label that is unique in its folder."""
+    written = {}
+    if os.path.exists(os.path.join(root, SIDEBAR_FILE)):
+        with open(os.path.join(root, SIDEBAR_FILE), encoding="utf-8") as fh:
+            written = json.load(fh)
+    folders = {}
+    for rec in records:
+        if rec["file"]:
+            folders.setdefault(os.path.dirname(rec["file"]), []).append(rec)
+    for every in folders.values():
+        # articles with the very same title share a label and get a number
+        twins = {}
+        for r in every:
+            twins.setdefault(re.sub(r"\s+", " ", r["title"]).lower(), []).append(r)
+        recs = [same[0] for same in twins.values()]
+        labels = {r["id"]: sidebar_labels(r["title"], written, r["crumbs"] == [COPY_UNASSIGNED])
+                  for r in recs}
+        level = {r["id"]: 0 for r in recs}
+        for _ in range(4):
+            taken = {}
+            for r in recs:
+                r["sidebar"] = labels[r["id"]][level[r["id"]]]
+                taken.setdefault(r["sidebar"].lower(), []).append(r)
+            for same in taken.values():
+                if len(same) > 1:
+                    for r in same:
+                        level[r["id"]] += 1
+        for same in twins.values():
+            label = labels[same[0]["id"]][level[same[0]["id"]]]
+            for n, r in enumerate(same, 1):
+                r["sidebar"] = label if n == 1 else "%s (%d)" % (label, n)
+
+
+def copy_adopt_sections(records):
+    """A collection navigation.json does not list yet resolves to Drafts >
+    Unassigned. Give its articles the section and product most articles of the
+    closest parent collection have."""
+    def lost(rec):
+        return rec["nav"][1:2] in ([], ["Unassigned"])
+
+    for rec in [r for r in records if lost(r) and r["crumbs"] != [COPY_UNASSIGNED]]:
+        for depth in range(len(rec["crumbs"]), 0, -1):
+            homes = [tuple(r["nav"][:2]) for r in records
+                     if not lost(r) and r["crumbs"][:depth] == rec["crumbs"][:depth]]
+            if homes:
+                rec["adopted"] = list(max(sorted(set(homes)), key=homes.count))
+                break
+    for rec in records:
+        rec["nav"] = rec.pop("adopted", rec["nav"])
+
+
+def copied_pages(root):
+    """{article id: page path} of the copies an earlier run wrote."""
+    found = {}
+    for folder, _dirs, names in os.walk(os.path.join(root, COPY_DIR)):
+        for name in names:
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8") as fh:
+                m = SOURCE_RE.search(fh.read())
+            if m:
+                found[m.group(1)] = os.path.relpath(path, root).replace(os.sep, "/")[:-4]
+    return found
+
+
+def page_jira_ids(root, page):
+    """The jira_ids already on a page."""
+    if not page:
+        return []
+    with open(os.path.join(root, page + ".mdx"), encoding="utf-8") as fh:
+        head = fh.read().split("\n---\n", 1)[0]
+    # "- item" lines, indented or not, or an inline [a, b]
+    m = re.search(r"^jira_ids:(.*(?:\n[ \t]*-.*)*)", head, re.M)
+    if not m:
+        return []
+    values = re.split(r"\n[ \t]*-|,", m.group(1).strip("[] ").replace("]", ""))
+    return [v for v in (v.strip().strip("\"'\u201c\u201d ") for v in values) if v]
+
+
+def copy_frontmatter(rec, art, body, keywords, crumbs, root, base_url):
+    """The team's frontmatter format, every key always present. The access
+    keys at the end are what keeps unpublished articles private."""
+    desc = re.sub(r"\s+", " ", html.unescape(art.get("description") or "")).strip()[:160]
+    words, seen = [], set()
+    for word in list(keywords or []) + derived_keywords(rec["title"], crumbs, body):
+        word = re.sub(r"\s+", " ", word).strip()
+        if word and word.lower() not in seen and len(words) < MAX_KEYWORDS:
+            seen.add(word.lower())
+            words.append(word)
+    # a copy of a live page names that page as the original
+    page = rec["live"] if rec["live"] and not rec["live"].startswith("drafts/") else rec["file"][:-4]
+    text = json.dumps
+
+    def listed(key, values):
+        return ["%s:" % key] + ["  - %s" % text(v) for v in values] if values else ["%s: []" % key]
+
+    lines = ["title: %s" % text(rec["title"]),
+             "sidebarTitle: %s" % text(rec["sidebar"]),
+             "description: %s" % text(desc or first_sentence(body) or rec["title"]),
+             "icon: %s" % text(DEFAULT_PAGE_ICON)]
+    lines += listed("keywords", words)
+    lines += ["canonical: %s" % text("%s/%s" % (base_url.rstrip("/"), page)),
+              "section: %s" % text(crumbs[0] if crumbs else ""),
+              "product: %s" % text(crumbs[1] if len(crumbs) > 1 else ""),
+              "subsection: %s" % text(" > ".join(crumbs[2:] or rec["crumbs"][1:]))]
+    lines += listed("jira_ids", page_jira_ids(root, rec["copy"])
+                    or page_jira_ids(root, rec["live"]))
+    lines.append(COPY_ACCESS)
+    if rec["state"] == "draft":
+        lines.append('tag: "Draft"')
+    return "---\n%s\n---\n" % "\n".join(lines)
+
+
+def copy_folder(crumbs):
+    return "/".join([COPY_DIR] + [COPY_FOLDERS.get(c) or slugify(c, 50) for c in crumbs])
+
+
+def copy_fetch(token, fetchlib, limit=None):
+    """(collections, {collection id: path}, articles with their bodies)."""
+    raw, paths = fetchlib.fetch_collections(token)
+    articles = fetchlib.fetch_article_list(token, limit)
+    # The list endpoint returns bodies; ask again only where it gave none.
+    bare = [i for i, a in enumerate(articles) if not (a.get("body") or "").strip()]
+    with ThreadPoolExecutor(COPY_THREADS) as pool:
+        full = pool.map(lambda i: fetchlib.api_get("/articles/%s" % articles[i]["id"], token), bare)
+        for i, art in zip(bare, full):
+            if art:
+                articles[i] = art
+    return raw, paths, articles
+
+
+def copy_images(articles, root, dry_run):
+    """Download the images that are not on disk yet. Returns the stats."""
+    stats = {"saved": 0, "reused": 0, "bytes": 0, "large": [], "oversize": [], "failed": []}
+    jobs = {}
+    for art in articles:
+        for src in re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', art.get("body") or ""):
+            src = html.unescape(src)
+            jobs[(str(art["id"]), src.split("?")[0])] = src
+    with ThreadPoolExecutor(COPY_THREADS) as pool:
+        list(pool.map(lambda j: download_image(jobs[j], root, j[0], dry_run, stats), jobs))
+    return stats
+
+
+def main_pages(root):
+    """{article id: (page path, title)} of the pages in the main docs."""
+    with open(os.path.join(root, MANIFEST_FILE), encoding="utf-8") as fh:
+        records = json.load(fh)["articles"]
+    return {str(r["id"]): (r["file"][:-4], r["title"]) for r in records
+            if r.get("file") and os.path.exists(os.path.join(root, r["file"]))}
+
+
+def copy_convert(articles, paths, live, image_url, root, build_nav, fetchlib, base_url):
+    """Returns (records, {file: page text}). Writes nothing."""
+    nav = build_nav.load_nav(root)
+    mapping, rules = nav_group_dirs(nav, build_nav), build_rules(nav, build_nav)
+    excluded, unmapped = excluded_keys(nav, build_nav), unmapped_directory(nav, build_nav)
+    sections = page_sections(nav, build_nav)
+
+    earlier = copied_pages(root)        # their jira_ids are assigned by hand: keep them
+    records, bodies, used = [], {}, set()
+    for art in articles:
+        aid = str(art["id"])
+        title = html.unescape((art.get("title") or "Untitled").strip())
+        product, collection, full = fetchlib.resolve_placement(art, paths)
+        home = place(product, collection, title, mapping, rules, build_nav, excluded, unmapped)[0]
+        crumbs = [COPY_UNASSIGNED] if full == fetchlib.UNASSIGNED else full.split(" / ")
+        rec = {"id": aid, "title": title, "state": art.get("state") or "", "crumbs": crumbs,
+               "url": art.get("url") or "", "file": "", "status": "imported",
+               "sidebar": "", "copy": earlier.get(aid, ""), "live": live.get(aid, ("", ""))[0]}
+        # same section as the live page; a new article gets the one it would land in
+        rec["nav"] = (section_for(rec["live"], sections) or sections.get(home) or [])
+        records.append(rec)
+        try:
+            body, _images, _videos = html_to_mdx(
+                art.get("body") or "", on_image=lambda u: image_url(u, aid),
+                alt_prefix=short_title(title, 40))
+            body, keywords, _audit = apply_template(body, mirror=True)
+            body = drop_repeated_title(body, title)
+        except Exception as exc:  # noqa: BLE001 - reported; one article must not stop the run
+            rec["status"] = "conversion error: %r" % exc
+            continue
+        if not body.strip():
+            rec["status"] = "empty in Intercom"
+            continue
+        rel = "%s/%s" % (copy_folder(crumbs), page_slug(art))
+        if rel in used:
+            rel += "-" + aid                    # two articles, one slug
+        used.add(rel)
+        rec["file"] = rel + ".mdx"
+        bodies[aid] = (art, body, keywords)
+
+    copy_sidebar_titles(records, root)
+    copy_adopt_sections(records)
+
+    # Links go to the copy in this folder first, then to the main docs.
+    index = dict(live)
+    index.update({r["id"]: (r["file"][:-4], r["title"]) for r in records if r["file"]})
+    stats, pages = new_polish_stats(), {}
+    for rec in records:
+        if not rec["file"]:
+            continue
+        art, body, keywords = bodies[rec["id"]]
+        body = polish_images(body, rec["title"], root, stats)
+        body = rewrite_article_links(body, index, stats)
+        pages[rec["file"]] = "%s\n{/* Source: Intercom article %s - %s */}\n{/* %s */}\n\n%s\n" % (
+            copy_frontmatter(rec, art, body, keywords, rec["nav"], root, base_url),
+            rec["id"], rec["url"], COPY_MARKER, body)
+    return records, pages
+
+
+def copy_tree(records, raw, fetchlib):
+    """Nested {"kids": {name: node}, "items": [...]} in Intercom's own order."""
+    order = {fetchlib.clean(c.get("name") or ""): c.get("order") or 0 for c in raw}
+    tree = {"kids": {}, "items": []}
+    for rec in records:
+        node = tree
+        for crumb in rec["crumbs"]:
+            node = node["kids"].setdefault(crumb, {"kids": {}, "items": []})
+        node["items"].append(rec)
+
+    def arrange(node):
+        node["items"].sort(key=lambda r: r["title"].lower())
+        node["kids"] = dict(sorted(node["kids"].items(), key=lambda kv: (
+            kv[0] == COPY_UNASSIGNED, order.get(kv[0], 0), kv[0].lower())))
+        node["count"] = len(node["items"]) + sum(arrange(k) for k in node["kids"].values())
+        return node["count"]
+    arrange(tree)
+    return tree
+
+
+def copy_index_page(tree):
+    out = ["---", 'title: "Intercom articles"',
+           'description: "Every article imported from Intercom, in the oloid.help order."',
+           COPY_ACCESS, "---", "", "{/* %s */}" % COPY_MARKER, ""]
+
+    def section(node, trail):
+        listed = [r for r in node["items"] if r["file"]]
+        if listed:
+            if trail:
+                out.extend(["**%s**" % mdx_escape(" > ".join(trail)), ""])
+            for r in listed:
+                text = mdx_escape(r["title"]).replace("[", "\\[").replace("]", "\\]")
+                out.append("- [%s](/%s)%s" % (text, r["file"][:-4],
+                                              " (draft)" if r["state"] == "draft" else ""))
+            out.append("")
+        for name, kid in node["kids"].items():
+            section(kid, trail + [name])
+
+    for name, node in tree["kids"].items():
+        out.extend(['<Accordion title="%s (%d)">' % (attr_escape(name), node["count"]), ""])
+        section(node, [])
+        out.extend(["</Accordion>", ""])
+    return "\n".join(out)
+
+
+COPY_MAP_HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width"><title>Intercom migration map</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:32px auto;padding:0 20px;color:#101828;background:#fff}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #98a2b3;border-radius:8px;margin:12px 0}
+details{margin:4px 0 4px 18px}summary{cursor:pointer;font-weight:600;padding:3px 0}
+.a{margin:6px 0 6px 36px;padding-left:10px;border-left:2px solid #d0d5dd}
+.p{font:12px/1.5 ui-monospace,monospace;color:#475467;overflow-wrap:anywhere}
+b{font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px}
+b.new{background:#d1fadf}b.draft{background:#fef0c7}b.none{background:#fee4e2}
+</style><h1>Intercom migration map</h1><p>@@SUMMARY@@</p>
+<input type="search" placeholder="Search titles and paths" aria-label="Search titles and paths">
+@@TREE@@
+<script>
+const all=[...document.querySelectorAll('.a')],groups=[...document.querySelectorAll('details')];
+document.querySelector('input').oninput=e=>{const q=e.target.value.trim().toLowerCase();
+all.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
+groups.forEach(d=>{d.hidden=!d.querySelector('.a:not([hidden])');d.open=!!q})};
+</script></html>
+"""
+
+
+def copy_map_page(tree, records):
+    esc = html.escape
+
+    def article(r):
+        badges = ("" if r["live"] else '<b class="new">not in main docs</b>') + \
+            ('<b class="draft">draft in Intercom</b>' if r["state"] == "draft" else "") + \
+            ("" if r["file"] else '<b class="none">no page: %s</b>' % esc(r["status"]))
+        return ('<div class="a">%s%s<div class="p">sidebar: %s</div><div class="p">%s</div><div class="p">main docs: %s</div></div>'
+                % (esc(r["title"]), badges, esc(r["sidebar"] or "-"), esc(r["file"] or "-"), esc(r["live"] or "-")))
+
+    def section(name, node):
+        return "<details><summary>%s (%d)</summary>%s%s</details>" % (
+            esc(name), node["count"], "".join(map(article, node["items"])),
+            "".join(section(n, k) for n, k in node["kids"].items()))
+
+    summary = "%d articles in Intercom, %d pages in %s/, %d not in the main docs." % (
+        len(records), sum(bool(r["file"]) for r in records), COPY_DIR,
+        sum(not r["live"] for r in records))
+    return COPY_MAP_HTML.replace("@@SUMMARY@@", esc(summary)).replace(
+        "@@TREE@@", "".join(section(n, k) for n, k in tree["kids"].items()))
+
+
+def copy_write(root, records, pages, raw, fetchlib):
+    tree = copy_tree(records, raw, fetchlib)
+    files = dict(pages)
+    files[COPY_DIR + "/index.mdx"] = copy_index_page(tree)
+    files[COPY_MAP_DIR + "/index.html"] = copy_map_page(tree, records)
+    for rel, text in files.items():
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    with open(os.path.join(root, COPY_MAP_DIR, "articles.csv"), "w",
+              encoding="utf-8-sig", newline="") as fh:
+        rows = csv.writer(fh)
+        rows.writerow(["id", "title", "sidebar_title", "state", "intercom_path", "drafts_file",
+                       "main_docs_page", "status", "oloid_help_url"])
+        for r in records:
+            rows.writerow([r["id"], r["title"], r["sidebar"], r["state"], " > ".join(r["crumbs"]),
+                           r["file"], r["live"], r["status"], r["url"]])
+
+
+def copy_prune(root, pages):
+    """Delete this mode's own pages for articles that moved or are gone."""
+    removed = 0
+    for folder, _dirs, names in os.walk(os.path.join(root, COPY_DIR)):
+        for name in names:
+            path = os.path.join(folder, name)
+            rel = os.path.relpath(path, root).replace(os.sep, "/")
+            if not name.endswith(".mdx") or rel in pages or rel == COPY_DIR + "/index.mdx":
+                continue
+            with open(path, encoding="utf-8") as fh:
+                ours = COPY_MARKER in fh.read()
+            if ours:
+                os.remove(path)
+                removed += 1
+    return removed
+
+
+def to_drafts(args, root):
+    """Copy every article into drafts/intercom/."""
+    build_nav, fetchlib = _helpers()
+    raw, paths, articles = copy_fetch(args.api_key, fetchlib, args.limit)
+    print("Fetched      : %d articles, %d collections" % (len(articles), len(raw)))
+
+    images = copy_images(articles, root, args.dry_run)
+    failed = {(f["article"], f["url"].split("?")[0]) for f in images["failed"]}
+    unused = {"saved": 0, "reused": 0, "bytes": 0}
+
+    def image_url(url, aid):
+        if (aid, url.split("?")[0]) in failed:
+            return url
+        return download_image(url, root, aid, True, unused)     # already fetched: path only
+
+    records, pages = copy_convert(articles, paths, main_pages(root), image_url, root,
+                                  build_nav, fetchlib, args.docs_url)
+    removed = 0
+    if not args.dry_run:
+        copy_write(root, records, pages, raw, fetchlib)
+        removed = 0 if args.limit else copy_prune(root, pages)
+
+    print("Images       : %d downloaded, %d already here, %d failed"
+          % (images["saved"], images["reused"], len(failed)))
+    for aid, url in sorted(failed):
+        print("               article %s: %s" % (aid, url))
+    print("Pages        : %d %s, %d stale removed"
+          % (len(pages), "converted (dry run)" if args.dry_run else "written", removed))
+    for r in records:
+        if not r["file"]:
+            print("  no page    : %s %s (%s)" % (r["id"], r["title"], r["status"]))
+    if not args.dry_run:
+        print("Map          : %s/index.html" % COPY_MAP_DIR)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Fetch Intercom articles by ID and wire them into Mintlify docs.json."
@@ -3568,8 +4147,15 @@ def main():
                         help="Fetch EVERY article and file it under navigation.json. "
                              "Uses GET /help_center/collections, /articles and "
                              "/articles/{id} - no write endpoints, ever.")
+    parser.add_argument("--in-place", action="store_true",
+                        help="With --migrate: update every page where it is and add the missing "
+                             "ones. No URL changes and nothing is deleted.")
+    parser.add_argument("--to-drafts", action="store_true",
+                        help="Copy EVERY article into %s/, in sub-folders that mirror the "
+                             "oloid.help collections. Leaves the main pages and the "
+                             "navigation alone." % COPY_DIR)
     parser.add_argument("--limit", type=int, default=None,
-                        help="--migrate: stop after N articles (smoke test).")
+                        help="--migrate, --to-drafts: stop after N articles (smoke test).")
     parser.add_argument("--refresh", action="store_true",
                         help="--migrate: ignore the cache and re-fetch every article.")
     parser.add_argument("--cache-dir", default="intercom_export",
@@ -3655,15 +4241,17 @@ def main():
         print("")
         return 0
 
-    if args.migrate:
+    if args.migrate or args.to_drafts:
         if not args.api_key:
             parser.error(
-                "--migrate needs a bearer token. Either:\n"
+                "--migrate and --to-drafts need a bearer token. Either:\n"
                 "  1. put it in ./.intercom_token   (gitignored, one line), or\n"
                 "  2. $env:INTERCOM_API_KEY = 'your_token'   (PowerShell), or\n"
-                "  3. python intercom_to_mintlify.py --migrate --api-key your_token"
+                "  3. python intercom_to_mintlify.py %s --api-key your_token"
+                % ("--to-drafts" if args.to_drafts else "--migrate")
             )
-        return migrate(args, os.path.abspath(args.root))
+        run = to_drafts if args.to_drafts else migrate
+        return run(args, os.path.abspath(args.root))
 
     if not args.api_key and not args.config_only:
         parser.error(

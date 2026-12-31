@@ -1,23 +1,27 @@
 ---
 title: "Oloid Verify - How to Share and Upload Logs"
-sidebarTitle: "How to Share and Upload Logs"
+sidebarTitle: "Oloid Verify - How to Share and Upload Logs"
 description: "This document provides step-by-step instructions to how to share and upload logs"
 icon: "file-lines"
 keywords:
-  - "Oloid Verify debug logs | Share debug logs Oloid Verify | Oloid Verify upload logs"
+  - "Oloid Verify debug logs"
+  - "Share logs Oloid Verify"
+  - "Oloid Verify upload logs"
+  - "Email logs Oloid Verify"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "How to Share and Upload Logs"
   - "iOS / iPadOS"
   - "Time Clock"
   - "OLOID Verify \u2014 iPad"
-  - "Share logs to another iPad"
+  - "Share logs"
   - "View and Share Logs"
   - "Upload Logs to Firebase"
   - "Upload Logs"
-"canonical": "https://docs.oloid-demo.com/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-share-and-upload-logs"
+canonical: "https://docs.oloid-demo.com/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-share-and-upload-logs"
 section: "Platforms & Solutions"
 product: "iOS / iPadOS"
 subsection: "Time Clock > OLOID Verify \u2014 iPad"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 8649904 - https://oloid.help/en/articles/8649904-oloid-verify-how-to-share-and-upload-logs */}
@@ -25,23 +29,25 @@ subsection: "Time Clock > OLOID Verify \u2014 iPad"
 
 ## Introduction
 
-This document explains two ways to work with logs in the Oloid Verify app. Logs record the app’s activity and events, and they help you find and fix issues on an endpoint.
+This document describes how to share and upload logs from the Oloid Verify app. Logs record app activity and events, which can help you identify and troubleshoot issues on an endpoint. You can access logs in either of the following ways:
 
-1. **[Share logs to another iPad](#share-logs-to-another-ipad)**
-2. **[Upload logs to Firebase](#upload-logs-to-firebase)**
+- [Share logs](#share-logs): Send the log report through email or another sharing option available on the device.
+- [Upload logs to Firebase](#upload-logs-to-firebase): Upload the logs from Admin Mode for troubleshooting.
 
-## Prerequisite
+## Prerequisites
 
-- Debug logs must be enabled for the endpoint in the Tenant Admin Portal. For more information, refer to [How to Enable Debug Logs](/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-configure-endpoint-in-tenant-admin-portal)
-- The endpoint must be paired, so the Oloid Verify app opens on the preview screen. For more information, refer to [How to pair an Oloid Verify endpoint](/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-pair-an-endpoint)
+- You must have Admin access to the Oloid Verify app.
+- Debug logs must be enabled for the endpoint in the Tenant Admin Portal. For more details, refer to [How to Enable Debug Logs](/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-configure-endpoint-in-tenant-admin-portal).
+- The endpoint must be paired with the Oloid Verify app. For more details, refer to [How to pair an Oloid Verify endpoint](/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-pair-an-endpoint).
 
-## Share logs to another iPad
+## Share logs
 
-View the log report on the iPad and share it with another iPad or iOS device, for example using AirDrop.
+The log report can be shared from the device through email or any other sharing option available on the device.
 
 ### Steps to View and Share Logs
 
 1. Launch the **Oloid Verify** app.
+   When the endpoint is paired, the app opens in Preview mode.
 2. Tap the screen four times with one finger.
 
    ![Tap the screen four times with one finger.](/images/intercom/8649904/image-c732507b.png)
@@ -52,34 +58,34 @@ View the log report on the iPad and share it with another iPad or iOS device, fo
    ![Tap VIEW LOGS.](/images/intercom/8649904/image-ec92e99a.png)
 
    The log report is displayed.
-4. Tap the **Share** button in the top-right corner of the report.
+4. Tap the **Share** icon at the top right of the log report.
 
-   ![Tap the Share button in the top-right corner of the report.](/images/intercom/8649904/image-4747b2be.png)
+   ![Tap the Share icon at the top right of the log report.](/images/intercom/8649904/image-4747b2be.png)
 
-   <Note>
-     **Note:** Select **AirDrop** and choose the iPad or iOS device you want to send the logs to.
-   </Note>
+   The sharing options pop-up box is displayed.
+5. Select a sharing option, such as **Mail**, and follow the on-screen instructions to send the logs.
+   The logs are shared successfully.
 
-   The logs are shared with the selected device.
-
-   ![The logs are shared with the selected device.](/images/intercom/8649904/image-93914832.png)
+   ![The logs are shared successfully.](/images/intercom/8649904/share_options_no_border-7430304d.png)
 
 ## Upload Logs to Firebase
 
-Upload the logs from Admin Mode to Firebase, where they’re stored for troubleshooting.
+The logs can be uploaded to Firebase from Admin Mode, where they are stored for troubleshooting.
 
 ### Steps to Upload Logs
 
-1. Launch the Oloid Verify app.
+1. Launch the **Oloid Verify** app.
+   When the endpoint is paired, the app opens in Preview mode.
 
-   ![Launch the Oloid Verify app.](/images/intercom/8649904/image-46fc3e73.png)
+   ![When the endpoint is paired, the app opens in Preview mode.](/images/intercom/8649904/image-46fc3e73.png)
 
-2. Double-tap the preview screen with two fingers to open Admin Mode.
-3. Tap **YES-CONTINUE.**
+2. Double-tap the screen with two fingers.
+   The **Admin mode** pop-up box is displayed
+3. Tap **YES-CONTINUE**.
 
    ![Tap YES-CONTINUE.](/images/intercom/8649904/image-739da5c8.png)
 
-   The **Settings** screen is displayed.
+   The **Settings** page is displayed.
 4. In the **Health Check** section, tap **Start**.
 
    ![In the Health Check section, tap Start.](/images/intercom/8649904/image-3a22f1e6.png)
@@ -89,6 +95,6 @@ Upload the logs from Admin Mode to Firebase, where they’re stored for troubles
 
    ![Tap Upload Logs.](/images/intercom/8649904/image-315d90c2.png)
 
-   The logs are uploaded to Firebase.
+   The logs are uploaded to Firebase successfully.
 
-   ![The logs are uploaded to Firebase.](/images/intercom/8649904/image-58a4bd08.png)
+   ![The logs are uploaded to Firebase successfully.](/images/intercom/8649904/image-58a4bd08.png)

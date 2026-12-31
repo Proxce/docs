@@ -1,5 +1,6 @@
 ---
 title: "Webkey \u2013 How to Create and Configure a Webkey Application in Tenant Admin Portal"
+sidebarTitle: "Webkey \u2013 How to Create and Configure a Webkey Application in Tenant Admin Portal"
 description: "This document is a step by step guide on how to create and configure the WebKey application and its associated settings in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
@@ -16,13 +17,14 @@ keywords:
   - "Configure Authenticator Tab"
   - "Configure Theme Tab"
   - "Design Configure Tab"
+  - "Enable Custom Button in Authentication Flow"
   - "Configure Connections Tab"
   - "Tenant Admin Portal"
-  - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant"
+canonical: "https://docs.oloid-demo.com/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant"
 section: "Platforms & Solutions"
 product: "Web & Browsers"
 subsection: "WebKey"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 8693859 - https://oloid.help/en/articles/8693859-webkey-how-to-create-and-configure-a-webkey-application-in-tenant-admin-portal */}
@@ -30,11 +32,11 @@ subsection: "WebKey"
 
 ## Introduction
 
-Tenant Admin can create and configure a WebKey application from the Tenant Admin Portal to define authentication methods, customize the login experience, and control security and session behavior.
+A Tenant Admin can create and configure a WebKey application in the Tenant Admin Portal. You can set the authentication methods, customize the login experience, and control security and session behavior.
 
 ## Prerequisite
 
-- You must have access to the Tenant Admin portal.
+You must have access to the Tenant Admin Portal.
 
 ## Steps to create and configure WebKey application
 
@@ -53,7 +55,7 @@ Tenant Admin can create and configure a WebKey application from the Tenant Admin
       The **Select Passwordless Use Case** page is displayed.
    3. Select **WebKey** > click **Create**.
 
-      ![Select WebKey &gt; click Create.](/images/intercom/8693859/image-9a9fda75.png)
+      ![Select WebKey &gt; click Create.](/images/intercom/8693859/webkey_marked-db35f361.png)
 
       The Application is created successfully.
 
@@ -77,209 +79,50 @@ Tenant Admin can create and configure a WebKey application from the Tenant Admin
 3. View **Linked Identity Profile** to to identify the configured Identity Provider Profile.
 4. Select **Time Zone** from the dropdown list. (Optional)
 5. Copy **Login URL Path** to sign in to WebKey app.
+6. Click **Save.**
 
-![Copy Login URL Path to sign in to WebKey app.](/images/intercom/8693859/image-d7313ef2.png)
+   ![Click Save.](/images/intercom/8693859/save_marked_renamed-87860ef7.png)
 
 ### Configure Authenticator Tab
 
-You may enable one or more credential options based on your requirements.
-
-![You may enable one or more credential options based on your requirements.](/images/intercom/8693859/image-544b5110.png)
-
-#### Enable Username
-
-##### Emp ID/ Primary ID
-
-Enable Employee ID/Primary ID as Username: Enabling this option will prompt the user to enter their Employee ID or Primary ID before authentication.
-
-<Note>
-  **Note:** A custom label can be added which will be shown instead of Emp ID/Primary ID on the login screen.
-</Note>
-
-![Enable Employee ID/Primary ID as Username: Enabling this option will prompt the user to enter their Employee](/images/intercom/8693859/image-72f9b6c8.png)
-
-##### Email
-
-Enabling this option will prompt the user to enter their Email ID before authentication.
-
-<Note>
-  **Note:** Login through Email ID will not be available for Apps.
-</Note>
-
-![Enabling this option will prompt the user to enter their Email ID before authentication.](/images/intercom/8693859/image-67de7d9d.png)
-
-#### Credentials
-
-##### Face
-
-To use face as credential, enable **Face** option.
-
-![To use face as credential, enable Face option.](/images/intercom/8693859/image-5e234ee6.png)
-
-The **Advanced Settings** section is displayed.
-
-1. Enable **Take Re-consent During Transactions** to show the re-consent form to users with invalid consent during every face authentication until they re-sign.
-2. Select **Face Capture Mode** from the dropdown.
-   1. The **Precision Capture (Default)** mode provides balanced performance across most environments. It delivers an optimal combination of speed, image quality, and reliable auto-capture.
-      (or)
-   2. The **Precision Capture X** mode offers enhanced performance and adaptability. It provides faster processing, improved image quality, and advanced auto-capture powered by machine learning.
-3. Configure **Face Match Parameters**, and **Liveliness Check Parameters** on the Advanced Settings page.
-
-<Note>
-  **Note:** The parameters are pre-configured. This is done by Oloid admin.
-</Note>
-
-Configure the following:
-
-- [Face Match Parameters](#face-match-parameters)
-- Liveliness Check Paraments
-
-##### Face Match Parameters
-
-<Note>
-  **Note:** You must consult your Oloid representative before making any changes to the **Face Match Parameters** to ensure optimal authentication performance.
-</Note>
-
-1. Turn on **Strict Error Handing** toggle to skip the error and perform a direct one-to-one face match.
-2. Turn on **Enable Virtual Camera** to allow third-party virtual camera app to be used for face capture. If a user attempts to spoof the system using a third-party app, this feature helps detect and flag potential spoofing attempts.
-3. Turn on **Additional Face Match** toggle to perform a one-to-one face match alongside the standard face matching process.
-4. Adjust the **Face Match Threshold** slider or enter a value directly into the input box to set the face match threshold value.
-
-![Adjust the Face Match Threshold slider or enter a value directly into the input box to set the face match](/images/intercom/8693859/image-1f3b0b1b.png)
-
-##### Liveness Check Parameters
-
-<Note>
-  **Note:** You must consult your Oloid representative before making any changes to the **Liveness check parameters** value to ensure optimal authentication performance.
-</Note>
-
-1. **Min Liveness Probability**: Specifies the threshold used to determine whether an image is live or spoofed.
-   1. Default value: 0.5
-   2. Images with a liveness probability of **0.5 or higher** are classified as live.
-2. **Min Liveness Quality**: Specifies the minimum quality required for an image to be suitable for a liveness check.
-   1. Default: 0.1
-   2. Images with a quality score of **0.1 or higher** are considered suitable for liveness verification.
-
-![Images with a quality score of 0.1 or higher are considered suitable for liveness verification.](/images/intercom/8693859/de4c4faf-cbd9-475f-a84d-92435494c0ec-de636f66.png)
-
-##### Additional Settings
-
-1. **Enable Manual Capture Accessibility** toggle to allow users manually capture their face during the face recognition process.
-   1. Select **Disable Auto-capture** to disable automatic face capture. When enabled, users must manually capture their face using:
-      1. **Enter** or **Space bar** on desktops and laptops.
-      2. **Tap anywhere** on the screen for mobile and tablet devices.
-
-         ![Tap anywhere on the screen for mobile and tablet devices.](/images/intercom/8693859/cbfdcc0c-f8a9-41d6-bc33-05608deb21cb-83468eca.png)
-
-2. **Enable Timed Auto-Capture** to allow the system to automatically capture the user's face if it is not captured within a set time.
-- Set the **Time-out Duration** in seconds.
-- After the timer ends, the system captures the face automatically, even without user action.
-
-  ![After the timer ends, the system captures the face automatically, even without user action.](/images/intercom/8693859/e6ec0a7e-7a2e-4ab2-8495-3e300d813fb9-ec6003d6.png)
-
-**Configure Image Capture Resolution.**
-
-- **Select Capture Resolution** from the **Select Resolution** dropdown list.
-- **Low: 640×480:** Lower quality image.
-- **Medium: 1280×720:** Balanced quality.
-- **High: 1920×1080:** High-quality image, Best clarity.
-
-![High: 1920×1080: High-quality image, Best clarity.](/images/intercom/8693859/6c601886-1feb-45a2-ae6f-2e52c62348c1-f3ca8371.png)
-
-Enable **Adjust Video Preview Container Spacing From Top** toggle to move the face capture preview upward for better alignment with the camera.
-
-- Click **Save**.
-
-![Click Save.](/images/intercom/8693859/df2e78b4-85fc-49af-89b2-08877c93f027-f4bc5f44.png)
-
-##### Badge ID
-
-To use **Badge ID** as credential, enable **Badge ID**. Select a **Badge Type** from the dropdown list.
-
-![To use Badge ID as credential, enable Badge ID. Select a Badge Type from the dropdown list.](/images/intercom/8693859/image-6d45df99.png)
-
-<Note>
-  **Note:** Enable Badge ID, then enable PIN for multi-factor authentication (if applicable).
-</Note>
-
-##### QR Code
-
-1. To use QR Code as credential, enable **QR Code** option to sign in to WebKey application.
-   By default, the front camera opens for QR code scanning.
-2. Enable **Show Camera Flip button** to allow users to switch between the front and rear cameras.
-   This option displays a camera flip button on the preview screen during QR code scanning.
-3. Under **Default camera selection**, select a camera option:
-   - **Front Camera** (default)
-   - **Rear Camera**
-
-     <Note>
-       **Note:** This feature is available only for iOS devices and Android devices.
-     </Note>
-
-4. Click **Save**.
-
-![Click Save. (2)](/images/intercom/8693859/image-df39492c.png)
-
-##### NFC/ID
-
-To use NFC/IDcredential, enable **NFC/ID** to sign in to WebKey application from your desktop/laptop.
-
-The **NFC/ID option** section is displayed.
-
-Do the following:
-
-1. Enable **Use Web-NFC** to allow NFC Login from the Mobile Phone and Tablet browser that supports NFC (such as Google Chrome on Android)
-2. Enable **Replace the Credential Label - NFC Tag** to replace the default **"NFC"** or **"NFC Tag"** label with a custom name.
-3. Enter the new label in the **Replace label with** field. Example: Replace **NFC Tag** with **RFID**.
-4. Provide **NFC Scan Instruction** to guide users on scanning their NFC badge for login.
-5. **Authentication Success Message**: Enter a message to display when authentication is successful.
-6. **Authentication Failure Message**: Enter a message to display when authentication fails.
-
-   ![Authentication Failure Message: Enter a message to display when authentication fails.](/images/intercom/8693859/image-ca50b620.png)
+1. Click the **Authenticator** tab.
+   The Authenticator tab opens with the **Face** credential selected by default.
 
    <Note>
-     **Note:** Enable NFC/ID, and then enable PIN for multi-factor authentication (if applicable).
+     **Note:** To configure the username options, credentials and MFA credentials in the Authenticator tab, refer to [WebKey – How to Configure the Authenticator Tab in the Tenant Admin Portal.](/platforms/web/webkey/webkey-how-to-configure-authenticator-tab-in-the-tenant-admin-portal)
    </Note>
 
-#### MFA Credentials: PIN
-
-To use PIN credentials, enable **PIN** as a multi-factor authentication method for signing into the WebKey application.
-
-![To use PIN credentials, enable PIN as a multi-factor authentication method for signing into the WebKey](/images/intercom/8693859/image-5bed9d0c.png)
+   ![The Authenticator tab opens with the Face credential selected by default.](/images/intercom/8693859/authenticator_renamed-50c6f6a7.png)
 
 ### Configure Theme Tab
 
-You can customize theme of your login page of the WebKey application by following the onscreen instructions.
+1. You can customize theme of your login page of the WebKey application by following the onscreen instructions.
 
-![You can customize theme of your login page of the WebKey application by following the onscreen instructions.](/images/intercom/8693859/b6827278-4ee2-47dc-917b-2184ab7c3867-02693297.png)
+![You can customize theme of your login page of the WebKey application by following the onscreen instructions.](/images/intercom/8693859/png-6e7e9e00.png)
 
 ### Design Configure Tab
 
-You can set up the configure tab by configuring browser settings and customizing button labels.
+The Configure tab has three sections: **Settings**, **Client Authentication** and **Customize Buttons**.
 
 #### Configure Settings Tab
 
-![Configure Settings Tab](/images/intercom/8693859/image-ef88c283.png)
+Do the following:
 
-**Do the following:**
+1. Turn on **Inactivity Session Time Out** to return users to the previous screen if credential capture doesn't finish within the time-out period.
+2. Turn on **Auto-Authentication using Local Transactions** to sign users in to WebKey automatically after they log in to their device.
+3. Turn on **Continue Without Local Transaction** to let users sign in manually, without an error, when no local authentication transaction is found.
+4. **Client Authentication**
+   1. Turn on **Custom User Agent** to let users sign in to WebKey from custom browsers.
+      Click **Add Device** to register devices for WebKey login. For more information, see [How to configure Custom User Agent in WebKey Application](/platforms/web/webkey/webkey-how-to-configure-a-custom-user-agent-for-webkey).
+   2. Select **Enable Browser Fingerprint** so WebKey login works only on registered browsers. Then do one of the following:
+      - Click **+ Browser Fingerprint** to add a browser fingerprint manually.
+      - Go to **Transactions** > **Action** dropdown > **Add Browser Fingerprint to Application**.
+        For more information, see [How to configure Browser Fingerprint for WebKey](/platforms/web/webkey/webkey-how-to-configure-browser-fingerprint-from-failed-transactions).
+   3. Click **Save**
 
-1. Enable **Inactivity Session Time Out** toggle button to automatically return to the previous screen if credential capture fails within the set time-out duration.
-2. Enable **Auto-Authentication using Local transactions** toggle button will allow user to auto-authenticate into Webkey after device login.
-3. Enable **Continue Without Local Transaction** toggle button will allow user to authenticate manually without giving an error if local authentication transaction is not found.
-
-#### Client Authentication
-
-1. **Enable Custom User Agent** to allow users to log in to WebKey app from custom browsers.
-2. Select **Enable Browser Fingerprint** to allow WebKey login to function only on registered browsers.
-   Do one of the following:
-   1. Select **+ Browser Fingerprint** to manually add browser fingerprint.
-   2. Select **Transactions** > **Action** dropdown > **Add Browser Fingerprint to Application**. For more information, see [How to configure Browser Fingerprint for WebKey](/platforms/web/webkey/webkey-how-to-configure-browser-fingerprint-from-failed-transactions)
-   3. Click **Save**.
-   4. Select **Add Device** to register devices for Webkey Login. Refer: [How to configure Custom User Agent in WebKey Application](/platforms/web/webkey/webkey-how-to-configure-a-custom-user-agent-for-webkey)
+      ![Click Save](/images/intercom/8693859/image-b86ec670.png)
 
 #### Configure Customize Buttons Tab
-
-![Configure Customize Buttons Tab](/images/intercom/8693859/image-1a45c54f.png)
 
 Do the following:
 
@@ -291,25 +134,27 @@ Do the following:
      **Note:** Click **Save** after each action to save your configuration
    </Note>
 
-##### Enable Custom Button in Authentication Flow
+   ![Select Enable Custom Button option to add a customized button label and redirect URL to the login page of](/images/intercom/8693859/image-d26e5af1.png)
+
+### Enable Custom Button in Authentication Flow
 
 This option allows you to add a custom button to the authentication screen and define its behaviour based on user interaction.
 
-![This option allows you to add a custom button to the authentication screen and define its behaviour based on](/images/intercom/8693859/image-de892109.png)
+To configure Custom Button in Authentication Flow,do the following:Turn on the **Enable Custom Button in Authentication Flow** toggle.
 
-To configure Custom Button in Authentication Flow do the following:
-
-1. Turn on the **Enable Custom Button in Authentication Flow** toggle.
-2. **Button Label**
+1. **Button Label**
    Enter the text to be displayed on the custom button in the authentication page.
    *Example: Back*
-3. **Redirect URL**
+2. **Redirect URL**
    Enter the URL where the user will be redirected when the custom button is clicked.
-4. **Show button only on authentication failure page**
+3. **Show button only on authentication failure page**
    Select this checkbox to display the custom button **only when authentication fails**.
    If not selected, the button will be visible on the main authentication screen.
-5. Click **Save**.
-   The Custom button is enabled for authentication flow.
+4. Click **Save**.
+
+The Custom button is enabled for authentication flow.
+
+![The Custom button is enabled for authentication flow.](/images/intercom/8693859/image-92ccce00.png)
 
 ### Configure Connections Tab
 
@@ -317,14 +162,14 @@ Do the following:
 
 1. Select **+ Add Connections** to map a connection to the application.
 
-   ![Select + Add Connections to map a connection to the application.](/images/intercom/8693859/image-00d2a882.png)
+   ![Select + Add Connections to map a connection to the application.](/images/intercom/8693859/connections_renamed-27279549.png)
 
 2. On the **Add Connections** pop-up box, select connection name(s) from the **Select Connection** dropdown list and click **Add**.
 
    ![On the Add Connections pop-up box, select connection name(s) from the Select Connection dropdown list and](/images/intercom/8693859/image-c3fef77f.png)
 
-<Note>
-  **Note:** Click **Save** after each action to save your configuration.
-</Note>
+   <Note>
+     **Note:** Click **Save** after each action to save your configuration.
+   </Note>
 
-The **WebKey** application is configured and listed on the Application page.
+   The **WebKey** application is configured and listed on the Application page.

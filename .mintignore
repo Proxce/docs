@@ -27,3 +27,7 @@ plans/
 
 # browser-test screenshots
 .playwright-mcp/
+
+# migration map written by intercom_to_mintlify.py --to-drafts; not a docs page
+migration-map/
+sidebar_titles.json

@@ -1,6 +1,6 @@
 ---
 title: "Tenant Admin Portal - How to Configure Advanced User Sync for Workday - Inbound"
-sidebarTitle: "How to Configure Advanced User Sync for Workday - Inbound"
+sidebarTitle: "Tenant Admin Portal - How to Configure Advanced User Sync for Workday - Inbound"
 description: "This document provides step-by-step instructions to configure Advanced User Sync for Workday - Inbound in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
@@ -16,9 +16,11 @@ keywords:
   - "Configure Schedule Tab"
   - "Task Run Logs"
   - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-advanced-user-sync-for-workday"
+canonical: "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-advanced-user-sync-for-workday"
 section: "OLOID Platform"
 product: "Tenant Admin Portal"
+subsection: ""
+jira_ids: []
 ---
 
 {/* Source: Intercom article 13569620 - https://oloid.help/en/articles/13569620-tenant-admin-portal-how-to-configure-advanced-user-sync-for-workday-inbound */}
@@ -123,10 +125,15 @@ Do the following:
         **Note:** Click **View Tables** to review or create a data filter table, if required.
       </Note>
 
-3. Under **Update User**, select **Sync photos from Workday and add as Face credential**. If selected, user photos are also synced from Workday.
+3. **Sync photos from Workday and add as Face credential:** Select this checkbox to also sync user photos from Workday and add them as Face credentials in Oloid. If you leave it unselected, only the mapped user data is synced.
+
+   <Note>
+     **Note:** This option is applicable only if consent is disabled at the Connection level.
+   </Note>
+
 4. Click **Save**.
 
-   ![Click Save. (2)](/images/intercom/13569620/9d8e5cca-941f-46c7-9019-346e25b6444f-27ec5d23.png)
+   ![Click Save. (2)](/images/intercom/13569620/image-8a6ce162.png)
 
    A **Confirm Update** pop-up box is displayed.
 5. Click **Confirm**.

@@ -1,29 +1,26 @@
 ---
-title: "Windows Login - How to create and configure Windows Login application in the Tenant Admin Portal"
-sidebarTitle: "How to create and configure Windows Login application in the Tenant Admin Portal"
-description: "This document provides step-by-step instructions to create and configure Windows Login Application in the Tenant Admin Portal."
+title: "Windows Login - How to Create and Configure Windows Login Application in the Tenant Admin Portal"
+sidebarTitle: "Windows Login - How to Create and Configure Windows Login Application in the Tenant Admin Portal"
+description: "This document provides step-by-step instructions to create and configure a Windows Login application in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
+  - "Windows Login | Create Windows Login application | Configure Windows Login application | Windows passwordless login | Authenticator tab | MFA credentials | Duo | PingOne | Okta | Passkey | rf IDEAS | Epic EHR | Badge Out | Proxy configuration | Health Setup | Connections | Tenant Admin Portal |"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
-  - "How to create and configure Windows Login application in the Tenant Admin Portal"
+  - "How to Create and Configure Windows Login Application in the Tenant Admin Portal"
   - "Windows"
   - "Windows Login"
-  - "create and configure Windows Login application"
+  - "Create and Configure Windows Login Application"
   - "Configure Details Tab"
   - "Configure Authenticator Tab"
-  - "Enable Username"
-  - "Configure Credentials"
-  - "Face"
-  - "Badge ID"
-  - "QR Code"
-  - "Configure MFA Credentials"
-  - "PIN"
-  - "Password"
-  - "Duo"
-"canonical": "https://docs.oloid-demo.com/platforms/windows/windows-login/windows-login-how-to-create-and-configure-windows-login-application"
+  - "Configure Theme Tab"
+  - "Configure Tab"
+  - "Tenant Admin Portal"
+  - "admin portal"
+canonical: "https://docs.oloid-demo.com/platforms/windows/windows-login/windows-login-how-to-create-and-configure-windows-login-application"
 section: "Platforms & Solutions"
 product: "Windows"
 subsection: "Windows Login"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 9352266 - https://oloid.help/en/articles/9352266-windows-login-how-to-create-and-configure-windows-login-application-in-the-tenant-admin-portal */}
@@ -31,165 +28,203 @@ subsection: "Windows Login"
 
 ## Introduction
 
-This section explains how to create a Windows Login passwordless application in the Tenant Admin Portal and configure the required settings to enable secure user authentication on Windows endpoints.
+This document provides instruction on how to create and configure a Windows Login passwordless application in the Tenant Admin Portal. It also explains how to configure the settings that enable secure user authentication on Windows endpoints.
 
 ## Prerequisite
 
-You must have Tenant Admin Access.
+You must have admin access to the Tenant Admin Portal.
 
-## Steps to create and configure Windows Login application
+## Steps to Create and Configure Windows Login Application
 
-1. Log in to the **Tenant Admin Portal**.
-2. On the **Applications** page, click **Create Application** in the top right corner.
+1. Log in to the Tenant Admin Portal.
+2. On the **Applications** page, click **Create Application** in the top-right corner. The **Create New Application** pop-up is displayed.
 
-   ![On the Applications page, click Create Application in the top right corner.](/images/intercom/9352266/image-5da475bb.png)
+   ![On the Applications page, click Create Application in the top-right corner. The Create New Application pop-up](/images/intercom/9352266/00-applications-page-63d1cd52.png)
 
    The **Create New Application** pop-up box is displayed.
 3. Do the following:
-   1. Enter **Application Name.**
-   2. Select **Application Type** as **Passwordless**.
+   1. Enter the **Application Name**.
+
+      <Note>
+        **Note:** Special characters are not allowed.
+      </Note>
+
+   2. Under **Select Application Type** > select **Passwordless**.
    3. Click **Next**.
 
       ![Click Next.](/images/intercom/9352266/image-8b24929c.png)
 
-      The **Select Passwordless Use Case** page is displayed.
+      The **Select Passwordless Use Case** pop-up is displayed.
    4. Select **Windows Login** > click **Create**.
 
-      ![Select Windows Login &gt; click Create.](/images/intercom/9352266/image-ac5156f7.png)
+      ![Select Windows Login &gt; click Create.](/images/intercom/9352266/select-use-case-windows-login-marked-b5f965fa.png)
 
-      The Passwordlessapplication of type **Windows Login** is created and the configuration page is displayed.
+      The Passwordless application of type Windows Login is created, and its configuration page is displayed.
 4. Configure the following:
-   1. [Details tab](/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant)
-   2. [Authenticator tab](/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant)
-   3. [Theme tab](/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant)
-   4. [Configure tab](/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant)
+   1. [Details tab](#configure-details-tab)
+   2. [Authenticator tab](#configure-authenticator-tab)
+   3. [Theme tab](#configure-theme-tab)
+   4. [Configure tab](#configure-tab)
    5. Health Setup tab
-   6. [Connections tab](/platforms/web/webkey/webkey-how-to-create-and-configure-a-webkey-application-in-tenant)
 
-<Note>
-  **Note:** These are one-time settings and all the default settings are recommended.
-</Note>
+      <Note>
+        **Note:** These are one-time settings. The default settings are recommended. Click **Save** after each change to save your configuration. These are one-time settings. The default settings are recommended.
+      </Note>
 
-## Configure Details Tab
+### Configure Details Tab
 
-1. Modify **Application Name** (if required).
+The **Details** tab allows you to view and update the basic information of the Windows Login application. **Application ID**, **Application Type**, **Use Case Type**, **Last Updated On** and **Created Date & Time** are read-only.
 
-   <Note>
-     **Note:** Special characters are not allowed in Application Name.
-   </Note>
-
-2. Add **Description**. (Optional)
+1. Update the **Application Name** (if required).
 
    <Note>
-     **Note:** The description should be less than **140** characters.
+     **Note:** Special characters are not allowed in the Application Name.
    </Note>
 
-3. Select your **Timezone** based on your country and region from dropdown list. (Coming Soon)
-4. Select **Factor Sequence** from drop down list to activate Multi-Factor Authentication (MFA) for the Application's Endpoints. (Coming Soon)
+2. (Optional) Enter a **Description**.
 
-![Select Factor Sequence from drop down list to activate Multi-Factor Authentication (MFA) for the](/images/intercom/9352266/image-366b9446.png)
+   <Note>
+     **Note:** The description must be less than 140 characters.
+   </Note>
 
-## Configure Authenticator Tab
+3. Select a **Time Zone** from the dropdown list.
 
-You may enable username and one or more credential options based on your requirements.
+   <Note>
+     **Note:** If the endpoint time zone is not specified, the endpoint inherits the time zone specified for the application.
+   </Note>
 
-### Enable Username
+4. (Optional) Select a **Factor Sequence** from the dropdown list to activate Multi-Factor Authentication (MFA) for the application’s endpoints.
+5. Click **Save.**
 
-**Emp ID/Primary ID:** Enable this option to prompt the user to enter their Employee ID or Primary ID before authentication.
+   ![Click Save.](/images/intercom/9352266/03b-details-tab-save-fa5066bc.png)
 
-- (Optional) In the **Custom Label** field, enter a label that appears on the login screen instead of **Emp ID / Primary ID**.
+   The details tab is configured successfully.
 
-![(Optional) In the Custom Label field, enter a label that appears on the login screen instead of Emp ID /](/images/intercom/9352266/image-069f5d39.png)
+### Configure Authenticator Tab
 
-Email: Enable this option to allow users to enter their email ID before authentication.
+The **Authenticator** tab allows you to choose how users identify themselves and which credentials they can use to log in.
 
-- Select the **Remember Username** checkbox to save the user after the first login. Next time, the app skips the ID entry screen and opens the authentication screen directly.
+1. Click the **Authenticator** tab. By default, the **Badge ID** and **PIN** credentials are enabled, and the **Face** credential settings are displayed.
 
-![Select the Remember Username checkbox to save the user after the first login. Next time, the app skips the ID](/images/intercom/9352266/image-e242efd4.png)
+   ![Click the Authenticator tab. By default, the Badge ID and PIN credentials are enabled, and the Face](/images/intercom/9352266/04b-authenticator-default-0adfff1d.png)
 
-## Configure Credentials
+#### Enable Username
 
-### Face
+Under **Enable Username**, choose the username that users must enter before authentication:
 
-Do the following:
+1. **Emp ID/Primary ID:** Enable this toggle to prompt users to enter their Employee ID or Primary ID before authentication. The **Remember Username** checkbox becomes available.
+   (Optional) In the **Custom Label** field, enter the label to display on the login screen instead of Emp ID/Primary ID.
 
-1. To use face as credential, enable **Face** option.
-   The **Advanced Settings** page is displayed.
-   1. Enable the **Take Re-consent During Transactions** Toggle.
-   2. Take Re-consent During transactions: When enabled, shows the re-consent form to users with invalid consent during every face authentication until they re-sign.
-2. Configure **Face Match Parameters**, and **Liveliness Check Parameters** on the Advanced Settings page. For more, refer to [How to configure Face credential for Windows Login Application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-configure-face-credential-for-windows-login-in)
+   ![Emp ID/Primary ID enabled](/images/intercom/9352266/45a77186-b31d-4b59-86f2-381702dd7286-8d103a2f.png)
 
-   ![Configure Face Match Parameters, and Liveliness Check Parameters on the Advanced Settings page. For more](/images/intercom/9352266/image-6fe6b41b.png)
+2. **Email:** Enable this toggle to prompt users to enter their email ID before authentication. The **Remember Username** checkbox becomes available.
 
-### Badge ID
+   ![Email: Enable this toggle to prompt users to enter their email ID before authentication. The Remember](/images/intercom/9352266/image-2b0a4b8b.png)
 
-To use **Badge ID** as credential, enable **Badge ID**.
+3. (Optional) Select the **Remember Username** checkbox to save the username after the first login. The next time, the app skips the ID entry screen and opens the authentication screen directly.
 
-- To configure **Select Badge Input** refer to: [How to Configure Badge ID for Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-badge-id-for-windows-login)
-- Configure **Badge Auth Source** refer to: [How to configure Badge Auth Source in Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-badge-auth-source)
+   <Note>
+     **Note:** The **Remember Username** checkbox is available only when **Emp ID/Primary ID** or **Email** is enabled.
+   </Note>
 
-![Configure Badge Auth Source refer to: How to configure Badge Auth Source in Windows Login Application](/images/intercom/9352266/image-926d6247.png)
+   ![(Optional) Select the Remember Username checkbox to save the username after the first login. The next time](/images/intercom/9352266/image-3cc60b81.png)
 
-### QR Code
+#### Configure Credentials
 
-To use **QR Code** as credential, enable QR Code for multi-factor authentication to sign into Windows Login application. For more, refer to [How to enable QR Code credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-qr-code-credential-for-windows-login-in)
+The Credentials section defines the primary methods users can use to log in to Windows.
 
-![To use QR Code as credential, enable QR Code for multi-factor authentication to sign into Windows Login](/images/intercom/9352266/image-2212c230.png)
+1. **Face:** The **Face** credential lets users log in to Windows using facial recognition.
+   - Enable the **Face** toggle. The **Advanced Settings** section is displayed.
 
-#### NFC/ID
+     <Warning>
+       **Caution:** Changing the **Advanced Settings** can affect the stability and functionality of the application. Change these settings only when an Oloid Customer Success representative advises you to.
+     </Warning>
 
-To use **NFC/ID** credential, enable NFC/ID to sign into Windows Login application. For more, refer to [How to enable NFC/ID credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-nfc-id-credential-for-windows-login-in)
+   - (Optional) Enable **Take Re-consent During Transactions** to show the re-consent form during every face authentication to users with invalid consent, until they re-sign.
+   - Configure **Face Match Parameters** and **Liveness Check Parameters**. For more information, refer to [How to configure Face credential for Windows Login Application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-configure-face-credential-for-windows-login-in).
 
-![To use NFC/ID credential, enable NFC/ID to sign into Windows Login application. For more, refer to How to](/images/intercom/9352266/image-be670fe8.png)
+     ![Face credential and Advanced Settings](/images/intercom/9352266/a1f9e351-f295-474a-967c-690c4d19c04e-b20c9ace.png)
 
-## Configure MFA Credentials
+2. **Badge ID**: The Badge ID credential allows users to log in to Windows by scanning their badge.
+   - Enable the **Badge ID** toggle.
+   - Configure **Select Badge Input**. For more information, refer to [How to Configure Badge ID for Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-badge-id-for-windows-login).
+   - Configure **Badge Auth Source**. For more information, refer to [How to configure Badge Auth Source in Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-badge-auth-source).
 
-### PIN
+     ![Badge ID credential settings](/images/intercom/9352266/dba5f40d-8c52-4f04-a2a6-b85b9b99f4c5-da4195be.png)
 
-To use **PIN** as credential, enable PIN for multi-factor authentication to sign into Windows Login application. For more, refer to: [How to enable and configure PIN credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-configure-pin-credential-in-the-tenant-admin)
+3. **QR Code** : The **QR Code** credential lets users log in to Windows by scanning a QR code.
+   - Enable the **QR Code** toggle to allow users to log in to the Windows Login application using a QR code. For more information, refer to [How to enable QR Code credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-qr-code-credential-for-windows-login-in).
 
-![To use PIN as credential, enable PIN for multi-factor authentication to sign into Windows Login application](/images/intercom/9352266/image-0ccb23ac.png)
+     ![QR Code credential](/images/intercom/9352266/7a115564-8f07-4ab6-861c-bc35dd48370e-8c17b86b.png)
 
-### Password
+4. **NFC/ID** : The **NFC/ID** credential lets users log in to Windows by tapping an NFC/ID card.
+   - Enable the **NFC/ID** toggle to allow users to log in to the Windows Login application using an NFC/ID card. For more information, refer to [How to enable NFC/ID credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-nfc-id-credential-for-windows-login-in).
 
-To use **Password** as credential, enable Password for multi-factor authentication to sign into Windows Login application. For more, refer to: [How to configure Password credential in Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-password-credential-for-windows-login)
+     ![NFC/ID credential settings](/images/intercom/9352266/633d322d-b300-46e7-979e-55e8532c318e-c39ea46b.png)
 
-![To use Password as credential, enable Password for multi-factor authentication to sign into Windows Login](/images/intercom/9352266/image-58033dba.png)
+#### Configure MFA Credentials
 
-### Duo
+The **MFA Credentials** section defines the second factor users must complete after the primary login.
 
-To use **Duo** as credential, enable Duo for multi-factor authentication to sign into Windows Login application. For more, refer to: **[How to enable Duo MFA credential for Windows Login Application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-duo-mfa-credential-for-windows-login-in)**
+1. **PIN :** The **PIN** credential lets users verify their identity with a PIN as the second factor.
+   - Enable the **PIN** toggle. For more information, refer to [How to enable and configure PIN credential for Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-configure-pin-credential-in-the-tenant-admin).
 
-![To use Duo as credential, enable Duo for multi-factor authentication to sign into Windows Login application](/images/intercom/9352266/image-7bd959bd.png)
+     ![PIN credential settings](/images/intercom/9352266/732f4cff-7f99-4b52-ade3-ca412936d70b-a68b04e8.png)
 
-### PingOne
+2. **Time-based One-Time Password (TOTP)** : The **TOTP** credential lets users verify their identity with a time-based one-time password as the second factor.
+   - Enable the **TOTP** toggle. For more information, refer to [How to Enable TOTP for Windows Login in the Tenant Admin Portal](/platforms/windows/windows-login/v2/windows-login-2-0-how-to-enable-totp-for-windows-login-in-the-tenant).
 
-To use **PingOne** as credential, enable PingOne for multi-factor authentication to sign into Windows Login application. For more, refer to: [How to Enable PingOne Multi Factor Authentication (MFA) for Windows Login Application in the Tenant Admin Portal](/more/sso-and-mfa/windows-login-how-to-enable-pingone-multi-factor-authentication-mfa)
+     ![Enable the TOTP toggle. For more information, refer to How to Enable TOTP for Windows Login in the Tenant](/images/intercom/9352266/authenticator-totp-marked-9282ada0.png)
 
-![To use PingOne as credential, enable PingOne for multi-factor authentication to sign into Windows Login](/images/intercom/9352266/image-0edaf276.png)
+3. **Password :** The **Password** credential lets users verify their identity with their Windows password as the second factor.
+   - Enable the **Password** toggle. For more information, refer to [How to configure Password credential in Windows Login Application](/platforms/windows/windows-login/windows-login-how-to-configure-password-credential-for-windows-login).
 
-### Okta
+     ![Password credential settings](/images/intercom/9352266/0801c711-f4b0-404a-817b-bd93c7a3cad6-8df5f6e4.png)
 
-To use **Okta** as credential, enable Okta for multi-factor authentication to sign into Windows Login application. For more, refer to: [How to Enable OKTA Multi-Factor Authentication (MFA) Credential for Windows Login Application in the Tenant Admin Portal](/more/sso-and-mfa/windows-login-how-to-enable-okta-multi-factor-authentication-mfa)
+4. **Duo :** The **Duo** credential lets users verify their identity through Cisco Duo as the second factor.
+   - Enable the **Duo** toggle. For more information, refer to [How to enable Duo MFA credential for Windows Login Application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-enable-duo-mfa-credential-for-windows-login-in).
 
-![To use Okta as credential, enable Okta for multi-factor authentication to sign into Windows Login](/images/intercom/9352266/image-269cb593.png)
+     ![Duo credential](/images/intercom/9352266/de0659a3-1df9-4e5b-987d-57bf75042bf6-e6031c2b.png)
 
-## Configure Theme Tab
+5. **PingOne :** The **PingOne** credential lets users verify their identity through PingOne as the second factor.
+   - Enable the **PingOne** toggle. For more information, refer to [How to Enable PingOne Multi Factor Authentication (MFA) for Windows Login Application in the Tenant Admin Portal](/more/sso-and-mfa/windows-login-how-to-enable-pingone-multi-factor-authentication-mfa).
+
+     ![PingOne credential](/images/intercom/9352266/01948b9d-10a4-402a-8c31-a56a0ebb70e6-a10e6e27.png)
+
+6. **Okta :** The **Okta** credential lets users verify their identity through Okta as the second factor.
+   - Enable the **Okta** toggle. For more information, refer to [How to Enable OKTA Multi-Factor Authentication (MFA) Credential for Windows Login Application in the Tenant Admin Portal](/more/sso-and-mfa/windows-login-how-to-enable-okta-multi-factor-authentication-mfa).
+
+     ![Okta credential](/images/intercom/9352266/fdd66e57-65cf-4c49-845c-3acf28984b0a-022b372d.png)
+
+7. **Web View for IDP :** The **Web View for IDP** credential lets users verify their identity on a third-party OIDC identity provider’s sign-in page as the second factor.
+   - Enable the **Web View for IDP** toggle, then enter the **Web View Authorize URL**. Request the URL from your Oloid representative.
+
+     <Note>
+       **Note:** This credential applies to the Windows Post-Login module. It is not supported for Windows Credential Provider or Windows Login use cases.
+     </Note>
+
+     ![Web View for IDP credential settings](/images/intercom/9352266/bd3b1df8-53a3-4532-870b-c04549847cdc-d0347648.png)
+
+### Configure Theme Tab
 
 You can customize theme of your login page of the Windows Login application by following the onscreen instructions. Refer **[How to Edit Theme tab for Windows Login Application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-edit-theme-tab-for-windows-login-application-in)**
 
 ![You can customize theme of your login page of the Windows Login application by following the onscreen](/images/intercom/9352266/image-d6196dbe.png)
 
-## Design Configure Tab
+### Configure Tab
+
+The Configure tab controls how the Windows Login application behaves on the endpoint, from login and badge-out behavior to where authentication runs.
 
 Do the following:
 
 1. [Configure Settings tab](#configure-settings-tab)
-2. [Configure rf IDEAS tab](#configure-rf-ideas-tab)
-3. [Configure Epic EHR](#configure-epic-ehr)
-4. Configure Customize Buttons
+2. [Configure Operating Mode](#configure-operating-mode)
+3. [Configure rf IDEAS tab](#configure-rf-ideas-tab)
+4. [Configure Epic EHR](#configure-epic-ehr)
+5. Configure Customize Buttons
+6. [Configure Oloid Apps](#configure-oloid-apps)
 
-### Configure Settings Tab
+#### Configure Settings Tab
 
 - **Enable Auto Launch Mode:** Select this option to auto-launch the Windows Login app in the login screen.
   - **Set Time-Out for Login Screen:** Select this option to allow users to configure the maximum time the system will wait on the login screen before timing out.
@@ -249,36 +284,73 @@ Do the following:
   - Enter **Password**.
 - Click **Save**.
 
-![Click Save.](/images/intercom/9352266/image-d316fb6d.png)
+  ![Click Save. (2)](/images/intercom/9352266/image-d316fb6d.png)
 
-### Configure rf IDEAS Tab
+#### Configure Operating Mode
+
+The Operating Mode section allows you to choose where authentication is performed and whether user credentials are cached for faster login. For more details, refer to [Windows Login 2.0 - How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application](/platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache).
+
+![The Operating Mode section allows you to choose where authentication is performed and whether user](/images/intercom/9352266/configure-operating-mode-marked-37e6aa62.png)
+
+#### Configure rf IDEAS Tab
 
 1. Do the following:
    1. Select **RFID Reader Type** from the **Select RFID reader type** dropdown .
    2. Enter **Description**. (Optional)
    3. Click to browse the file or drag the file to upload/download.
    4. Click **Save**.
-      The application is updated successfully. For more details, refer [How to upload/download HWG file in Oloid Portal](/platforms/windows/supervisor-app/windows-login-how-to-upload-download-hwg-file-in-tenant-admin-portal)
+      The application is updated successfully. For more details, refer to [Windows Login - How to Upload/Download HWG file in Tenant Admin Portal](/platforms/windows/supervisor-app/windows-login-how-to-upload-download-hwg-file-in-tenant-admin-portal).
 
-      ![The application is updated successfully. For more details, refer How to upload/download HWG file in Oloid](/images/intercom/9352266/d1badd34-3b27-432b-877e-0c31491fd6b4-b5308797.png)
+      ![The application is updated successfully. For more details, refer to Windows Login - How to Upload/Download](/images/intercom/9352266/image-b39c4383.png)
 
-### Configure Epic EHR
+#### Configure Epic EHR
 
-**Epic EHR for Windows Login** in the Tenant Admin Portal which enables secure authentication into Epic applications using Windows Login. For more information please refer to: [How to Configure Epic EHR in the Tenant Admin Portal](/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-epic-ehr-in-the-tenant)
+The Epic EHR section allows you to enable secure authentication into Epic applications using Windows Login. For more details, refer to [Windows Login (Healthcare) - How to Configure Epic EHR in the Tenant Admin Portal](/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-epic-ehr-in-the-tenant).
 
-![Epic EHR for Windows Login in the Tenant Admin Portal which enables secure authentication into Epic](/images/intercom/9352266/image-e597e4f1.png)
+![The Epic EHR section allows you to enable secure authentication into Epic applications using Windows Login](/images/intercom/9352266/image-ad66c02d.png)
 
-### Customize Buttons Tab
+#### Customize Buttons Tab
 
-- **Customize Authentication Button Labels**: Enter customized **Button Label** to display on the Windows application.
-- Select **Enable Badge Options** to display on the Windows Login app.
-  - Do one of the following:
-    - Select **Enroll Badge Only** to enable Badge login
-    - Select **Enroll Badge + Pin** to enable Badge and Pin login.
+1. **Customize Authentication Button Labels**: Enter customized **Button Label** to display on the Windows application.
+2. Select **Enable Badge Options** to display on the Windows Login app.
+   1. Do one of the following:
+      - Select **Enroll Badge Only** to enable Badge login
+      - Select **Enroll Badge + Pin** to enable Badge and Pin login.
 
-      ![Select Enroll Badge + Pin to enable Badge and Pin login.](/images/intercom/9352266/image-eb04807e.png)
+        ![Select Enroll Badge + Pin to enable Badge and Pin login.](/images/intercom/9352266/image-356d5455.png)
 
-## Configure Health Setup
+#### Configure Oloid Apps
+
+The Oloid Apps section allows you to choose the login options available on the Supervisor App and User Enrollment App.
+
+<Note>
+  **Note:** These settings apply only after the Windows endpoint is paired.
+</Note>
+
+1. Click **Oloid Apps**.
+   The **Configure Login Options for Oloid Apps** section is displayed.
+
+   ![The Configure Login Options for Oloid Apps section is displayed.](/images/intercom/9352266/image-0e6abcbb.png)
+
+2. In the **Supervisor App** section, select one or more of the following:
+   - **Continue with Oloid:** Allows supervisors to log in with their Oloid credentials.
+   - **User Login:** Redirects to the User Enrollment App.
+
+     ![User Login: Redirects to the User Enrollment App.](/images/intercom/9352266/image-19927236.png)
+
+3. In the **User Enrollment App** section, select one or more of the following:
+   - **Login with Windows Credentials:** Allows users to log in with their Windows credentials.
+   - **Login with Oloid:** Allows users to log in through the Oloid User Portal.
+
+     ![Login with Oloid: Allows users to log in through the Oloid User Portal.](/images/intercom/9352266/image-afab433b.png)
+
+4. Click **Save**.
+
+   ![Click Save. (3)](/images/intercom/9352266/image-787ba612.png)
+
+   The **Oloid Apps** section is configured successfully.
+
+#### Configure Health Setup
 
 Do the following:
 
@@ -288,7 +360,7 @@ Do the following:
 
    ![The Health Setup tab is configured.](/images/intercom/9352266/image-117e8fd2.png)
 
-## Configure Connections
+#### Configure Connections
 
 Do the following:
 
@@ -314,7 +386,3 @@ Watch the videos to create and configure Windows Login App:
 
 1. [How to create Windows Login application - Video Tutorial](/platforms/windows/videos/how-to-create-windows-login-application-video-tutorial)
 2. [How to configure Windows Login application - Video Tutorial](/platforms/windows/videos/how-to-configure-windows-login-application-video-tutorial)
-
----
-
-##### Keywords

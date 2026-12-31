@@ -1,15 +1,14 @@
 ---
 title: "Tenant Admin Portal - How to Configure Duo SSO"
-sidebarTitle: "How to Configure Duo SSO"
+sidebarTitle: "Tenant Admin Portal - How to Configure Duo SSO"
 description: "This document explains how to set up Duo Single Sign-On (SSO) in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
-  - "Configure Duo SSO"
-  - "Tenant Admin Portal Duo SSO Configuration"
-  - "SSO Configuration"
+  - "Configure Duo SSO | Tenant Admin Portal Duo SSO Configuration | SSO Configuration"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "How to Configure Duo SSO"
   - "Single Sign-On & MFA"
+  - "Configure Duo SSO"
   - "Sample Screen for Duo SSO"
   - "SSO"
   - "single sign-on"
@@ -17,9 +16,11 @@ keywords:
   - "multi-factor authentication"
   - "Tenant Admin Portal"
   - "admin portal"
-"canonical": "https://docs.oloid-demo.com/more/sso-and-mfa/tenant-admin-portal-how-to-configure-duo-sso"
-section: "More Resources"
+canonical: "https://docs.oloid-demo.com/more/sso-and-mfa/tenant-admin-portal-how-to-configure-duo-sso"
+section: "Resources"
 product: "Single Sign-On & MFA"
+subsection: ""
+jira_ids: []
 ---
 
 {/* Source: Intercom article 12086393 - https://oloid.help/en/articles/12086393-tenant-admin-portal-how-to-configure-duo-sso */}
@@ -27,61 +28,71 @@ product: "Single Sign-On & MFA"
 
 ## Introduction
 
-This document provides steps on how to set up Duo Single Sign-On (SSO) in the Tenant Admin Portal by enabling Duo SSO and adding the required parameters from the Duo Administrator Console.
+This document provides step-by-step instructions to configure Duo Single Sign-On (SSO) in the Tenant Admin Portal by enabling Duo SSO and adding the required parameters from the Duo Admin Console.
 
-## Prerequisite
+## Prerequisites
 
-To set up the configuration between Duo and Oloid, you must generate the parameters in Duo Administrator Console. For detailed instructions, see [Duo Settings for Oloid SSO](/more/sso-and-mfa/duo-settings-for-oloid-sso).
+- You must have admin access to the Tenant Admin Portal.
+- You must generate the required parameters in the Duo Admin Console. For more details, refer to [Duo Settings for Oloid SSO](/more/sso-and-mfa/duo-settings-for-oloid-sso).
 
 ## Steps to Configure Duo SSO
 
 1. Log in to the **Tenant Admin Portal**.
-2. On the homepage of the portal, click **user profile icon** on the bottom left corner of the menu panel.
+2. On the homepage, click the **user profile icon** in the bottom-left corner of the menu panel.
 
-   ![On the homepage of the portal, click user profile icon on the bottom left corner of the menu panel.](/images/intercom/12086393/image-edf44676.png)
+   ![On the homepage, click the user profile icon in the bottom-left corner of the menu panel.](/images/intercom/12086393/applications-profile-icon-marked-319919cc.png)
 
    The user profile menu is displayed.
 3. Click **Tenant Settings**.
 
-   ![Click Tenant Settings.](/images/intercom/12086393/image-190743a7.png)
+   ![Click Tenant Settings.](/images/intercom/12086393/profile-menu-tenant-settings-marked-e310842c.png)
 
    The **Tenant Settings** page is displayed.
-4. On Tenant Settings page, go to **Security** tab, and click **Duo.**
+4. Click the **Security** tab.
+
+   ![Click the Security tab.](/images/intercom/12086393/tenant-settings-security-marked-f557327e.png)
+
+   The Security page is displayed with **MSAL** selected by default.
+5. Under **SSO** > click **Duo**.
+
+   ![Under SSO &gt; click Duo.](/images/intercom/12086393/security-tab-duo-marked-eeaa6c9c.png)
+
    The Duo configuration page is displayed.
+6. Turn on the **Enable Duo SSO** toggle.
 
-   ![The Duo configuration page is displayed.](/images/intercom/12086393/image-bb8deabc.png)
+   ![Turn on the Enable Duo SSO toggle.](/images/intercom/12086393/enable-duo-sso-toggle-dbf1dbf6.png)
 
-5. Turn on **Enable Duo SSO** toggle.
+7. Under **Sign-in redirect URLs**, copy the following URLs and add them to the **Duo Admin Console**:
+   1. **Admin Portal URL:** Used to log in to the Tenant Admin Portal.
+   2. **User Portal URL:** Used to log in to the User Portal.
+   3. **DeviceLock URL:** Used to log in to the DeviceLock app.
 
-   ![Turn on Enable Duo SSO toggle.](/images/intercom/12086393/image-bce77d6a.png)
+      ![DeviceLock URL: Used to log in to the DeviceLock app.](/images/intercom/12086393/duo-sign-in-redirect-urls-1c818316.png)
 
-6. Copy both **Redirect URLs** from the Duo configuration page and add them to the **Duo Identity Administrator Console**.
-   1. Use the first URL for the Tenant Admin Portal.
-   2. Use the second URL for the User Portal.
+8. Under **Sign-out redirect URLs**, copy the **DeviceLock URL** and add it to the **Duo Admin Console**.
 
-      ![Use the second URL for the User Portal.](/images/intercom/12086393/image-8172bd6a.png)
+   ![Under Sign-out redirect URLs, copy the DeviceLock URL and add it to the Duo Admin Console.](/images/intercom/12086393/duo-sign-out-redirect-urls-54938ba0.png)
 
-      <Note>
-        **Note:** You must enter both URLs in the Duo Identity Administrator Console. They are required to complete the login configuration. For more, refer to [Duo Settings for Oloid SSO](/more/sso-and-mfa/duo-settings-for-oloid-sso)
-      </Note>
+9. In the **Duo Admin Console**, go to **Application > Single Sign-On** tab and copy the details from the **Metadata** section.
+10. On the Duo configuration page in the Tenant Admin Portal, enter the following details:
+    1. **Client ID:** Enter the Client ID.
+    2. **Auth URL:** Enter the Authorization URL.
+    3. **Token URL:** Enter the Token URL.
+    4. **Client Secret:** Enter the Client Secret.
+    5. **User Info URL:** Enter the User Info URL.
 
-7. In the **Duo Identity Administrator Console**, go to **Application > Single Sign-On** tab, and locate the **[Metadata](/more/sso-and-mfa/duo-settings-for-oloid-sso)**section and then Copy the parameters and add the following details.
-   1. **Client ID:** Add the Client ID in the Client ID field.
-   2. **Auth URL:** Add the Authorization URL in the Auth URL field.
-   3. **Token URL:** Add the Token URL in the Token URL field.
-   4. **Client Secret:** Add the Client Secret in the Client Secret field.
-   5. **User Info URL:** Add the User Info URL in the User Info URL field.
+       ![User Info URL: Enter the User Info URL.](/images/intercom/12086393/duo-configuration-fields-474f541d.png)
 
-      ![User Info URL: Add the User Info URL in the User Info URL field.](/images/intercom/12086393/image-4b534934.png)
+11. Click **Save**.
 
-8. Click **Save**.
+    ![Click Save.](/images/intercom/12086393/duo-sso-save-marked-c56d5a6f.png)
 
-   ![Click Save.](https://downloads.intercomcdn.com/i/o/e4gi378c/2598435600/f0322ab9d9c442cb62cbe52bb868/image.png?expires=1795154400&signature=138f6e75dc604097e217f3dcfbb13222a8c370c4d37c14dc6a7bb5e0a83dc22c&req=diUuHs19mIdfWfMW3nq%2BgZSSatRQBDUiN9WpH%2FXRMMEXyChRWVWG%2FObeQsux%0AJ%2B6XAh30MBPW0Kjbv9niakK55Eg%3D%0A)
+    A pop-up is displayed, confirming that Duo is updated successfully.
 
-   The Duo Identity SSO is configured.
+    ![A pop-up is displayed, confirming that Duo is updated successfully.](/images/intercom/12086393/duo-updated-success-22c5c80a.png)
 
 ## Sample Screen for Duo SSO
 
-After configuration in the Tenant Admin Portal, the Duo SSO login option is displayed in both the Tenant Admin Portal and the User Portal.
+After Duo SSO is configured, the **Continue with Duo** option is displayed on the login pages of the Tenant Admin Portal and the User Portal.
 
-![After configuration in the Tenant Admin Portal, the Duo SSO login option is displayed in both the Tenant](/images/intercom/12086393/image-d784fdc5.png)
+![After Duo SSO is configured, the Continue with Duo option is displayed on the login pages of the Tenant Admin](/images/intercom/12086393/image-d784fdc5.png)
