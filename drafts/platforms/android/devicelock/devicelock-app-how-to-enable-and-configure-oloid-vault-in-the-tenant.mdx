@@ -1,6 +1,6 @@
 ---
 title: "DeviceLock App - How to Enable and Configure Oloid Vault in the Tenant Admin Portal"
-sidebarTitle: "How to Enable and Configure Oloid Vault in the Tenant Admin Portal"
+sidebarTitle: "DeviceLock App - How to Enable and Configure Oloid Vault in the Tenant Admin Portal"
 description: "This document provides step-by-step instructions to configure Oloid Vault for the DeviceLock application in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
@@ -16,14 +16,15 @@ keywords:
   - "Android"
   - "Android DeviceLock"
   - "Configure Display Vault Credential Page"
-  - "Configure Enable Autofill"
+  - "Configure Enable Autofill Section"
   - "Configure Accessibility Service"
   - "Configure MSAL Configuration"
   - "device lock"
-boost: 0.5
 section: "Platforms & Solutions"
 product: "Android"
 subsection: "Android DeviceLock"
+jira_ids: []
+boost: 0.5
 ---
 
 {/* Source: Intercom article 18238061 -  */}
@@ -36,58 +37,60 @@ The Oloid Vault feature in the Tenant Admin Portal allows admins to securely man
 ## Prerequisites
 
 - You must have admin access to the Tenant Admin Portal.
-- A DeviceLock application must be created. For more, refer to [DeviceLock App - How to Create and Configure DeviceLock Application in the Tenant Admin Portal](/platforms/android/devicelock/devicelock-app-how-to-create-and-configure-devicelock-application-in)
+- A DeviceLock application must be created. For more, refer to [DeviceLock App - How to Create and Configure DeviceLock Application in the Tenant Admin Portal](/platforms/android/devicelock/devicelock-app-how-to-create-and-configure-devicelock-application-in).
 
-## Steps to configure Oloid Vault
+## Steps to Configure Oloid Vault
 
 1. Log in to the **Tenant Admin Portal**.
 2. On the home page of the portal, click **Applications** on the left menu panel.
    The **Applications** page is displayed.
 
-   ![The Applications page is displayed.](/images/intercom/18238061/image-eb48abf9.png)
+   ![The Applications page is displayed.](/images/intercom/18238061/image-9cd377f7.png)
 
 3. Click the preferred **DeviceLock** application.
+
+   ![Click the preferred DeviceLock application.](/images/intercom/18238061/image-598958bf.png)
+
    The application details page is displayed.
-
-   ![The application details page is displayed.](/images/intercom/18238061/image-a28beff0.png)
-
 4. Go to **Configure** > **App Features** > Enable **Oloid Vault** toggle.
-   The **Oloid Vault** section is displayed.
 
-   ![The Oloid Vault section is displayed.](/images/intercom/18238061/image-e4645e38.png)
+   ![Go to Configure &gt; App Features &gt; Enable Oloid Vault toggle.](/images/intercom/18238061/image-29711215.png)
 
-5. Configure the following:
+   The Oloid Vault toggle is enabled successfully.
+5. Configure the following section(s):
    1. [Configure Display Vault Credential Page](#configure-display-vault-credential-page)
-   2. [Configure Enable Autofill](#configure-enable-autofill)
+   2. [Configure Enable Autofill](#configure-enable-autofill-section)
    3. [Configure Accessibility Service](#configure-accessibility-service)
    4. [Configure MSAL Configuration](#configure-msal-configuration)
+6. Click **Save**.
+   The Oloid Vault tab is configured successfully.
 
 ### Configure Display Vault Credential Page
 
 The **Display Vault Credential Page** section allows you to show the Vault credential page to the user after successful authentication.
 
 1. Enable the **Display Vault Credential Page** toggle.
-2. Select the **Allow credential update** checkbox to allow users to update their credentials on the Vault credential page. (Optional)
+2. (Optional) Select the **Allow credential update** checkbox to allow users to update their credentials on the Vault credential page.
 
-   ![Select the Allow credential update checkbox to allow users to update their credentials on the Vault](/images/intercom/18238061/image-60f21581.png)
+   ![(Optional) Select the Allow credential update checkbox to allow users to update their credentials on the](/images/intercom/18238061/image-60f21581.png)
 
    The **Display Vault Credential Page** section is configured successfully.
 
-### Configure Enable Autofill
+### Configure Enable Autofill Section
 
 The **Enable Autofill** section allows you to configure how Oloid Vault detects, captures, and autofill credentials for supported applications.
 
 1. Enable the **Enable Autofill** toggle.
-2. Select the **Enable credential capture** checkbox to allow Oloid Vault to capture credentials that users enter. (Optional)
-3. Enter the web domains where Oloid Vault can capture and autofill credentials in the **Target Domains** field. (Optional)
+2. (Optional) Select the **Enable credential capture** checkbox to allow Oloid Vault to capture credentials that users enter.
+3. (Optional) Enter the web domains where Oloid Vault can capture and autofill credentials in the **Target Domains** field.
 
    <Note>
      **Note:** If no domains are added, Oloid Vault captures and autofills credentials across all domains.
    </Note>
 
-4. Enter the native app packages to exclude from credential capture and autofill in the **Excluded Packages for native apps** field. (Optional)
+4. (Optional) Enter the native app packages to exclude from credential capture and autofill in the **Excluded Packages for native apps** field.
 
-   ![Enter the native app packages to exclude from credential capture and autofill in the Excluded Packages for](/images/intercom/18238061/image-34432306.png)
+   ![(Optional) Enter the native app packages to exclude from credential capture and autofill in the Excluded](/images/intercom/18238061/image-34432306.png)
 
 5. Set the **Multi-step timeout** in minutes and seconds.
 
@@ -137,6 +140,10 @@ The **Accessibility Service** section allows you to configure automated interact
 
 The **MSAL Configuration** section allows you to configure Microsoft Authentication Library (MSAL) settings for Microsoft Entra ID authentication.
 
+<Note>
+  **Note:** To use this function, make sure MSAL is configured in the **Tenant Settings**. For more, refer to [Tenant Admin Portal - How to Enable and Configure Microsoft Authentication Library (MSAL) in the Tenant Admin Portal](/platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-and-configure-microsoft)
+</Note>
+
 1. Enable the **MSAL Configuration** toggle.
 2. Select the **Auto Sign-in Max Retries** from the drop-down list.
 
@@ -144,13 +151,10 @@ The **MSAL Configuration** section allows you to configure Microsoft Authenticat
      **Note:** This is the maximum number of automatic sign-in attempts before the process stops. The default is 1.
    </Note>
 
-3. Select one or both of the following checkboxes (Optional):
+3. (Optional) Select one or both of the following checkboxes:
    - **Auto Sign-in After Credential Entry:** Signs the user in automatically after credentials are entered.
    - **Global logout on sign out:** Signs the user out of all sessions when they sign out.
-4. Click **Save**.
 
-   ![Click Save.](/images/intercom/18238061/image-05cf899d.png)
+     ![Global logout on sign out: Signs the user out of all sessions when they sign out.](/images/intercom/18238061/image-4830a9df.png)
 
-   The **MSAL Configuration** section is configured successfully.
-
-The **Oloid Vault** is configured successfully.
+     The **MSAL Configuration** section is configured successfully.

@@ -125,7 +125,8 @@
                           "platforms/windows/windows-login/windows-login-how-to-login-to-supervisor-app-with-microsoft-via-login",
                           "platforms/windows/windows-login/windows-login-how-to-login-to-windows-device-using-face-and-duo",
                           "platforms/windows/windows-login/windows-login-how-to-login-to-windows-device-using-nfc-id-and-duo",
-                          "platforms/windows/windows-login/windows-login-how-to-reset-pin-in-windows-login-using-badge-and"
+                          "platforms/windows/windows-login/windows-login-how-to-reset-pin-in-windows-login-using-badge-and",
+                          "platforms/windows/windows-login/windows-login-how-to-sign-out-of-windows-pc-using-badge"
                         ],
                         "public": true
                       },
@@ -186,11 +187,17 @@
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-download-and-automatically-pair-windows",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-enable-totp-for-windows-login-in-the-tenant",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-log-in-to-windows-device-using-badge-and-totp",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-log-in-to-windows-device-using-face-and-totp",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-log-in-to-windows-device-using-nfc-and-totp",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-log-in-to-windows-device-using-qr-code-and",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-log-in-to-windows-device-using-username-and",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-using-badge-via",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-using-face-via",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-using-face-via-oloid",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-using-nfc-id-via",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-using-qr-code-via",
+                          "platforms/windows/windows-login/v2/windows-login-2-0-how-to-register-an-authenticator-app-for-totp",
                           "platforms/windows/windows-login/v2/windows-login-2-0-how-to-set-user-cache-validity",
                           "platforms/windows/windows-login/v2/windows-login-v2-0-complete-setup-and-user-guide",
                           "platforms/windows/windows-login/v2/windows-login-v2-0-endpoint-security-allowlisting-requirements",
@@ -211,7 +218,16 @@
                           "platforms/windows/windows-login/v2/windows-login-v2-0-network-url-whitelisting-requirements-for-preview",
                           "platforms/windows/windows-login/v2/windows-login-v2-0-network-url-whitelisting-requirements-for-prod-eu",
                           "platforms/windows/windows-login/v2/windows-login-v2-0-network-url-whitelisting-requirements-for-prod-us",
-                          "platforms/windows/windows-login/v2/windows-login-v2-0-overview"
+                          "platforms/windows/windows-login/v2/windows-login-v2-0-overview",
+                          {
+                            "group": "Admin Guides- Windows Login",
+                            "expanded": false,
+                            "pages": [
+                              "platforms/windows/windows-login/v2/windows-login-v2-0-how-to-enable-passwordless-session-token-for-an",
+                              "platforms/windows/windows-login/v2/windows-login-v2-0-how-to-enable-passwordless-session-token-for-an-18646225"
+                            ],
+                            "public": true
+                          }
                         ],
                         "icon": "2",
                         "public": true,
@@ -354,8 +370,12 @@
                             "group": "Reauthentication and User Switching",
                             "expanded": false,
                             "pages": [
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-lock-windows-pc-and-secure-or-sign",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-re-authenticate-current-user-second",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-register-an-authenticator-app-for-totp",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-secure-epic-ehr-using-tap-to-badge-out",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-sign-out-of-epic-ehr-using-tap-to",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-sign-out-of-windows-and-epic-ehr",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-switch-user-sign-out-of-windows-using",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-switch-user-within-epic-hyperspace",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-use-reauthenticate-current-user",
@@ -373,6 +393,16 @@
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-reauthenticate-current-user",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-reauthenticate-current-user-15103078",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-reauthentication-workflow",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-remove-badge-to-badge-out",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-remove-badge-to-badge-out-18972070",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-remove-badge-to-badge-out-18972084",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-remove-badge-to-badge-out-18972102",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-remove-badge-to-badge-out-18972118",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-tap-to-badge-out-to-lock",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-tap-to-badge-out-to-lock-18971329",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-tap-to-badge-out-to-secure",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-tap-to-badge-out-to-sign",
+                              "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-tap-to-badge-out-to-sign-18970800",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-configure-two-user-authentication",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-enable-current-user-editable-for-epic",
                               "platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-enable-epic-sso-in-the-tenant-admin"
@@ -458,6 +488,7 @@
                           "platforms/windows/videos/windows-login-v2-0-how-to-access-dev-dashboard-video-tutorial",
                           "platforms/windows/videos/windows-login-v2-0-how-to-add-supervisor-note-in-windows-alerts-video",
                           "platforms/windows/videos/windows-login-v2-0-how-to-download-windows-login-v2-0-installer-file",
+                          "platforms/windows/videos/windows-login-v2-0-how-to-enable-passwordless-session-token-for-an",
                           "platforms/windows/videos/windows-login-v2-0-how-to-enable-windows-post-login-module-video",
                           "platforms/windows/videos/windows-login-v2-0-how-to-install-and-auto-pair-windows-login-v2-0"
                         ],
@@ -673,6 +704,9 @@
                           "platforms/ios/time-clock/oloid-verify/faqs-oloid-verify-application",
                           "platforms/ios/time-clock/oloid-verify/oloid-verify-add-password",
                           "platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-deactivate-endpoint-in-tenant-admin-portal",
+                          "platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-email-and-password",
+                          "platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-face",
+                          "platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-sso",
                           "platforms/ios/time-clock/oloid-verify/oloid-verify-platform-configuration",
                           "platforms/ios/time-clock/oloid-verify/oloid-verify-shared-credential",
                           "platforms/ios/time-clock/oloid-verify/setting-up-ipad-for-oloid-verify",
@@ -834,8 +868,10 @@
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-authenticate-a-user-using-credentials",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-configure-offline-intent-screen-in-tenant-admin",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-configure-screensaver-in-tenant-admin-portal",
+                              "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-configure-theme-tab-in-the-tenant-admin-portal",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-configure-web-button",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-deactivate-endpoint-in-tenant-admin-portal",
+                              "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-enable-location-access-while-auto-pairing-an",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-prepare-job-and-charge-code-template",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-share-logs-with-app-developer",
                               "platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-test-network-connectivity-on-the-oloid-connect",
@@ -955,6 +991,7 @@
                           "platforms/ios/videos/oloid-connect-app-for-iphone-how-to-authenticate-using-qr-code-video",
                           "platforms/ios/videos/oloid-connect-how-to-add-oloid-connect-to-guided-access-mode-kiosk",
                           "platforms/ios/videos/oloid-connect-how-to-assign-badge-to-users-video-tutorial",
+                          "platforms/ios/videos/oloid-connect-how-to-authenticate-a-user-using-credentials-video",
                           "platforms/ios/videos/oloid-connect-how-to-change-the-environment-for-oloid-connect-app",
                           "platforms/ios/videos/oloid-connect-how-to-check-hardware-details",
                           "platforms/ios/videos/oloid-connect-how-to-configure-offline-intent-screen-in-tenant-admin",
@@ -1031,7 +1068,12 @@
                       "platforms/android/devicelock/android-passwordless-device-unlock-with-automatic-okta-login",
                       "platforms/android/devicelock/device-lock-how-to-configure-online-intent-screen-for-oloid",
                       "platforms/android/devicelock/device-lock-how-to-enable-location-mandate-and-configure-geo-fencing",
+                      "platforms/android/devicelock/devicelock-app-how-to-configure-language-support-for-the-device-lock",
                       "platforms/android/devicelock/devicelock-app-how-to-configure-offline-nfc-for-devicelock-app-in-the",
+                      "platforms/android/devicelock/devicelock-app-how-to-enable-and-configure-device-locking-in-the",
+                      "platforms/android/devicelock/devicelock-app-how-to-enable-and-configure-online-intent-screen-in",
+                      "platforms/android/devicelock/devicelock-app-how-to-enable-and-configure-secure-user-session-in-the",
+                      "platforms/android/devicelock/devicelock-app-how-to-enable-and-configure-workday-time-clock-in-the",
                       "platforms/android/devicelock/devicelock-app-how-to-log-in-with-an-nfc-tag-using-offline-nfc",
                       "platforms/android/devicelock/draft-doc-for-installation-and-set-up-guide-for-oloid-devicelock-and",
                       "platforms/android/devicelock/how-to-configure-oloid-s-devicelock-for-sso-login",
@@ -1306,10 +1348,13 @@
                           "platforms/web/webkey/webkey-credential-setup",
                           "platforms/web/webkey/webkey-how-to-add-a-device-from-failed-transactions-in-the-tenant",
                           "platforms/web/webkey/webkey-how-to-configure-a-custom-user-agent-for-webkey",
+                          "platforms/web/webkey/webkey-how-to-configure-authenticator-tab-in-the-tenant-admin-portal",
                           "platforms/web/webkey/webkey-how-to-configure-badge-id-credential-for-webkey-in-the-tenant",
                           "platforms/web/webkey/webkey-how-to-configure-browser-fingerprint-from-failed-transactions",
                           "platforms/web/webkey/webkey-how-to-configure-face-credential-in-tenant-admin-portal",
                           "platforms/web/webkey/webkey-how-to-configure-manual-face-capture-for-webkey",
+                          "platforms/web/webkey/webkey-how-to-configure-nfc-id-credential-in-the-tenant-admin-portal",
+                          "platforms/web/webkey/webkey-how-to-configure-other-login-options-in-tenant-admin-portal",
                           "platforms/web/webkey/webkey-how-to-configure-platform-settings-for-initial-webkey-setup",
                           "platforms/web/webkey/webkey-how-to-configure-qr-code-credential-for-webkey-in-the-tenant",
                           "platforms/web/webkey/webkey-how-to-configure-theme-tab-for-webkey-application-in-the",
@@ -1707,10 +1752,11 @@
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-advanced-user-sync-for-adp-15201369",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-advanced-user-sync-for-paychex",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-data-mapper-table-for-paychex",
+                  "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-security-tab-within-tenant",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-advanced-user-sync-for-adp",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-and-download-endpoint-details",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-and-download-kronos-report-ad-hoc",
-                  "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-auto-generation-of-qr-code",
+                  "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-and-configure-microsoft",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-temporary-badge-in-the-tenant-admin",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-wallet-pass",
                   "platform/tenant-admin-portal/tenant-admin-portal-how-to-identify-user-attributes",
@@ -1762,6 +1808,7 @@
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-supervisor-privilege",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-customize-email-invite-template-to-add",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-customize-sms-invite-template-to-add-face",
+                      "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-auto-generation-of-qr-code",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-hr-picture-verification-for-oloid",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-enable-read-only-mode-for-tenant-admin",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-invite-a-supervisor",
@@ -1882,6 +1929,8 @@
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-generate-qr-code-in-bulk",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-invite-to-add-face-in-bulk",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-invite-to-add-face-via-email-sms-to-user",
+                      "platform/tenant-admin-portal/tenant-admin-portal-how-to-invite-users-in-a-connection-or-group-to",
+                      "platform/tenant-admin-portal/tenant-admin-portal-how-to-invite-users-in-a-connection-or-group-to-18646516",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-lock-pin-credential-for-a-user",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-migrate-a-user-to-a-different-connection",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-onboard-faces-in-bulk",
@@ -1912,6 +1961,7 @@
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-assign-shared-password-for-windows-login",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-assign-shared-password-with-multiple-users",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-associate-users-with-window-shared",
+                      "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-windows-shared-passkey",
                       "platform/tenant-admin-portal/tenant-admin-portal-how-to-import-bulk-passwords",
                       "platform/tenant-admin-portal/windows-login-how-to-enable-preferred-machine-users-in-shared"
                     ],
@@ -2051,6 +2101,19 @@
                           "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-data-mapper-table-for-paychex"
                         ],
                         "public": true
+                      },
+                      {
+                        "group": "Scheduled Tasks",
+                        "expanded": false,
+                        "pages": [
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-a-scheduled-task-to",
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-a-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-a-scheduled-task-to-elevate",
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-a-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/tenant-admin-portal-how-to-create-scheduled-task-to-elevate-users-as"
+                        ],
+                        "public": true
                       }
                     ],
                     "public": true
@@ -2069,7 +2132,6 @@
                       "platform/tenant-admin-portal/videos/how-to-upload-download-hwg-file-in-oloid-portal-video-tutorial",
                       "platform/tenant-admin-portal/videos/oloid-platform-video-tutorial",
                       "platform/tenant-admin-portal/videos/oloid-user-roles-and-permissions-video-tutorial",
-                      "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-download-user-matrix-reports-from-the",
                       {
                         "group": "Accounts and Settings",
                         "expanded": false,
@@ -2138,8 +2200,11 @@
                           "platform/tenant-admin-portal/videos/how-to-send-qr-code-on-email-in-the-tenant-admin-portal-video-tutorial",
                           "platform/tenant-admin-portal/videos/how-to-upload-face-of-a-user-in-the-tenant-admin-portal-video-tutorial",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-extend-qr-code-expiry-date-in-bulk-video",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-invite-to-add-face-in-bulk-video-tutorial",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-invite-users-in-a-connection-or-group-to",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-onboard-faces-in-bulk-video-tutorial",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-send-qr-code-to-a-user-on-email-video",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-send-set-pin-email-to-a-user-video-tutorial",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-view-and-edit-vault-passkey-fido2"
                         ],
                         "public": true
@@ -2227,7 +2292,8 @@
                           "platform/tenant-admin-portal/videos/how-to-create-and-configure-language-version-for-consent-template",
                           "platform/tenant-admin-portal/videos/how-to-revoke-consent-of-a-user-in-the-tenant-admin-portal-video",
                           "platform/tenant-admin-portal/videos/how-to-view-and-download-active-consent-of-a-user-video-tutorial",
-                          "platform/tenant-admin-portal/videos/how-to-view-and-download-consent-history-of-a-user-video-tutorial"
+                          "platform/tenant-admin-portal/videos/how-to-view-and-download-consent-history-of-a-user-video-tutorial",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-and-configure-consent-template"
                         ],
                         "public": true
                       },
@@ -2272,6 +2338,39 @@
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-an-oidc-okta-idp-profile-video",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-idp-profile-for-oidc-pingone-video",
                           "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-idp-profile-for-security-assertion"
+                        ],
+                        "public": true
+                      },
+                      {
+                        "group": "Create and Manage Shared Credentials - Video Tutorial",
+                        "expanded": false,
+                        "pages": [
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-assign-shared-credentials-to-a-windows"
+                        ],
+                        "public": true
+                      },
+                      {
+                        "group": "Insights Dashboard",
+                        "expanded": false,
+                        "pages": [
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-download-credentials-reports-from-the",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-download-endpoint-activity-reports-from",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-download-user-matrix-reports-from-the",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-download-windows-shared-passwords-reports",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-view-and-download-transaction-insights"
+                        ],
+                        "public": true
+                      },
+                      {
+                        "group": "Scheduled Tasks",
+                        "expanded": false,
+                        "pages": [
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-configure-a-scheduled-task-to",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-configure-a-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-configure-a-scheduled-task-to-elevate",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-a-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-scheduled-task-to-auto-assign",
+                          "platform/tenant-admin-portal/videos/tenant-admin-portal-how-to-create-scheduled-task-to-elevate-users-as"
                         ],
                         "public": true
                       }
@@ -2385,7 +2484,8 @@
                       "platform/supervisor-portal/videos/how-to-invite-to-add-face-in-the-supervisor-portal-video-tutorial",
                       "platform/supervisor-portal/videos/how-to-onboard-face-of-a-single-user-in-the-supervisor-portal-video",
                       "platform/supervisor-portal/videos/how-to-view-and-download-user-transaction-in-supervisor-portal-video",
-                      "platform/supervisor-portal/videos/supervisor-portal-video-tutorial"
+                      "platform/supervisor-portal/videos/supervisor-portal-video-tutorial",
+                      "platform/supervisor-portal/videos/windows-login-how-to-enroll-scan-badge-for-a-user-using-supervisor"
                     ],
                     "icon": "circle-play",
                     "public": true,
@@ -2423,6 +2523,7 @@
                     "expanded": false,
                     "pages": [
                       "platform/user-portal/oloid-user-portal-how-to-generate-oloid-passkey-in-the-user-portal",
+                      "platform/user-portal/oloid-user-portal-how-to-view-and-remove-the-totp-authenticator-app",
                       {
                         "group": "Face Management",
                         "expanded": false,
@@ -2495,7 +2596,9 @@
                       "platform/user-portal/videos/how-to-enroll-for-badge-login-using-oloid-user-portal-video-tutorial",
                       "platform/user-portal/videos/how-to-enroll-for-nfc-login-using-oloid-user-portal-video-tutorial",
                       "platform/user-portal/videos/how-to-replace-and-assign-badge-using-oloid-user-portal-video-tutorial",
-                      "platform/user-portal/videos/how-to-replace-and-assign-nfc-using-oloid-user-portal-video-tutorial"
+                      "platform/user-portal/videos/how-to-replace-and-assign-nfc-using-oloid-user-portal-video-tutorial",
+                      "platform/user-portal/videos/oloid-user-portal-how-to-login-with-email-video-tutorial",
+                      "platform/user-portal/videos/oloid-user-portal-how-to-login-with-face-video-tutorial"
                     ],
                     "icon": "circle-play",
                     "public": true,
@@ -3345,6 +3448,1008 @@
             "item": "Guides",
             "icon": "book-open",
             "href": "https://docs.oloid-demo.com/guides/"
+          },
+          {
+            "item": "Drafts",
+            "groups": [
+              {
+                "group": "Drafts",
+                "pages": [
+                  {
+                    "group": "Windows",
+                    "pages": [
+                      {
+                        "group": "Windows Login",
+                        "pages": [
+                          "drafts/platforms/windows/windows-login/getting-started-with-windows-device-login",
+                          "drafts/platforms/windows/windows-login/how-to-allow-any-individual-with-domain-credentials-in-windows-login",
+                          "drafts/platforms/windows/windows-login/how-to-apply-endpoint-template-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-auto-pair-endpoint-through-windows-login-app",
+                          "drafts/platforms/windows/windows-login/how-to-configure-badge-credential-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-configure-windows-login-endpoint-in-supervisor-portal",
+                          "drafts/platforms/windows/windows-login/how-to-edit-health-setup-tab-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-edit-health-setup-tab-in-windows-login-application-10796420",
+                          "drafts/platforms/windows/windows-login/how-to-edit-setting-menu-for-windows-login-application-in-the-tenant",
+                          "drafts/platforms/windows/windows-login/how-to-enable-auto-recover-endpoint-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-enable-capture-windows-user-events-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-enable-manual-capture-accessibility-in-windows-login",
+                          "drafts/platforms/windows/windows-login/how-to-enable-only-preferred-machine-login-in-windows-login",
+                          "drafts/platforms/windows/windows-login/how-to-enable-show-on-screen-keyboard-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/how-to-enroll-credentials-using-windows-login-app",
+                          "drafts/platforms/windows/windows-login/how-to-set-time-out-for-login-screen-in-windows-login-application",
+                          "drafts/platforms/windows/windows-login/machine-learning-model-details-windows-login-gadget-detection",
+                          "drafts/platforms/windows/windows-login/platform-configuration-for-initial-windows-login-set-up",
+                          "drafts/platforms/windows/windows-login/test-troubleshooting-oloid-windows-login-user-blocked-after-multiple",
+                          "drafts/platforms/windows/windows-login/troubleshooting-oloid-windows-login-user-blocked-after-multiple-pin",
+                          "drafts/platforms/windows/windows-login/troubleshooting-oloid-windows-login-user-blocked-after-multiple-pin-11905001",
+                          "drafts/platforms/windows/windows-login/troubleshooting-oloid-windows-login-user-blocked-after-multiple-pin-11948074",
+                          "drafts/platforms/windows/windows-login/troubleshooting-oloid-windows-login-user-blocked-after-multiple-pin-11948432",
+                          "drafts/platforms/windows/windows-login/troubleshooting-windows-login",
+                          "drafts/platforms/windows/windows-login/windows-login-adaptive-windows-password-login-with-local-only",
+                          "drafts/platforms/windows/windows-login/windows-login-app-hardware-and-software-requirements",
+                          "drafts/platforms/windows/windows-login/windows-login-app-how-to-enroll-credentials",
+                          "drafts/platforms/windows/windows-login/windows-login-how-to-configure-post-login-for-windows-login-endpoint",
+                          "drafts/platforms/windows/windows-login/windows-login-how-to-enroll-credentials-using-user-login-through",
+                          "drafts/platforms/windows/windows-login/windows-login-how-to-enroll-face-using-user-login",
+                          "drafts/platforms/windows/windows-login/windows-login-how-to-sign-out-of-windows-pc-using-badge",
+                          "drafts/platforms/windows/windows-login/windows-login-screen-block-on-check-emotions",
+                          {
+                            "group": "Admin Guides",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/windows/windows-login/how-to-enable-auto-update-windows-device-agent-in-windows-login",
+                              "drafts/platforms/windows/windows-login/windows-login-how-to-configure-card-reader-using-rf-ideas"
+                            ]
+                          },
+                          {
+                            "group": "Windows Login V1",
+                            "pages": [
+                              "drafts/platforms/windows/windows-login/v1/devicelock-v-1-0-27-release-notes",
+                              "drafts/platforms/windows/windows-login/v1/oloid-windows-login-windows-passwordless-v1-0-vs-v2-0-feature",
+                              "drafts/platforms/windows/windows-login/v1/windows-login-1-0-network-url-whitelisting-requirements"
+                            ],
+                            "icon": "1",
+                            "expanded": false
+                          },
+                          {
+                            "group": "Windows Login V2",
+                            "pages": [
+                              "drafts/platforms/windows/windows-login/v2/setting-up-and-usingwindows-login-v-2-0",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-post-oloid-login",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-2-0-how-to-login-to-supervisor-app-via-email-using",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-2-0-how-to-test-a-badge-reader-using-badge-diagnostics",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-v2-0-emotion-tracking",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-v2-0-how-to-deploy-windows-login-v2-0-using-microsoft",
+                              "drafts/platforms/windows/windows-login/v2/windows-login-v2-0-how-to-enable-check-emotions-for-presence-detection"
+                            ],
+                            "icon": "2",
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "right-to-bracket",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Supervisor App",
+                        "pages": [
+                          "drafts/platforms/windows/supervisor-app/faqs-supervisor-app",
+                          "drafts/platforms/windows/supervisor-app/how-to-create-pin-in-the-supervisor-app-for-windows-video-tutorial",
+                          "drafts/platforms/windows/supervisor-app/how-to-install-supervisor-app-using-setup-file",
+                          "drafts/platforms/windows/supervisor-app/how-to-log-in-to-supervisor-app-with-okta-sso-wip",
+                          "drafts/platforms/windows/supervisor-app/supervisor-app-assign-passkey",
+                          "drafts/platforms/windows/supervisor-app/supervisor-app-how-to-add-face-for-user",
+                          {
+                            "group": "Installation and Configuration",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/windows/supervisor-app/how-to-pair-supervisor-app-using-config-file"
+                            ]
+                          }
+                        ],
+                        "icon": "user-tie",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Industry Workflows",
+                        "pages": [
+                          {
+                            "group": "Healthcare",
+                            "pages": [
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-lock-windows-pc-and-secure-or-sign",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-log-in-to-epic-hyperspace-using",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-secure-epic-ehr-using-remove-badge-to",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-secure-epic-ehr-using-tap-to-badge",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-sign-out-of-epic-ehr-using-remove",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-sign-out-of-windows-and-epic-ehr",
+                              "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-how-to-sign-out-using-badge-epic-hyperspace",
+                              {
+                                "group": "Overview and Setup",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/windows/industry-workflows/healthcare/windows-login-healthcare-what-is-oloid-s-epic-ehr"
+                                ]
+                              }
+                            ],
+                            "icon": "hospital",
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "industry",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Videos",
+                        "pages": [
+                          "drafts/platforms/windows/videos/how-to-download-and-install-windows-login-supervisor-app-video",
+                          "drafts/platforms/windows/videos/how-to-view-and-edit-shared-credential-details-in-supervisor-app"
+                        ],
+                        "icon": "circle-play",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": {
+                      "name": "windows",
+                      "library": "fontawesome",
+                      "style": "brands"
+                    },
+                    "expanded": false
+                  },
+                  {
+                    "group": "iOS / iPadOS",
+                    "pages": [
+                      {
+                        "group": "OLOID Connect for Passwordless",
+                        "pages": [
+                          "drafts/platforms/ios/connect-passwordless/configure-intent-screen-for-connect-passwordless",
+                          "drafts/platforms/ios/connect-passwordless/credential-set-up-oloid-connect-for-passwordless",
+                          "drafts/platforms/ios/connect-passwordless/oloid-connect-passwordless-credential-onboarding",
+                          "drafts/platforms/ios/connect-passwordless/platform-configuration-for-oloid-connect-passwordless-app",
+                          "drafts/platforms/ios/connect-passwordless/setting-up-and-using-oloid-connect-app-for-passwordless-draft",
+                          {
+                            "group": "Admin Guides",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/ios/connect-passwordless/configuring-oloid-connect-app-for-sso-login",
+                              "drafts/platforms/ios/connect-passwordless/oloid-connect-app-how-to-log-in-to-admin-mode-as-a-supervisor-or-admin"
+                            ]
+                          }
+                        ],
+                        "icon": "mobile-screen",
+                        "expanded": false
+                      },
+                      {
+                        "group": "OLOID Vault",
+                        "pages": [
+                          {
+                            "group": "iOS Vault",
+                            "pages": [
+                              "drafts/platforms/ios/vault/ios-vault/how-to-create-and-configure-oloid-vault-ios-application-in-the-tenant",
+                              "drafts/platforms/ios/vault/ios-vault/ios-vault-how-to-download-auto-config-file"
+                            ],
+                            "icon": {
+                              "name": "apple",
+                              "library": "fontawesome",
+                              "style": "brands"
+                            },
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "vault",
+                        "expanded": false
+                      },
+                      {
+                        "group": "OLOID CloudKey",
+                        "pages": [
+                          "drafts/platforms/ios/cloudkey/how-to-view-cloudkey-using-oloid-user-portal",
+                          "drafts/platforms/ios/cloudkey/using-the-oloid-cloudkey-app-activity-tab"
+                        ],
+                        "icon": "cloud",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Time Clock",
+                        "pages": [
+                          "drafts/platforms/ios/time-clock/getting-started-with-oloid-verify-connect",
+                          "drafts/platforms/ios/time-clock/oloid-verify-connect-guides-list",
+                          "drafts/platforms/ios/time-clock/oloid-verify-connect-video-tutorial-list-to-be-deleted",
+                          {
+                            "group": "Getting Started",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/ios/time-clock/how-to-download-oloid-verify-connect-application-archived",
+                              "drafts/platforms/ios/time-clock/how-to-pair-an-oloid-verify-connect-endpoint-archived",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-add-faces-archived",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-add-user-archived",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-app-installation-and-admin-setup-archived",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-how-to-see-the-endpoint-details-on-the-endpoint",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-how-to-test-network-connectivity-on-the-endpoint",
+                              "drafts/platforms/ios/time-clock/oloid-connect-verify-view-user-details-archived"
+                            ]
+                          },
+                          {
+                            "group": "Supporting Documents",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/ios/time-clock/hardware-requirement-for-oloid-connect-installation-to-be-deleted",
+                              "drafts/platforms/ios/time-clock/hardware-requirement-for-oloid-verify-installation-to-be-deleted",
+                              "drafts/platforms/ios/time-clock/oloid-thermal-kit-installation-and-setup-to-be-deleted",
+                              "drafts/platforms/ios/time-clock/using-the-oloid-verify-connect-app"
+                            ]
+                          },
+                          {
+                            "group": "Pre-requisites for getting started with Oloid Verify/Oloid Connect",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/ios/time-clock/network-architecture-of-oloid-verify-connect-archived",
+                              "drafts/platforms/ios/time-clock/pre-req-system-requirements-archived",
+                              "drafts/platforms/ios/time-clock/set-up-ipad-in-kiosk-mode-archived"
+                            ]
+                          },
+                          {
+                            "group": "OLOID Verify — iPad",
+                            "pages": [
+                              "drafts/platforms/ios/time-clock/oloid-verify/how-to-login-with-okta-sso-in-oloid-verify-app",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-add-qr-code",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-email-and-password",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-face",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-log-in-to-admin-mode-using-sso",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-how-to-share-logs-with-app-developer",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-ipad-installation",
+                              "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-time-clock-connector-for-adp-enterprise-etime-completed",
+                              "drafts/platforms/ios/time-clock/oloid-verify/setting-up-and-using-oloid-verify",
+                              "drafts/platforms/ios/time-clock/oloid-verify/using-the-oloid-verify-app",
+                              {
+                                "group": "Credential Management",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/ios/time-clock/oloid-verify/oloid-verify-add-pin"
+                                ]
+                              }
+                            ],
+                            "icon": "tablet-screen-button",
+                            "expanded": false
+                          },
+                          {
+                            "group": "OLOID Connect",
+                            "pages": [
+                              "drafts/platforms/ios/time-clock/oloid-connect/getting-started-with-oloid-connect",
+                              "drafts/platforms/ios/time-clock/oloid-connect/getting-started-with-oloid-connect-6912146",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-authenticate-using-oloid-connect-workday",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-configure-workday-in-oloid-connect-application",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-customize-job-code-screen-in-oloid-connect-application",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-enable-show-camera-flip-button-in-oloid-connect-application",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-enable-take-re-consent-during-transactions-toggle-for-oloid",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-register-punches-in-oloid-connect-wip",
+                              "drafts/platforms/ios/time-clock/oloid-connect/how-to-review-transactions-in-oloid-connect",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-add-location",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-admin-supervisor-login-guide-for-iphone",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-create-shared-credential",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-authenticate-user-and-record-punch-using-offline",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-configure-workday-time-clock",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-log-in-with-nfc-id",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-use-intent-screen",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-ipad-installation",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-iphone-how-to-create-and-configure-endpoint-template",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-iphone-how-to-generate-auto-pair-config-file-in-tenant",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-login-using-pingone-sso",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-network-url-whitelisting-requirements",
+                              "drafts/platforms/ios/time-clock/oloid-connect/oloid-connect-set-up-iphone-in-guided-access-mode",
+                              "drafts/platforms/ios/time-clock/oloid-connect/quick-reference-guide-applying-an-endpoint-template-in-oloid-connect",
+                              "drafts/platforms/ios/time-clock/oloid-connect/quick-reference-guide-how-to-close-and-relaunch-oloid-connect-app",
+                              "drafts/platforms/ios/time-clock/oloid-connect/setting-up-and-using-oloid-connect",
+                              "drafts/platforms/ios/time-clock/oloid-connect/setting-up-and-using-oloid-connect-for-iphone",
+                              "drafts/platforms/ios/time-clock/oloid-connect/steps-to-setup-login-to-okta-using-oloid-connect",
+                              "drafts/platforms/ios/time-clock/oloid-connect/supervisor-portal-how-to-configure-endpoint-for-oloid-connect",
+                              {
+                                "group": "Admin Guides",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/ios/time-clock/oloid-connect/how-to-add-shared-credential-to-an-user-in-oloid-connect-app"
+                                ]
+                              }
+                            ],
+                            "icon": "mobile-screen-button",
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "clock",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Videos",
+                        "pages": [
+                          "drafts/platforms/ios/videos/how-to-enroll-for-face-through-oloid-connect-passwordless-app-video",
+                          "drafts/platforms/ios/videos/how-to-log-in-to-workforce-hrms-system-using-single-factor"
+                        ],
+                        "icon": "circle-play",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": {
+                      "name": "apple",
+                      "library": "fontawesome",
+                      "style": "brands"
+                    },
+                    "expanded": false
+                  },
+                  {
+                    "group": "Android",
+                    "pages": [
+                      {
+                        "group": "Android DeviceLock",
+                        "pages": [
+                          "drafts/platforms/android/devicelock/device-lock-network-url-whitelisting-requirements",
+                          "drafts/platforms/android/devicelock/devicelock-app-how-to-configure-kiosk-mode-in-the-tenant-admin-portal",
+                          "drafts/platforms/android/devicelock/devicelock-app-how-to-configure-kiosk-mode-in-the-tenant-admin-portal-18776691",
+                          "drafts/platforms/android/devicelock/devicelock-app-how-to-configure-kiosk-mode-in-the-tenant-admin-portal-18776711",
+                          "drafts/platforms/android/devicelock/devicelock-app-how-to-configure-pingone-sso-in-tenant-admin-portal",
+                          "drafts/platforms/android/devicelock/devicelock-app-how-to-enable-and-configure-oloid-vault-in-the-tenant",
+                          "drafts/platforms/android/devicelock/draft-installation-and-setup-guide-for-oloid-devicelock-and-oloid",
+                          "drafts/platforms/android/devicelock/how-to-clock-in-out-using-face-credential-through-devicelock-app",
+                          "drafts/platforms/android/devicelock/how-to-configure-pingone-sso-for-devicelock-app-in-the-pingone-admin",
+                          "drafts/platforms/android/devicelock/how-to-enable-time-clocking-mode-for-devicelock-app-in-tenant-admin",
+                          "drafts/platforms/android/devicelock/how-to-enroll-user-badge-in-the-devicelock-app-via-admin-mode",
+                          "drafts/platforms/android/devicelock/how-to-exit-the-oloid-devicelock-app",
+                          "drafts/platforms/android/devicelock/how-to-install-and-auto-pair-oloid-devicelock-app-through-mdm",
+                          "drafts/platforms/android/devicelock/how-to-set-logout-url-in-passwordless-login-for-devicelock-in-tenant",
+                          "drafts/platforms/android/devicelock/how-to-set-screen-timeout-duration-for-devicelock-in-the-tenant-admin",
+                          "drafts/platforms/android/devicelock/how-to-unlock-the-oloid-devicelock-app-on-android-device-using-face",
+                          "drafts/platforms/android/devicelock/how-to-unlock-the-oloid-devicelock-app-on-android-device-using-qr-code",
+                          "drafts/platforms/android/devicelock/multi-factor-authentication-mfa-in-devicelock-app-using-nfc-id-and-pin",
+                          "drafts/platforms/android/devicelock/oloid-device-lock-how-to-configure-online-intent-screen-in-tenant",
+                          "drafts/platforms/android/devicelock/what-is-oloid-android-devicelock-mode",
+                          "drafts/platforms/android/devicelock/what-is-oloid-device-lock",
+                          "drafts/platforms/android/devicelock/what-is-oloid-devicelock-time-clock-android",
+                          {
+                            "group": "Platform Configuration",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/android/devicelock/how-to-configure-oloid-device-lock-app"
+                            ]
+                          },
+                          {
+                            "group": "User Guide",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/android/devicelock/how-to-log-into-workforce-hrms-platforms-using-badge-and-pin-using",
+                              "drafts/platforms/android/devicelock/how-to-use-oloid-s-device-lock-app"
+                            ]
+                          }
+                        ],
+                        "icon": "lock",
+                        "expanded": false
+                      },
+                      {
+                        "group": "OLOID Vault",
+                        "pages": [
+                          {
+                            "group": "Android Vault",
+                            "pages": [
+                              "drafts/platforms/android/vault/android-vault/android-vault"
+                            ],
+                            "icon": {
+                              "name": "android",
+                              "library": "fontawesome",
+                              "style": "brands"
+                            },
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "vault",
+                        "expanded": false
+                      },
+                      {
+                        "group": "OLOID CloudKey",
+                        "pages": [
+                          "drafts/platforms/ios/cloudkey/how-to-view-cloudkey-using-oloid-user-portal",
+                          "drafts/platforms/ios/cloudkey/using-the-oloid-cloudkey-app-activity-tab"
+                        ],
+                        "icon": "cloud",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": {
+                      "name": "android",
+                      "library": "fontawesome",
+                      "style": "brands"
+                    },
+                    "expanded": false
+                  },
+                  {
+                    "group": "Web & Browsers",
+                    "pages": [
+                      {
+                        "group": "WebKey",
+                        "pages": [
+                          "drafts/platforms/web/webkey/factor-sequencing-for-muti-factor-authentication-in-oloid-s-webkey",
+                          "drafts/platforms/web/webkey/how-to-configure-browser-fingerprint-manually-in-webkey",
+                          "drafts/platforms/web/webkey/how-to-edit-connections-tab-in-webkey-application",
+                          "drafts/platforms/web/webkey/how-to-edit-details-tab-in-webkey-application",
+                          "drafts/platforms/web/webkey/how-to-enable-timed-auto-capture-in-webkey-application",
+                          "drafts/platforms/web/webkey/how-to-login-to-user-portal-with-webkey-sso",
+                          "drafts/platforms/web/webkey/webkey-how-to-create-and-configure-factor-sequence",
+                          "drafts/platforms/web/webkey/webkey-how-to-enable-factor-sequence-in-the-tenant-admin-portal",
+                          "drafts/platforms/web/webkey/webkey-network-url-whitelisting-requirements",
+                          "drafts/platforms/web/webkey/webkey-p4-troubleshooting-guide",
+                          {
+                            "group": "Using WebKey",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/web/webkey/how-to-enable-authenticator-factors-in-webkey-application"
+                            ]
+                          }
+                        ],
+                        "icon": "key",
+                        "expanded": false
+                      },
+                      {
+                        "group": "OLOID Vault",
+                        "pages": [
+                          {
+                            "group": "Web Vault (Chrome)",
+                            "pages": [
+                              "drafts/platforms/web/vault/chrome/chrome-vault-logout-wip",
+                              "drafts/platforms/web/vault/chrome/faqs-chrome-vault-application",
+                              "drafts/platforms/web/vault/chrome/how-to-create-and-configure-oloid-vault-application",
+                              "drafts/platforms/web/vault/chrome/how-to-download-auto-pair-config-file-from-tenant-settings-for-chrome",
+                              "drafts/platforms/web/vault/chrome/how-to-edit-configure-tab-in-chrome-vault-application",
+                              "drafts/platforms/web/vault/chrome/how-to-edit-connections-tab-in-chrome-vault-application",
+                              "drafts/platforms/web/vault/chrome/how-to-edit-details-tab-in-chrome-vault-application",
+                              "drafts/platforms/web/vault/chrome/how-to-generate-a-passkey-using-microsoft-for-chrome-vault",
+                              "drafts/platforms/web/vault/chrome/how-to-manually-edit-password-in-chrome-vault",
+                              "drafts/platforms/web/vault/chrome/how-to-pair-using-config-file-in-admin-mode-through-chrome-vault-to",
+                              "drafts/platforms/web/vault/chrome/how-to-setup-configure-tab-for-chrome-vault-application-in-the-tenant",
+                              "drafts/platforms/web/vault/chrome/stand-alone-docs-for-chrome-vault-configuration",
+                              "drafts/platforms/web/vault/chrome/test-chrome-vault",
+                              {
+                                "group": "Getting Started",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/web/vault/chrome/oloid-vault-chrome-chromium-network-url-whitelisting-requirements"
+                                ]
+                              },
+                              {
+                                "group": "Installation & Configuration",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/web/vault/chrome/how-to-install-chrome-vault-application"
+                                ]
+                              },
+                              {
+                                "group": "Platform Configuration",
+                                "expanded": false,
+                                "pages": [
+                                  "drafts/platforms/web/vault/chrome/how-to-download-endpoint-config-file-for-chrome-vault",
+                                  "drafts/platforms/web/vault/chrome/how-to-manually-create-endpoint-for-chrome-vault"
+                                ]
+                              }
+                            ],
+                            "icon": {
+                              "name": "chrome",
+                              "library": "fontawesome",
+                              "style": "brands"
+                            },
+                            "expanded": false
+                          }
+                        ],
+                        "icon": "vault",
+                        "expanded": false
+                      },
+                      {
+                        "group": "Videos",
+                        "pages": [
+                          "drafts/platforms/web/videos/all-devices-how-to-log-into-workforce-management-platforms-using-face",
+                          {
+                            "group": "Chrome Vault",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platforms/web/videos/how-to-download-endpoint-config-file-for-chrome-vault-video-tutorial",
+                              "drafts/platforms/web/videos/how-to-manually-create-endpoint-for-chrome-vault-video-tutorial"
+                            ]
+                          }
+                        ],
+                        "icon": "circle-play",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": "globe",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Microsoft Entra ID",
+                    "pages": [
+                      "drafts/integrations/entra-id/configuring-oloid-as-an-external-identity-provider-in-azure-ad",
+                      "drafts/integrations/entra-id/how-to-configure-azure-sso-in-oloid-portal"
+                    ],
+                    "icon": {
+                      "name": "microsoft",
+                      "library": "fontawesome",
+                      "style": "brands"
+                    },
+                    "expanded": false
+                  },
+                  {
+                    "group": "Epic",
+                    "pages": [
+                      "drafts/integrations/epic/how-to-login-to-epic-hyperspace-using-oloid-credentials",
+                      "drafts/integrations/epic/how-to-login-to-epic-hyperspace-using-saml"
+                    ],
+                    "icon": "notes-medical",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Tenant Admin Portal",
+                    "pages": [
+                      "drafts/platform/tenant-admin-portal/how-to-enable-clock-in-clock-out-mode-in-tenant-admin-portal",
+                      "drafts/platform/tenant-admin-portal/how-to-replace-badge-in-the-tenant-admin-portal",
+                      "drafts/platform/tenant-admin-portal/qrg-tenant-admin-portal-how-to-send-face-invite-to-connections-groups",
+                      "drafts/platform/tenant-admin-portal/qrg-tenant-admin-portal-how-to-send-face-invite-via-email",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-data-mapper-expressions-reference",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-how-to-activate-add-delete-user-action-on-the-app",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-app-settings",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-how-to-create-data-mapper-table-for-adp-vantage",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-how-to-send-invite-to-add-pass-to-wallet",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-and-download-endpoint-details",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-and-download-endpoint-login-log",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-and-download-endpoint-update-ad",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-and-download-supervisor-ad-hoc",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-and-download-user-ad-hoc-report",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-endpoint-status-ad-hoc-report",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-group",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-schedule-transaction-report",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-time-rule",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-transaction-ad-hoc-report",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-user-transaction-ad-hoc-report",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-create-users",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-delete-qr-code-credential",
+                      "drafts/platform/tenant-admin-portal/tenant-admin-portal-qrg-how-to-generate-create-qr-code-credential",
+                      {
+                        "group": "Getting Started on the Oloid Platform",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/oloid-platform-configuration-for-oloid-verify-app",
+                          "drafts/platform/tenant-admin-portal/oloid-platform-configuration-for-oloid-verify-connect-app-archived"
+                        ]
+                      },
+                      {
+                        "group": "Accounts and Settings",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/how-to-assign-supervisor-privileges-in-oloid-portal-this-is-a",
+                          "drafts/platform/tenant-admin-portal/how-to-enable-new-user-creation-button-in-oloid-verify-connect"
+                        ]
+                      },
+                      {
+                        "group": "Create and Manage Connections",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/how-to-create-bluetooth-credential-for-users-in-a-connections-in-the",
+                          "drafts/platform/tenant-admin-portal/how-to-delete-bluetooth-credential-for-users-in-a-connections-in-the"
+                        ]
+                      },
+                      {
+                        "group": "Create and Manage Users",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/how-to-add-bluetooth-as-credential-to-users",
+                          "drafts/platform/tenant-admin-portal/how-to-assign-badge-id-and-create-bluetooth-credentials",
+                          "drafts/platform/tenant-admin-portal/how-to-improve-face"
+                        ]
+                      },
+                      {
+                        "group": "Create and Manage Endpoints",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/how-to-add-an-endpoint-for-oloid-verify-connect-in-oloid-platform",
+                          "drafts/platform/tenant-admin-portal/how-to-add-windows-login-endpoint",
+                          "drafts/platform/tenant-admin-portal/how-to-check-health-of-endpoint",
+                          "drafts/platform/tenant-admin-portal/how-to-configure-endpoint-template-for-oloid-verify-connect-app",
+                          "drafts/platform/tenant-admin-portal/how-to-configure-passwordless-template-to-be-deleted",
+                          "drafts/platform/tenant-admin-portal/how-to-download-endpoint-config-file-for-windows-login"
+                        ]
+                      },
+                      {
+                        "group": "Videos",
+                        "pages": [
+                          "drafts/platform/tenant-admin-portal/videos/how-to-configure-advanced-user-sync-for-adp-vantage-hcm-inbound-in",
+                          {
+                            "group": "Create and Manage Users",
+                            "expanded": false,
+                            "pages": [
+                              "drafts/platform/tenant-admin-portal/videos/how-to-add-bluetooth-as-credential-to-users-video-tutorial",
+                              "drafts/platform/tenant-admin-portal/videos/how-to-send-an-invite-to-user-to-download-the-mobile-app-video"
+                            ]
+                          }
+                        ],
+                        "icon": "circle-play",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": "shield-halved",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Supervisor Portal",
+                    "pages": [
+                      "drafts/platform/supervisor-portal/how-to-set-new-password-on-first-time-login-to-supervisor-portal",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-add-bluetooth-as-credential-to-user",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-assign-badge-id-and-create-bluetooth",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-configure-user-details",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-configure-web-button",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-create-bluetooth-credential-for-users-in-a",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-create-oloid-account-to-be-reviewed",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-delete-bluetooth-credential-of-users-in-a",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-edit-supervisor-profile",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-send-invite-email-to-download-mobile-app-for",
+                      "drafts/platform/supervisor-portal/supervisor-portal-how-to-send-qr-code-link-for-multiple-users-wip",
+                      {
+                        "group": "Create & Manage Users",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/supervisor-portal/supervisor-portal-how-to-send-qr-code-credential-to-user-using-the"
+                        ]
+                      },
+                      {
+                        "group": "Create & Manage Endpoints",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/platform/supervisor-portal/how-to-create-windows-login-endpoint-in-supervisor-portal"
+                        ]
+                      },
+                      {
+                        "group": "Videos",
+                        "pages": [
+                          "drafts/platform/supervisor-portal/videos/how-to-extend-qr-code-expiry-date-of-users-in-a-connection-in-the"
+                        ],
+                        "icon": "circle-play",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": "display",
+                    "expanded": false
+                  },
+                  {
+                    "group": "User Portal",
+                    "pages": [
+                      "drafts/platform/user-portal/how-to-deactivate-nfc-using-oloid-user-portal",
+                      "drafts/platform/user-portal/how-to-view-bluetooth-credential-using-oloid-user-portal",
+                      "drafts/platform/user-portal/user-portal-how-to-use-hr-picture-verify"
+                    ],
+                    "icon": "user",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Supporting Documents",
+                    "pages": [
+                      "drafts/reference/supporting-documents/oloid-connect-how-to-configure-card-reader-using-rf-ideas",
+                      {
+                        "group": "Passwordless Authenticator",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/reference/supporting-documents/assigning-supervisor-privileges",
+                          "drafts/reference/supporting-documents/passwordless-authenticator-guides-list"
+                        ]
+                      }
+                    ],
+                    "icon": "file-lines",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Oloid Workflow",
+                    "pages": [
+                      "drafts/more/workflow/admanager-plus-account-wip-workflow",
+                      "drafts/more/workflow/oloid-workflow-guides-list-copy-of-return-url-links",
+                      {
+                        "group": "Set up 3rd party Applications",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/more/workflow/set-up-workday-for-oloid-workflow-integrations"
+                        ]
+                      }
+                    ],
+                    "icon": "diagram-project",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Single Sign-On & MFA",
+                    "pages": [
+                      {
+                        "group": "Connecting to SSO systems",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/more/sso-and-mfa/connecting-your-oloid-tenant-to-your-okta-instance-to-be-deleted"
+                        ]
+                      }
+                    ],
+                    "icon": "right-to-bracket",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Passwordless Authenticator",
+                    "pages": [
+                      "drafts/more/passwordless-authenticator/what-is-passwordless-authenticator",
+                      {
+                        "group": "Credential Management",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/more/passwordless-authenticator/factor-sequencing-for-multi-factor-authentication-in-oloid-device",
+                          "drafts/more/passwordless-authenticator/factor-sequencing-for-multi-factor-authentication-in-windows-device"
+                        ]
+                      }
+                    ],
+                    "icon": "fingerprint",
+                    "expanded": false
+                  }
+                ]
+              }
+            ],
+            "icon": "pen-ruler"
+          },
+          {
+            "item": "Unassigned",
+            "groups": [
+              {
+                "group": "Unassigned",
+                "pages": [
+                  "drafts/unassigned/empty-in-intercom",
+                  {
+                    "group": "Unassigned in Intercom",
+                    "pages": [
+                      "drafts/unassigned/intercom/adoption-metrics",
+                      "drafts/unassigned/intercom/attachment-test",
+                      "drafts/unassigned/intercom/configuring-m-tag-users",
+                      "drafts/unassigned/intercom/configuring-windows-device-app-with-tenant-name",
+                      "drafts/unassigned/intercom/creating-passwords-and-shared-credentials-for-users-in-oloid-platform",
+                      "drafts/unassigned/intercom/demo-article",
+                      "drafts/unassigned/intercom/document-list-credential-onboarding",
+                      "drafts/unassigned/intercom/documentation-updates-channel",
+                      "drafts/unassigned/intercom/ebi-account",
+                      "drafts/unassigned/intercom/enable-oloid-account-for-a-connection",
+                      "drafts/unassigned/intercom/enroll-pin",
+                      "drafts/unassigned/intercom/errors-and-troubleshooting-error-message-tenant-account-does-not-exist",
+                      "drafts/unassigned/intercom/errors-and-troubleshooting-m-tag-name-not-showing-in-the-app",
+                      "drafts/unassigned/intercom/errors-and-troubleshooting-the-m-tag-name-door-name-button-in-the-app",
+                      "drafts/unassigned/intercom/face-capture-modes-precision-capture-and-precision-capture-x",
+                      "drafts/unassigned/intercom/face-login-enroll-error-list-and-mitigation-ways",
+                      "drafts/unassigned/intercom/factor-sequence-for-mfa-applications",
+                      "drafts/unassigned/intercom/faqs-collapsible-section-test",
+                      "drafts/unassigned/intercom/general-info-and-faqs",
+                      "drafts/unassigned/intercom/genetec-account",
+                      "drafts/unassigned/intercom/getting-started-with-oloid-m-tag",
+                      "drafts/unassigned/intercom/getting-started-with-oloid-m-tag-admin-app",
+                      "drafts/unassigned/intercom/getting-started-with-oloid-products-and-solutions",
+                      "drafts/unassigned/intercom/getting-started-with-passwordless-copy",
+                      "drafts/unassigned/intercom/guide-to-retrieving-events-and-transactions-for-review",
+                      "drafts/unassigned/intercom/how-to-add-location-for-time-rule",
+                      "drafts/unassigned/intercom/how-to-add-pass-to-wallet",
+                      "drafts/unassigned/intercom/how-to-add-rule-for-multifactor-authentication",
+                      "drafts/unassigned/intercom/how-to-add-time-rule-to-user",
+                      "drafts/unassigned/intercom/how-to-add-time-rules-to-a-user",
+                      "drafts/unassigned/intercom/how-to-check-health-alert-in-m-tag-endpoint",
+                      "drafts/unassigned/intercom/how-to-configure-m-tag-endpoint",
+                      "drafts/unassigned/intercom/how-to-configure-time-rule-for-user-in-oloid-portal",
+                      "drafts/unassigned/intercom/how-to-connect-to-oloid-connector-on-adp-workforce-now-essential-time",
+                      "drafts/unassigned/intercom/how-to-create-bluetooth-id",
+                      "drafts/unassigned/intercom/how-to-create-shared-credentials-and-assign-it-to-users",
+                      "drafts/unassigned/intercom/how-to-create-time-rule",
+                      "drafts/unassigned/intercom/how-to-disable-capturing-and-saving-of-image-during-transactions",
+                      "drafts/unassigned/intercom/how-to-disable-face-enrollment-image-saving",
+                      "drafts/unassigned/intercom/how-to-disable-passwordless-in-windows-device-app",
+                      "drafts/unassigned/intercom/how-to-download-google-wallet",
+                      "drafts/unassigned/intercom/how-to-download-windows-device-login-installer-files",
+                      "drafts/unassigned/intercom/how-to-enable-adjust-video-preview-container-spacing-from-top",
+                      "drafts/unassigned/intercom/how-to-enroll-badge-as-credential-using-windows-device-login-app",
+                      "drafts/unassigned/intercom/how-to-export-a-flow",
+                      "drafts/unassigned/intercom/how-to-export-transactions-of-a-user",
+                      "drafts/unassigned/intercom/how-to-extract-logs-manually",
+                      "drafts/unassigned/intercom/how-to-extract-logs-using-oloid-portal",
+                      "drafts/unassigned/intercom/how-to-find-the-udid-of-ios-device",
+                      "drafts/unassigned/intercom/how-to-generate-ble-token-in-bulk",
+                      "drafts/unassigned/intercom/how-to-install-m-tag",
+                      "drafts/unassigned/intercom/how-to-log-into-workforce-hrms-platforms-using-nfc-id-and-pin",
+                      "drafts/unassigned/intercom/how-to-login-to-hris-platform-using-qr-and-face",
+                      "drafts/unassigned/intercom/how-to-login-to-windows-device-using-face-and-passkey-credential",
+                      "drafts/unassigned/intercom/how-to-modify-m-tag-settings",
+                      "drafts/unassigned/intercom/how-to-register-m-tag",
+                      "drafts/unassigned/intercom/how-to-send-invite-to-add-face-using-oloid-portal",
+                      "drafts/unassigned/intercom/how-to-set-up-workday-account",
+                      "drafts/unassigned/intercom/how-to-setup-the-card-reader-for-vdi-oloid-launcher",
+                      "drafts/unassigned/intercom/how-to-sync-transaction-in-endpoint",
+                      "drafts/unassigned/intercom/how-to-use-data-from-configurator-tool-to-create-wiegand-format",
+                      "drafts/unassigned/intercom/hris-human-resource-information-system",
+                      "drafts/unassigned/intercom/insights",
+                      "drafts/unassigned/intercom/insights-dashboard",
+                      "drafts/unassigned/intercom/ishan-request",
+                      "drafts/unassigned/intercom/m-tag-admin-app-configure-battery-and-performance-modes",
+                      "drafts/unassigned/intercom/m-tag-admin-app-installation-and-login",
+                      "drafts/unassigned/intercom/m-tag-admin-app-register-m-tag-completed",
+                      "drafts/unassigned/intercom/m-tag-admin-app-upgrade-firmware-completed",
+                      "drafts/unassigned/intercom/m-tag-admin-configure-battery-and-performance-modes-wip",
+                      "drafts/unassigned/intercom/m-tag-error-codes-their-description",
+                      "drafts/unassigned/intercom/m-tag-features",
+                      "drafts/unassigned/intercom/machine-learning-project-documentation-yolov8-for-gadget-detection",
+                      "drafts/unassigned/intercom/mdm-manage-engine",
+                      "drafts/unassigned/intercom/mdm-mobile-device-management",
+                      "drafts/unassigned/intercom/multi-factor-authentication-in-windows-device-login",
+                      "drafts/unassigned/intercom/offline-processing-for-windows-device-app",
+                      "drafts/unassigned/intercom/oloid-best-practices-on-facial-authentication",
+                      "drafts/unassigned/intercom/oloid-help-center-video-style-guide",
+                      "drafts/unassigned/intercom/oloid-insurance-coverage",
+                      "drafts/unassigned/intercom/oloid-m-tag-setup-guide",
+                      "drafts/unassigned/intercom/oloid-platform-guides-list",
+                      "drafts/unassigned/intercom/oloid-platform-video-tutorial-list",
+                      "drafts/unassigned/intercom/oloid-portal-how-to-manual-sync-users",
+                      "drafts/unassigned/intercom/oloid-portal-icons",
+                      "drafts/unassigned/intercom/oloid-products-and-feature-list",
+                      "drafts/unassigned/intercom/oloid-products-supported-devices-and-system-requirements",
+                      "drafts/unassigned/intercom/onboarding-users-using-import-template",
+                      "drafts/unassigned/intercom/onguard-account",
+                      "drafts/unassigned/intercom/operations-allowed-for-supervisor-in-admin-mode",
+                      "drafts/unassigned/intercom/operations-performed-by-a-tenant-admin-in-oloid-portal",
+                      "drafts/unassigned/intercom/overview-of-credential-onboarding-options-in-oloid",
+                      "drafts/unassigned/intercom/pacs-physical-access-control-system",
+                      "drafts/unassigned/intercom/passwordless-authenticator-doc-list",
+                      "drafts/unassigned/intercom/passwordless-flow",
+                      "drafts/unassigned/intercom/ping",
+                      "drafts/unassigned/intercom/pre-requisites",
+                      "drafts/unassigned/intercom/private-articles",
+                      "drafts/unassigned/intercom/recommended-settings",
+                      "drafts/unassigned/intercom/registering-m-tag",
+                      "drafts/unassigned/intercom/release-updates",
+                      "drafts/unassigned/intercom/release-updates-january-2026",
+                      "drafts/unassigned/intercom/release-updates-january-2026-13482022",
+                      "drafts/unassigned/intercom/rn-draft",
+                      "drafts/unassigned/intercom/s2netbox-account",
+                      "drafts/unassigned/intercom/sso-single-sign-on",
+                      "drafts/unassigned/intercom/steps-to-customize-oloid-portal",
+                      "drafts/unassigned/intercom/tenant-admin-roles-responsibilities-oloid-platform",
+                      "drafts/unassigned/intercom/test",
+                      "drafts/unassigned/intercom/test-141",
+                      "drafts/unassigned/intercom/test-doc-shradha-not-to-be-published",
+                      "drafts/unassigned/intercom/test-document-doc-team",
+                      "drafts/unassigned/intercom/test-for-image",
+                      "drafts/unassigned/intercom/test-for-images",
+                      "drafts/unassigned/intercom/test-for-interactive-images",
+                      "drafts/unassigned/intercom/test-for-list",
+                      "drafts/unassigned/intercom/test-for-new-doc-template",
+                      "drafts/unassigned/intercom/test-for-tech-writer",
+                      "drafts/unassigned/intercom/test-for-unlisted-doc",
+                      "drafts/unassigned/intercom/test-for-video",
+                      "drafts/unassigned/intercom/test-platform-updates-release-notes",
+                      "drafts/unassigned/intercom/test-roshan",
+                      "drafts/unassigned/intercom/troubleshooting-badge-binary-error",
+                      "drafts/unassigned/intercom/troubleshooting-guide-template",
+                      "drafts/unassigned/intercom/troubleshooting-guide-windows-credential-enrollment",
+                      "drafts/unassigned/intercom/troubleshooting-windows-device-login",
+                      "drafts/unassigned/intercom/unregister-m-tag",
+                      "drafts/unassigned/intercom/untitled-public-article",
+                      "drafts/unassigned/intercom/untitled-public-article-10319222",
+                      "drafts/unassigned/intercom/untitled-public-article-11550216",
+                      "drafts/unassigned/intercom/untitled-public-article-12041320",
+                      "drafts/unassigned/intercom/untitled-public-article-13374965",
+                      "drafts/unassigned/intercom/user-instructions-to-operate-m-tag",
+                      "drafts/unassigned/intercom/user-roles-and-permissions-in-oloid-platform-to-be-edited",
+                      "drafts/unassigned/intercom/what-is-m-tag",
+                      "drafts/unassigned/intercom/what-is-oloid-platform",
+                      "drafts/unassigned/intercom/what-is-pairing-endpoint",
+                      "drafts/unassigned/intercom/what-s-new-template",
+                      "drafts/unassigned/intercom/windows-device-agent-app-set-up-process",
+                      "drafts/unassigned/intercom/windows-device-login-setup",
+                      "drafts/unassigned/intercom/windows-release-update-january-2026"
+                    ],
+                    "icon": "lock",
+                    "tag": "Internal",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Collection not in navigation",
+                    "pages": [
+                      {
+                        "group": "1. Getting Started",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/oloid-workflow-key-concepts-tba",
+                          "drafts/unassigned/unmapped/what-is-oloid-workflow-tba"
+                        ]
+                      },
+                      {
+                        "group": "2. Deployment",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/installation-requirements-for-oloid-workflow-on-prem-tba",
+                          "drafts/unassigned/unmapped/instruction-for-workflow-instance-setup-tba",
+                          "drafts/unassigned/unmapped/outbound-network-access-requirements-for-oloid-workflow-on-prem-tba"
+                        ]
+                      },
+                      {
+                        "group": "3. Workflow Accounts",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/prowatch-account-tba",
+                          "drafts/unassigned/unmapped/servicenow-account-tba",
+                          "drafts/unassigned/unmapped/workflow-accounts-introduction-tba"
+                        ]
+                      },
+                      {
+                        "group": "4. Nodes",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/node-pallet-tba",
+                          "drafts/unassigned/unmapped/nodes-tba",
+                          "drafts/unassigned/unmapped/oloid-nodes-tba",
+                          "drafts/unassigned/unmapped/prowatch-nodes-tba",
+                          "drafts/unassigned/unmapped/servicenow-nodes-tba"
+                        ]
+                      },
+                      {
+                        "group": "5. Flows",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/flows-tba"
+                        ]
+                      },
+                      {
+                        "group": "6. Monitoring",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/monitoring-tba"
+                        ]
+                      },
+                      {
+                        "group": "Oloid App (TBA)",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/getting-started-with-oloid-app-tba",
+                          "drafts/unassigned/unmapped/how-to-send-logs-to-the-developer-tba",
+                          "drafts/unassigned/unmapped/log-in-to-oloid-app-with-azure-tba",
+                          "drafts/unassigned/unmapped/log-in-to-oloid-app-with-google-sign-in-tba",
+                          "drafts/unassigned/unmapped/oloid-app-installation-and-login-tba",
+                          "drafts/unassigned/unmapped/using-the-oloid-app-activity-tab-tba",
+                          "drafts/unassigned/unmapped/using-the-oloid-app-credentials-tab-tba",
+                          "drafts/unassigned/unmapped/using-the-oloid-app-profile-tba",
+                          "drafts/unassigned/unmapped/using-the-oloid-app-wallet-tba"
+                        ]
+                      },
+                      {
+                        "group": "The Oloid Glossary (TBA)",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/oloid-glossary-tba"
+                        ]
+                      },
+                      {
+                        "group": "User Sync",
+                        "expanded": false,
+                        "pages": [
+                          "drafts/unassigned/unmapped/how-to-configure-user-sync-in-microsoft-entra-id-admin-console",
+                          "drafts/unassigned/unmapped/tenant-admin-portal-how-to-configure-user-sync-for-azure"
+                        ]
+                      }
+                    ],
+                    "icon": "lock",
+                    "tag": "Internal",
+                    "expanded": false
+                  },
+                  {
+                    "group": "Excluded",
+                    "pages": [
+                      {
+                        "group": "What is Oloid?",
+                        "pages": [
+                          "drafts/excluded/what-is-oloid/what-is-oloid-tba"
+                        ],
+                        "icon": "lock",
+                        "tag": "Internal",
+                        "expanded": false
+                      }
+                    ],
+                    "icon": "box-archive",
+                    "expanded": false
+                  }
+                ]
+              }
+            ],
+            "icon": "inbox"
           }
         ],
         "icon": "folder-open"

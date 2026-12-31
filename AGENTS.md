@@ -64,7 +64,7 @@ Rules the run applies:
   line of their own with a blank line either side, small images (icons and
   buttons, by pixel size, or any image mid-sentence) become
   `<img className="oloid-icon" noZoom />`, generic alt text is replaced by the
-  step it illustrates, `sidebarTitle` drops the product prefix without "...",
+  step it illustrates, `sidebarTitle` is set to the full title,
   and every `oloid.help/en/articles/<id>` link is pointed at the page migrated
   from `<id>`. Links to articles that were not migrated keep their URL and are
   counted in the report.
@@ -136,6 +136,56 @@ Rules the run applies:
   Articles that embed a video among real steps stay where they are, and a
   group with `"keep_videos": true` (Product Videos) is never emptied of them.
 
+### Updating the live pages in place
+
+`python intercom_to_mintlify.py --migrate --in-place --no-nav` updates every
+page with Intercom's current text and adds the missing ones. Use it instead of
+plain `--migrate` on the live docs:
+
+- An existing page keeps its path, so no URL changes. A draft whose article is
+  now published moves into the main navigation, unless its frontmatter has
+  `groups`.
+- Nothing is deleted. Pages whose article is gone or empty in Intercom are
+  listed under "Kept as is".
+- `jira_ids` (from the page and its `drafts/intercom` copy) and any frontmatter
+  key the script does not write, such as `groups`, are kept. Edits to the text
+  are overwritten.
+- Frontmatter follows the team format and order (`PAGE_KEYS`).
+
+`docs.json` holds three hand-made entries that are not in `navigation.json`:
+the hidden Guides tab, the Guides menu link in Resources, and `test-document`.
+`build_nav.py` drops them; put them back after running it.
+
+### Everything in one Drafts folder
+
+`python intercom_to_mintlify.py --to-drafts` copies every Intercom article
+into `drafts/intercom/`, in sub-folders that mirror the oloid.help collections
+(names in `COPY_FOLDERS`; articles with no collection go to `unassigned/`).
+It never touches the main pages, `navigation.json` or `docs.json`.
+
+- `drafts/intercom/index.mdx` links every page. `migration-map/` (mint-ignored)
+  holds a searchable `index.html` and `articles.csv`: each article, its copy
+  and its page in the main docs.
+- Every page is limited to `groups: [oloid, test]` and `noindex`, because
+  unpublished articles are included; those are tagged "Draft".
+- Pages carry their own marker, so `--migrate` never prunes them. Re-running
+  overwrites them and removes the ones whose article moved or is gone.
+- Images are shared with the main pages in `images/intercom/<id>/`.
+- Frontmatter follows the team format, in this order, every key present:
+  `title`, `sidebarTitle`, `description`, `icon`, `keywords`, `canonical`,
+  `section`, `product`, `subsection`, `jira_ids`. `canonical` names the live
+  page when there is one.
+- **`jira_ids` are assigned by hand** on the copies and survive a re-run (an
+  empty one starts from the live page's). Any other hand edit is overwritten.
+- `title` is Intercom's, unchanged. `sidebarTitle` comes from
+  `sidebar_titles.json` (`{article title: sidebar title}`, LLM-written, about
+  30 characters, editable by hand). A title that is not in the file gets a
+  rule-made label; add it to the file. Labels are unique in a folder: a video
+  that clashes with its article gets "(Video)", identical titles get "(2)",
+  and pages in `unassigned/` name their product, e.g. "Edit Configure Tab
+  (Chrome Vault)".
+- `--limit N` and `--dry-run` work; neither deletes anything.
+
 ## Document template
 
 The template below is the *older* enforced shape, still applied by
@@ -202,9 +252,15 @@ The tree has these tabs:
   the new tree has no place for yet (Workflow, SSO & MFA, API guides, release
   notes, unqualified Passwordless Authenticator collections), plus the
   **Changelog** (`changelog/`, its pages pinned in the group).
-- **Drafts**, mirrored automatically (below). **Hidden for now** (`"hidden":
-  true` in `navigation.json`): not in the navigation, pages still route.
-  Delete the key to bring the tab back.
+- **Drafts**, mirrored automatically (below), is not a tab of its own: its
+  `"under": "Resources"` key shows it as two items in the Resources menu,
+  **Drafts** (by product) and **Unassigned** (articles with no collection or
+  an unmapped one, the excluded collections, and
+  `drafts/unassigned/empty-in-intercom`, the list of articles with no content,
+  rewritten by every full `--migrate`). Neither is ever public, although
+  Resources is: anyone who logs in sees them, and pages with `groups` are
+  limited further. To hide both, replace `under` with `"hidden": true`; the
+  pages still route.
 
 There is no Home tab. `/` still serves `index.mdx` (see below), which sits in
 no tab.

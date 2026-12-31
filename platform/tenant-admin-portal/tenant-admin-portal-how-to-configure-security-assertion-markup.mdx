@@ -1,6 +1,6 @@
 ---
 title: "Tenant Admin Portal - How to Configure Security Assertion Markup Language (SAML) - Okta IDP Profile"
-sidebarTitle: "How to Configure Security Assertion Markup Language (SAML) - Okta IDP Profile"
+sidebarTitle: "Tenant Admin Portal - How to Configure Security Assertion Markup Language (SAML) - Okta IDP Profile"
 description: "This document provides step-by-step instructions to configure Security Assertion Markup Language (SAML) - Okta IDP Profile in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
@@ -20,9 +20,11 @@ keywords:
   - "Configure IDP Settings Tab"
   - "Configure Claims Tab (Optional)"
   - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-security-assertion-markup"
+canonical: "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-security-assertion-markup"
 section: "OLOID Platform"
 product: "Tenant Admin Portal"
+subsection: ""
+jira_ids: []
 ---
 
 {/* Source: Intercom article 12840218 - https://oloid.help/en/articles/12840218-tenant-admin-portal-how-to-configure-security-assertion-markup-language-saml-okta-idp-profile */}
@@ -57,8 +59,8 @@ This document provides instructions to configure the Security Assertion Markup L
 
 4. Do the following:
    1. [Configure Details tab](#configure-details-tab)
-   2. [Integrate Metadata tab for Okta Settings](/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-oidc-okta-idp-profile)
-   3. [Configure IDP Settings tab](/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-oidc-okta-idp-profile)
+   2. [Configure Oloid Metadata Tab](#configure-oloid-metadata-tab)
+   3. [Configure IDP Settings tab](#configure-idp-settings-tab)
    4. [Configure Claims tab](#configure-claims-tab-optional)
       The IDP Profile is configured successfully.
 
@@ -164,46 +166,47 @@ To configure the IDP settings tab, do the following:
       ![Upload Metadata file.](/images/intercom/12840218/image-97a91173.png)
 
       OR
-   2. Enter **Entity ID**.
+   2. Enter the following details:
+      1. Enter **Entity ID**.
 
-      ![Enter Entity ID.](/images/intercom/12840218/image-ddc1c7c3.png)
+         ![Enter Entity ID.](/images/intercom/12840218/image-ddc1c7c3.png)
 
-   3. Enter **ACS URL**.
+      2. Enter **ACS URL**.
 
-      ![Enter ACS URL.](/images/intercom/12840218/image-9dbb7556.png)
+         ![Enter ACS URL.](/images/intercom/12840218/image-9dbb7556.png)
 
-      <Note>
-        **Note:** You can find the **Metadata file, Entity ID** and **ACS URL** on the SAML application details page. For details, click **[here](/platform/tenant-admin-portal/how-to-configure-security-assertion-markup-language-saml-idp-in-okta)**.
-      </Note>
+         <Note>
+           **Note:** You can find the **Metadata file, Entity ID** and **ACS URL** on the SAML application details page. For details, click **[here](/platform/tenant-admin-portal/how-to-configure-security-assertion-markup-language-saml-idp-in-okta)**.
+         </Note>
 
-      ![Enter ACS URL. (2)](/images/intercom/12840218/image-f3afdd05.png)
+         ![Enter ACS URL. (2)](/images/intercom/12840218/image-f3afdd05.png)
 
-   4. Select **Name ID Format** from the drop-down.
+      3. Select **Name ID Format** from the drop-down.
 
-      <Note>
-        **Note:** By default, Email Address is selected.
-      </Note>
+         <Note>
+           **Note:** By default, Email Address is selected.
+         </Note>
 
-      ![Select Name ID Format from the drop-down.](/images/intercom/12840218/image-6b1d5e03.png)
+         ![Select Name ID Format from the drop-down.](/images/intercom/12840218/image-6b1d5e03.png)
 
-   5. Select **SAML Subject** from the drop-down.
+      4. Select **SAML Subject** from the drop-down.
 
-      <Note>
-        **Note:** By default, Email is selected.
-      </Note>
+         <Note>
+           **Note:** By default, Email is selected.
+         </Note>
 
-      ![Select SAML Subject from the drop-down.](/images/intercom/12840218/image-085c6b0c.png)
+         ![Select SAML Subject from the drop-down.](/images/intercom/12840218/image-085c6b0c.png)
 
-   6. Enter **Home URL:** Enter the URL of the home page.
-   7. Enter **Home Button Label**: Enter the text displayed on the **Home** button.
+      5. Enter **Home URL:** Enter the URL of the home page.
+      6. Enter **Home Button Label**: Enter the text displayed on the **Home** button.
 
-      ![Enter Home Button Label: Enter the text displayed on the Home button.](/images/intercom/12840218/image-c788f1ed.png)
+         ![Enter Home Button Label: Enter the text displayed on the Home button.](/images/intercom/12840218/image-c788f1ed.png)
 
-   8. Click **Save**.
+      7. Click **Save**.
 
-      ![Click Save. (2)](/images/intercom/12840218/image-911a039a.png)
+         ![Click Save. (2)](/images/intercom/12840218/image-911a039a.png)
 
-      IDP settings tab is **configured** successfully.
+         IDP settings tab is **configured** successfully.
 
 ### Configure Claims Tab (Optional)
 

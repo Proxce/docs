@@ -967,6 +967,8 @@
             "Oloid Platform - Enterprise Features :: Insights Dashboard",
             "Oloid Platform - Enterprise Features :: Data Tables",
             "Oloid Platform - Enterprise Features :: Create and Manage IDP Provider",
+            "Oloid Platform - Enterprise Features :: User Sync",
+            "Oloid Platform - Enterprise Features :: Scheduled Tasks",
             "Oloid Platform - Enterprise Features :: Security, Encryption & Compliance"
           ],
           "groups": [
@@ -987,6 +989,9 @@
                 "Oloid Platform - Enterprise Features :: Create and Manage Applications - Video Tutorials",
                 "Oloid Platform - Enterprise Features :: Manage Agents - Video Tutorials",
                 "Oloid Platform - Enterprise Features :: Oloid Platform Videos",
+                "Oloid Platform - Enterprise Features :: Create and Manage Shared Credentials - Video Tutorial",
+                "Oloid Platform - Enterprise Features :: Insights Dashboard - Videos",
+                "Oloid Platform - Enterprise Features :: Scheduled Tasks - Videos",
                 "Insights Dashboard - videos :: Insights Dashboard - videos"
               ],
               "root_collections": [
@@ -1634,7 +1639,7 @@
       "icon": "pen-ruler",
       "slug": "drafts",
       "mirror_drafts": true,
-      "$comment": "Intercom drafts. build_nav.py mirrors every visible tab in here automatically (one menu per tab, reading pages from drafts/<tab>/<group>/). Only the menus below are declared by hand.",
+      "$comment": "Shown as Drafts and Unassigned in the Resources menu (`under`), behind the login. build_nav.py mirrors every visible tab's drafts into Drafts (reading drafts/<tab>/<group>/); the menus below are declared by hand. To hide both, replace `under` with \"hidden\": true.",
       "menu": [
         {
           "item": "Internal docs",
@@ -1648,17 +1653,17 @@
                 "drafts/internal-docs"
               ]
             }
-          ]
+          ],
+          "hidden": true
         },
         {
           "item": "Unassigned",
-          "slug": "unassigned",
           "icon": "inbox",
           "review": "Intercom articles with no parent: no collection and no title rule placed them, or a collection no group claims. Published or not. Triage before launch.",
           "groups": [
             {
               "group": "Unassigned in Intercom",
-              "slug": "intercom",
+              "slug": "unassigned/intercom",
               "collections": [
                 "_Unassigned :: _Unassigned"
               ],
@@ -1667,65 +1672,68 @@
             },
             {
               "group": "Collection not in navigation",
-              "slug": "unmapped",
+              "slug": "unassigned/unmapped",
               "catch_unmapped": true,
               "collections": [],
               "icon": "lock",
               "tag": "Internal"
+            },
+            {
+              "group": "Excluded",
+              "slug": "excluded",
+              "icon": "box-archive",
+              "review": "excluded_collections: kept out of the main navigation, written here so nothing is lost.",
+              "groups": [
+                {
+                  "group": "M-Tag",
+                  "slug": "m-tag",
+                  "collections": [
+                    "M-Tag :: Getting Started with M-Tag",
+                    "M-Tag :: Installing and Configuring M-Tag",
+                    "M-Tag :: Using M-Tag",
+                    "M-Tag :: M-Tag Admin",
+                    "M-Tag :: Troubleshooting M-Tag"
+                  ]
+                },
+                {
+                  "group": "Oloid App",
+                  "slug": "oloid-app",
+                  "collections": [
+                    "Oloid App :: Oloid App"
+                  ]
+                },
+                {
+                  "group": "What is Oloid?",
+                  "slug": "what-is-oloid",
+                  "collections": [
+                    "What is Oloid? :: What is Oloid?"
+                  ],
+                  "icon": "lock",
+                  "tag": "Internal"
+                },
+                {
+                  "group": "The Oloid Glossary",
+                  "slug": "glossary",
+                  "collections": [
+                    "The Oloid Glossary :: The Oloid Glossary"
+                  ]
+                },
+                {
+                  "group": "Oloid Platform Starter",
+                  "slug": "platform-starter",
+                  "collections": [
+                    "Oloid Platform Starter :: Oloid Platform Starter"
+                  ]
+                }
+              ]
             }
-          ]
-        },
-        {
-          "item": "Excluded",
-          "slug": "excluded",
-          "icon": "box-archive",
-          "review": "excluded_collections: kept out of the main navigation, written here so nothing is lost.",
-          "groups": [
-            {
-              "group": "M-Tag",
-              "slug": "m-tag",
-              "collections": [
-                "M-Tag :: Getting Started with M-Tag",
-                "M-Tag :: Installing and Configuring M-Tag",
-                "M-Tag :: Using M-Tag",
-                "M-Tag :: M-Tag Admin",
-                "M-Tag :: Troubleshooting M-Tag"
-              ]
-            },
-            {
-              "group": "Oloid App",
-              "slug": "oloid-app",
-              "collections": [
-                "Oloid App :: Oloid App"
-              ]
-            },
-            {
-              "group": "What is Oloid?",
-              "slug": "what-is-oloid",
-              "collections": [
-                "What is Oloid? :: What is Oloid?"
-              ],
-              "icon": "lock",
-              "tag": "Internal"
-            },
-            {
-              "group": "The Oloid Glossary",
-              "slug": "glossary",
-              "collections": [
-                "The Oloid Glossary :: The Oloid Glossary"
-              ]
-            },
-            {
-              "group": "Oloid Platform Starter",
-              "slug": "platform-starter",
-              "collections": [
-                "Oloid Platform Starter :: Oloid Platform Starter"
-              ]
-            }
+          ],
+          "pages": [
+            "drafts/unassigned/empty-in-intercom"
           ]
         }
       ],
-      "hidden": true
+      "under": "Resources"
     }
   ]
 }

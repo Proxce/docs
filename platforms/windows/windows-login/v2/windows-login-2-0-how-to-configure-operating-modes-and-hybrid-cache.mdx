@@ -1,20 +1,21 @@
 ---
 title: "Windows Login 2.0 - How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application"
-sidebarTitle: "How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application"
+sidebarTitle: "Windows Login 2.0 - How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application"
 description: "This document provides step-by-step instruction on how to configure operating modes and hybrid cache validity for windows login application"
 icon: "file-lines"
 keywords:
-  - "Windows Login operating mode | Configure authentication mode | Hybrid authentication | On-device authentication | Windows Login cache validity"
+  - "Windows Login Operating Mode | Authentication Mode | Hybrid Authentication | Cloud Authentication | On-device Authentication | Windows Login Cache Validity"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application"
   - "Windows"
   - "Windows Login"
   - "Windows Login V2"
   - "Configure Operating Mode"
-"canonical": "https://docs.oloid-demo.com/platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache"
+canonical: "https://docs.oloid-demo.com/platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache"
 section: "Platforms & Solutions"
 product: "Windows"
 subsection: "Windows Login > Windows Login V2"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 17212124 - https://oloid.help/en/articles/17212124-windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache-validity-for-windows-login-application */}
@@ -22,52 +23,60 @@ subsection: "Windows Login > Windows Login V2"
 
 ## Introduction
 
-This document explains how to set the operating mode for a Windows Login application in the Tenant Admin Portal, and how to cache users and credentials on the device. You can choose one of three modes: **Hybrid, Cloud** or **On-device.**
+This document provides step-by-step instructions to configure the operating mode for a Windows Login application in the Tenant Admin Portal. You can select Hybrid, Cloud or On-device mode, and set the cache validity for Hybrid mode.
 
 ## Prerequisites
 
-- You must have admin access to the Tenant Admin Portal.
-- Windows Login Application must already be created. for more information refer: [Windows Login - How to create and configure Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-create-and-configure-windows-login-application)
+- You must have **admin** access to the Tenant Admin Portal.
+- The Windows Login application must already be created. For more information, refer to [Windows Login - How to create and configure Windows Login application in the Tenant Admin Portal](/platforms/windows/windows-login/windows-login-how-to-create-and-configure-windows-login-application).
 
 ## **Steps to** Configure Operating Mode
 
 1. Log in to the **Tenant Admin Portal**.
-2. On the **Applications** page, click **the Application** from the list.
+2. On the **Applications** page, click the **Windows Login** application from the list.
 
-   ![On the Applications page, click the Application from the list.](/images/intercom/17212124/image-83476a59.png)
+   ![On the Applications page, click the Windows Login application from the list.](/images/intercom/17212124/image-83476a59.png)
 
    The application details page is displayed.
-3. Click **Configure** Tab > Click **Operating Mode**
+3. Click **Configure** Tab.
 
-   ![Click Configure Tab &gt; Click Operating Mode](/images/intercom/17212124/image-d9db072d.png)
+   ![Click Configure Tab.](/images/intercom/17212124/windows-login-configure-marked-f10b6c9c.png)
 
-   The Authentication Mode section is displayed.
-4. In the Authentication Mode section, Select one of the following modes
-   1. **Hybrid:** Authenticates on the device first, and falls back to the cloud if on-device authentication fails.
-      (Optional) Select the **Retry through cloud if Windows credentials are unavailable** check box.
+   The **Settings** tab is displayed by default.
+4. Click **Operating Mode.**
 
-      ![(Optional) Select the Retry through cloud if Windows credentials are unavailable check box.](/images/intercom/17212124/image-0124e6f5.png)
+   ![Click Operating Mode.](/images/intercom/17212124/windows-login-operating-mode-marked-825531dc.png)
 
-   2. **Cloud:** Authenticates through the cloud only, without on-device authentication.
+   The **Authentication Mode** section is displayed, with **Cloud** selected by default.
 
-      ![Cloud: Authenticates through the cloud only, without on-device authentication.](/images/intercom/17212124/image-1513965b.png)
+   ![The Authentication Mode section is displayed, with Cloud selected by default.](/images/intercom/17212124/operating-mode-cloud-default-a6741e78.png)
 
-   3. **On-device:** Authenticates on the device only, without cloud fallback.
-5. Click **Save.**
+5. In the **Authentication Mode** section, select one of the following:
+   - **Hybrid:** Authenticate on-device first, with cloud fallback if on-device authentication fails.
+     When **Hybrid** is selected, the following options are available:
+     1. **Retry through cloud if Windows credentials are unavailable or invalid:** (Optional) Select this checkbox to retry the authentication through the cloud.
 
-   ![Click Save.](/images/intercom/17212124/image-acf2805f.png)
+        <Note>
+          **Note:** This option requires **Validate Windows Credential** to be enabled in the **Settings** tab. For more information, refer to [Windows Login - How to Enable Validate Windows Credential for Windows Login](/platforms/windows/windows-login/windows-login-how-to-enable-validate-windows-credential-for-windows).
+        </Note>
 
-6. Turn on the **Cache Users and Credentials** toggle.
-   1. Set the **Clear Cache Data After** duration.
+     2. **Cache users outside assigned groups based on 1st user login:** (Optional) Users in the endpoint's assigned groups and their Windows credentials are cached automatically. Select this checkbox to also cache other users after a successful cloud authentication, so they can sign in on-device or offline until the cache expires.
+        - **Cache Validity:** Select the duration in **Days** and **Hrs**.
 
-      <Note>
-        **Note:** When caching is on, user and credential data is stored on the device so users can authenticate on-device, including when the cloud isn’t reachable. **Clear Cache Data After** sets how long this cached data is kept. When the duration ends, the cached data is cleared from the device, and users must authenticate through the cloud again before the data is cached again.
-      </Note>
+          ![Cache Validity: Select the duration in Days and Hrs.](/images/intercom/17212124/operating-mode-hybrid-retry-marked-d91c727d.png)
 
-   2. Click **Save.**
+   - **Cloud:** Authenticate through the cloud only, bypassing on-device authentication.
 
-      ![Click Save. (2)](/images/intercom/17212124/image-b03c0077.png)
+     ![Cloud: Authenticate through the cloud only, bypassing on-device authentication.](/images/intercom/17212124/operating-mode-cloud-marked-838614a7.png)
 
-      The operating mode and cache settings are updated successfully.
+   - **On-device:** Authenticate on-device only, without cloud fallback.
 
-      ![The operating mode and cache settings are updated successfully.](/images/intercom/17212124/image-2c0ace25.png)
+     ![On-device: Authenticate on-device only, without cloud fallback.](/images/intercom/17212124/operating-mode-on-device-marked-c36edff1.png)
+
+6. Click **Save.**
+
+   ![Click Save.](/images/intercom/17212124/operating-mode-save-marked-1cf552cc.png)
+
+   A pop-up is displayed, confirming that the operating mode settings are updated.
+
+   ![A pop-up is displayed, confirming that the operating mode settings are updated.](/images/intercom/17212124/operating-mode-updated-success-cropped-d9404bf0.png)

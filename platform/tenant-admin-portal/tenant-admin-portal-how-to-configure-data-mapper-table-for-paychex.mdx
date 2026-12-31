@@ -1,7 +1,7 @@
 ---
 title: "Tenant Admin Portal - How to Configure Data Mapper Table for Paychex Inbound"
-sidebarTitle: "How to Configure Data Mapper Table for Paychex Inbound"
-description: "This document provides step-by-step instructions to configure Data Mapper Table for Paychex Inbound in Tenant Admin Portal."
+sidebarTitle: "Tenant Admin Portal - How to Configure Data Mapper Table for Paychex Inbound"
+description: "This document provides step-by-step instructions to configure a Data Mapper Table for Paychex Inbound in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
   - "Configure Data Mapper Table for Paychex Inbound"
@@ -13,11 +13,13 @@ keywords:
   - "Tenant Admin Portal"
   - "Configure Details Tab"
   - "Setup Configure Tab"
-  - "Data Mapping Table"
+  - "Data Mapping Table Reference"
   - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-data-mapper-table-for-paychex"
+canonical: "https://docs.oloid-demo.com/platform/tenant-admin-portal/tenant-admin-portal-how-to-configure-data-mapper-table-for-paychex"
 section: "OLOID Platform"
 product: "Tenant Admin Portal"
+subsection: ""
+jira_ids: []
 ---
 
 {/* Source: Intercom article 15869122 - https://oloid.help/en/articles/15869122-tenant-admin-portal-how-to-configure-data-mapper-table-for-paychex-inbound */}
@@ -25,11 +27,11 @@ product: "Tenant Admin Portal"
 
 ## Introduction
 
-This document provides instructions on how to configure a Data Mapper Table for Paychex Inbound in the Tenant Admin Portal.
+This document describes how to configure a Data Mapper Table for Paychex Inbound in the Tenant Admin Portal. You can map Paychex employee data to Oloid user fields inline, or by uploading a mapping file. You can then test the mapping with sample data.
 
 ## Prerequisites
 
-- You must have access to the **Tenant Admin Portal**.
+- You must have admin access to the **Tenant Admin Portal**.
 - Data Mapper Table for Paychex Inbound must be created. To create refer,
   [Tenant Admin Portal - How to Create Data Mapper Table for Paychex Inbound](/platform/tenant-admin-portal/tenant-admin-portal-how-to-create-data-mapper-table-for-paychex)
 
@@ -38,7 +40,7 @@ This document provides instructions on how to configure a Data Mapper Table for 
 1. Log in to the **Tenant Admin Portal**.
 2. On the home page of the portal, go to **Agents > Data Tables**.
 
-   ![On the home page of the portal, go to Agents &gt; Data Tables.](/images/intercom/15869122/image-c4c70f14.png)
+   ![On the home page of the portal, go to Agents &gt; Data Tables.](/images/intercom/15869122/image-e54c007c.png)
 
    The **Data Tables** page is displayed.
 3. Click preferred data table.
@@ -49,8 +51,9 @@ This document provides instructions on how to configure a Data Mapper Table for 
 4. Do the following:
    1. [Configure Details Tab](#configure-details-tab)
    2. [Setup Configure Tab](#setup-configure-tab)
+   3. (Optional) Test Tab
 
-      ![Setup Configure Tab](/images/intercom/15869122/image-77f071b8.png)
+      ![(Optional) Test Tab](/images/intercom/15869122/image-afef0d63.png)
 
       The Data Mapper Table for **Paychex Inbound** is configured successfully.
 
@@ -90,20 +93,33 @@ Do one of the following:
 
 In the **Inline** section, do the following:
 
-1. **Source - Paychex / Expression:** Enter the Paychex field name or expression that provides the source value.
-2. **Destination - Oloid Field:** Enter the Oloid field name to which the source value is mapped.
-3. **Data Type:** Select the data type from the drop-down.
-4. Click **Add field** to add more fields.
+1. Select **Inline**.
+   The predefined **Destination - Oloid Fields** are displayed by default.
+2. Enter the **Source - Paychex / Expression** for each default field.
 
    <Note>
-     **Note:** For mapping the table, refer **[Data Mapping Table](#data-mapping-table)**.
+     **Note:** For mapping the table, refer to Data Mapping Table. For more information about expressions, refer to Data Mapper Expressions Reference.
    </Note>
 
-5. Click **Save**.
+   ![Enter the Source - Paychex / Expression for each default field.](/images/intercom/15869122/image-6fea6bc7.png)
 
-![Click Save. (2)](/images/intercom/15869122/image-2176f620.png)
+3. To add a custom field mapping, do the following:
+   1. Click **+ Add Field**.
+   2. In the new row, enter the **Source** field.
+   3. Enter the **Destination** field.
+   4. Select the **Data Type** from the drop-down.
 
-The Inline section is configured successfully.
+      <Note>
+        **Note:** The default destination fields remain unchanged. Fields that you add with **+ Add Field** appear above the default fields.
+      </Note>
+
+   5. Click **Save**.
+
+      ![Click Save. (2)](/images/intercom/15869122/image-ff662ddf.png)
+
+      The Inline section is configured successfully.
+
+      ![The Inline section is configured successfully.](/images/intercom/15869122/image-010f1963.png)
 
 #### Upload File
 
@@ -126,13 +142,16 @@ In the **Upload File** section, do the following:
    ![Click Save. (3)](/images/intercom/15869122/image-668b35f6.png)
 
    The Upload File section is configured successfully.
+
+   ![The Upload File section is configured successfully.](/images/intercom/15869122/image-b34b59f1.png)
+
    The configure tab is set up successfully.
 
    ![The configure tab is set up successfully.](/images/intercom/15869122/image-531d9587.png)
 
 ## Additional Information
 
-### Data Mapping Table
+### Data Mapping Table Reference
 
 Use the following fields to define data mappings when configuring the Data Mapper Table.
 

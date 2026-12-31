@@ -44,6 +44,10 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", "images", "logo",
 # The tab carrying this key is the Drafts tab: it mirrors every visible tab.
 MIRROR_KEY = "mirror_drafts"
 
+# On the Drafts tab: the name of the (earlier) tab whose menu shows it, instead
+# of a tab of its own.
+UNDER_KEY = "under"
+
 # A tab carrying this key shows its top-level groups as a dropdown menu at the
 # top of the sidebar, so picking "Windows" shows only Windows. Directories and
 # placement are unchanged: this only reshapes docs.json.
@@ -485,7 +489,7 @@ def build_tabs(nav, root, report):
             parts = slug_parts + ([grp["slug"]] if grp.get("slug") else [])
             pages = pages_for(grp, parts, root, prefix)
             trail = crumbs + [grp.get("group")]
-            is_public = bool(public or grp.get(PUBLIC_KEY))
+            is_public = bool(public or grp.get(PUBLIC_KEY)) and not prefix
             children = collect_groups(grp, parts, trail, prefix, is_public)
             if not pages and not children:
                 if not prefix:          # a group with no drafts is the norm
@@ -549,6 +553,7 @@ def build_tabs(nav, root, report):
     def mirror_menus(drafts):
         """One menu per visible tab, holding that tab's drafts.
 
+        Never public, whatever the mirrored tab is: drafts need a login.
         docs.json has one level fewer than tab > menu > group needs here, so
         the mirrored tab's menus become groups and its groups nest inside
         them - Mintlify renders a group inside a group's `pages`.
@@ -563,8 +568,7 @@ def build_tabs(nav, root, report):
                 for item in src["menu"]:
                     item_slugs = src_slugs + ([item["slug"]] if item.get("slug") else [])
                     nested = collect_groups(item, item_slugs,
-                                            crumbs + [item.get("item")], prefix,
-                                            src.get(PUBLIC_KEY) or item.get(PUBLIC_KEY))
+                                            crumbs + [item.get("item")], prefix)
                     if not nested:
                         continue
                     entry = {"group": item.get("item"), "pages": nested}
@@ -572,8 +576,7 @@ def build_tabs(nav, root, report):
                         entry["icon"] = item["icon"]
                     groups.append(entry)
             else:
-                groups = collect_groups(src, src_slugs, crumbs, prefix,
-                                        src.get(PUBLIC_KEY))
+                groups = collect_groups(src, src_slugs, crumbs, prefix)
             if not groups:
                 continue
             entry = {"item": src.get("tab"), "groups": groups}
@@ -582,9 +585,39 @@ def build_tabs(nav, root, report):
             menus.append(entry)
         return menus
 
+    def drafts_items(drafts):
+        """The Drafts tab as menu items for another tab: "Drafts" (the mirrored
+        drafts, by product) and each of its own menus. None of it is public."""
+        found = [(drafts.get("tab"), drafts.get("icon"),
+                  [g for m in mirror_menus(drafts) for g in m["groups"]])]
+        for item in drafts.get("menu") or []:
+            if item.get("hidden"):          # its pages still route
+                report["hidden_pages"].extend(
+                    p for g, parts, _c in walk_groups(item, [drafts["slug"]], [])
+                    for p in pages_for(g, parts, root))
+                continue
+            slugs = [drafts["slug"]] + ([item["slug"]] if item.get("slug") else [])
+            found.append((item.get("item"), item.get("icon"),
+                          list(item.get("pages") or [])
+                          + collect_groups(item, slugs, [drafts.get("tab"), item.get("item")])))
+        out = []
+        for label, icon, pages in found:
+            if pages:
+                out.append({"item": label, "groups": [{"group": label, "pages": pages}]})
+                if icon:
+                    out[-1]["icon"] = icon
+        return out
+
     tabs = []
     for tab in nav.get("tabs") or []:
         name = tab.get("tab")
+        if tab.get(UNDER_KEY):
+            host = next(t for t in tabs if t["tab"] == tab[UNDER_KEY])
+            items = drafts_items(tab)
+            for node in items:
+                collapse_nested(node["groups"])
+            host["menu"] += items
+            continue
         if tab.get("hidden"):
             # Not emitted - docs.json has no tab-level `hidden` - but its
             # pages still route, so they are recorded and must not then be
@@ -1253,8 +1286,9 @@ def write_product_pages(nav, tabs, root):
             if name.endswith(".mdx") and rel not in written:
                 path = os.path.join(pdir, name)
                 with open(path, encoding="utf-8") as fh:
-                    if GENERATED_PAGE_MARK in fh.read(2000):
-                        os.remove(path)
+                    retired = GENERATED_PAGE_MARK in fh.read(2000)
+                if retired:
+                    os.remove(path)
     return written
 
 

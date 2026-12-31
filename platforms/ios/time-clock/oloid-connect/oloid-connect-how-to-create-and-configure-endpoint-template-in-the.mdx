@@ -1,25 +1,28 @@
 ---
 title: "Oloid Connect - How to Create and Configure Endpoint Template in the Tenant Admin Portal"
-sidebarTitle: "How to Create and Configure Endpoint Template in the Tenant Admin Portal"
-description: "This document provides step by step instructions to create and configure Oloid Connect endpoint template in the Tenant Admin Portal."
+sidebarTitle: "Oloid Connect - How to Create and Configure Endpoint Template in the Tenant Admin Portal"
+description: "This document provides step-by-step instructions to create and configure an Oloid Connect endpoint template in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
-  - "Create Oloid Connect endpoint template | Configure Endpoint Template in Tenant Admin Portal | Oloid Connect template configuration steps"
+  - "Create Oloid Connect endpoint template"
+  - "Configure Endpoint Template in Tenant Admin Portal"
+  - "Endpoint Settings"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "How to Create and Configure Endpoint Template in the Tenant Admin Portal"
   - "iOS / iPadOS"
   - "Time Clock"
   - "OLOID Connect"
-  - "create Endpoint Template"
+  - "Create Endpoint Template"
   - "Configure Endpoint template"
   - "Configure Details Tab"
   - "Setting up Configure Tab"
   - "Tenant Admin Portal"
   - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-create-and-configure-endpoint-template-in-the"
+canonical: "https://docs.oloid-demo.com/platforms/ios/time-clock/oloid-connect/oloid-connect-how-to-create-and-configure-endpoint-template-in-the"
 section: "Platforms & Solutions"
 product: "iOS / iPadOS"
 subsection: "Time Clock > OLOID Connect"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 10345475 - https://oloid.help/en/articles/10345475-oloid-connect-how-to-create-and-configure-endpoint-template-in-the-tenant-admin-portal */}
@@ -27,19 +30,19 @@ subsection: "Time Clock > OLOID Connect"
 
 ## Introduction
 
-The Tenant Admin Portal allows Tenant Admins to create and configure Endpoint Templates for Oloid Connect, enabling quick deployment of multiple endpoints with predefined settings. This ensures consistency across devices and simplifies setup by defining behavior, appearance, location, groups, web button settings, integrations, and health monitoring in advance.
+The Endpoint Template feature in the Tenant Admin Portal allows admins to create predefined settings for Oloid Connect endpoints. Templates help deploy multiple endpoints quickly and keep their behavior, location, groups, web button, integrations, and health monitoring consistent across devices.
 
-## Prerequisite
+## Prerequisites
 
-You must have a Tenant Admin Account.
+- You must have admin access to the Tenant Admin Portal.
 
-## Steps to create Endpoint Template
+## Steps to Create Endpoint Template
 
 1. Log in to the **Tenant Admin Portal**.
-   The **Application** page is displayed.
-2. Select **Endpoint** from the left menu panel.
+2. On the home page of the portal, click **Endpoints** on the left menu panel.
+   The **Endpoints** page is displayed.
 
-   ![Select Endpoint from the left menu panel.](/images/intercom/10345475/2e77e818-0456-4972-8080-8c6befda4a89-97cd9706.png)
+   ![The Endpoints page is displayed.](/images/intercom/10345475/image-6c65f79d.png)
 
    The **Endpoint** page is displayed.
 3. On the top right click **Endpoint Template**.
@@ -76,7 +79,7 @@ The Endpoint is created and listed successfully on Endpoint Template page.
 
 ### Configure Details Tab
 
-![Configure Details Tab](/images/intercom/10345475/image-975538c8.png)
+The **Details** tab allows you to update the template's basic information, time zone, and location.
 
 1. Edit **Template Name** (If required).
 2. Enter **Template Description**. (Optional)
@@ -93,6 +96,8 @@ The Endpoint is created and listed successfully on Endpoint Template page.
 8. Select **area** within the building from the dropdown list. (Optional)
 9. Click **Save**.
 
+   ![Click Save.](/images/intercom/10345475/image-64f56478.png)
+
    <Note>
      **Note:** The **Building** and **Area** fields remain disabled until a valid **Location** is selected.
    </Note>
@@ -103,9 +108,11 @@ The Endpoint is created and listed successfully on Endpoint Template page.
 
    The **Details tab** is configured successfully.
 
-   ![The Details tab is configured successfully.](/images/intercom/10345475/image-1a9c956b.png)
+   ![The Details tab is configured successfully.](/images/intercom/10345475/image-842655d1.png)
 
 ### Setting up Configure Tab
+
+The **Configure** tab allows you to set up endpoint settings, groups, web button, integrations, and health monitoring for the template.
 
 1. Endpoint Settings
 2. [Group](#groups)
@@ -115,7 +122,7 @@ The Endpoint is created and listed successfully on Endpoint Template page.
 
 #### Configure Endpoint Setting
 
-![Configure Endpoint Setting](/images/intercom/10345475/dd95c168-92b7-48d1-acc9-9d013c19ede3-c66d8f37.png)
+The **Endpoint Settings** section allows you to control endpoint access, location capture, debug logs, and screen orientation.
 
 1. **Use Endpoint in Admin Mode Only**: Turn on this toggle to restrict the endpoint device to admin mode and discard user's access control.
 2. **Capture Location:** Turn on this toggle to capture location on the endpoint for each transaction.
@@ -128,19 +135,21 @@ The Endpoint is created and listed successfully on Endpoint Template page.
      **Note:** Configure settings only if they are applicable. Consult your Oloid representative before making any changes.
    </Note>
 
-The **Endpoint Settings** is configured successfully.
+   ![Click Save. (2)](/images/intercom/10345475/image-7ac8342b.png)
 
-![The Endpoint Settings is configured successfully.](/images/intercom/10345475/image-64c4e8b2.png)
+   The **Endpoint Settings** is configured successfully.
+
+   ![The Endpoint Settings is configured successfully.](/images/intercom/10345475/image-7d74cfdc.png)
 
 #### Groups
 
-![Groups](/images/intercom/10345475/689a1ecc-83ec-44e1-ad68-2ff9f4312467-1a138783.png)
+The **Groups** section allows you to add groups to the template, so only users in those groups can use the endpoint.
 
 1. Click **+Add Group**.
+
+   ![Click +Add Group.](/images/intercom/10345475/689a1ecc-83ec-44e1-ad68-2ff9f4312467-67851feb.png)
+
    The **Add Group** pop-up box is displayed.
-
-   ![The Add Group pop-up box is displayed.](/images/intercom/10345475/image-9ae0067a.png)
-
 2. Select **Group(s)** from the dropdown list.
 3. Click **Add**.
    The group is added and listed in the Group Name section.
@@ -149,13 +158,15 @@ The **Endpoint Settings** is configured successfully.
      **Note:** Configure settings only if they are applicable. Consult your Oloid representative before making any changes.
    </Note>
 
-The Group is added successfully.
+   ![The group is added and listed in the Group Name section.](/images/intercom/10345475/image-d68c15d2.png)
 
-![The Group is added successfully.](/images/intercom/10345475/image-52875c3f.png)
+   The Group is added successfully.
+
+   ![The Group is added successfully.](/images/intercom/10345475/image-551de2f4.png)
 
 #### Configure Web Button
 
-![Configure Web Button](/images/intercom/10345475/fd4b8e31-1af1-4ad5-8707-51161e2d5a7e-bd1ba64c.png)
+The **Web Button** section allows you to display a button on the endpoint preview screen that opens a website, such as a page for reviewing punches.
 
 1. Turn on **Web Button** toggle to activate the web button on the endpoint preview screen to view transaction.
    1. Enter **URL**.
@@ -173,31 +184,32 @@ The Group is added successfully.
      **Note:** Configure settings only if they are applicable. Consult your Oloid representative before making any changes.
    </Note>
 
-The **Web Button** is configured successfully.
+   ![Click Save. (3)](/images/intercom/10345475/fd4b8e31-1af1-4ad5-8707-51161e2d5a7e-ab15de91.png)
 
-![The Web Button is configured successfully.](/images/intercom/10345475/image-2153d685.png)
+   The **Web Button** is configured successfully.
+
+   ![The Web Button is configured successfully.](/images/intercom/10345475/image-6191b29d.png)
 
 #### Configure Integration
 
-![Configure Integration](/images/intercom/10345475/fc2134ff-b26f-4651-9f8c-a5df03f9d180-01cf9102.png)
+The **Integration** section allows the Oloid Admin to configure post-authentication actions for the template, such as API calls, relay triggers, or updates to external systems. For more refer to [Windows Login v2.0 - How to Enable Passwordless Session Token for an Endpoint Template](/platforms/windows/windows-login/v2/windows-login-v2-0-how-to-enable-passwordless-session-token-for-an-18646225)
 
-The Integration section allows the Oloid Admin to configure post-authentication actions for the template. These actions can include API calls, relay triggers, or updates to external systems, triggered after user authentication. (Optional)
+![The Integration section allows the Oloid Admin to configure post-authentication actions for the template](/images/intercom/10345475/fc2134ff-b26f-4651-9f8c-a5df03f9d180-01cf9102.png)
 
 #### Configure Health Setup
 
-![Configure Health Setup](/images/intercom/10345475/7b2c2996-111f-4100-b022-3187c4e19b33-ebeb4afd.png)
+The **Health Setup** section allows you to set up health alerts and the server URLs monitored by the endpoint.
 
-**Enable Health Alerts**
-
-Do the following:
-
-1. Turn on **Enable Health Alerts** toggle to monitor the health of the paired endpoints. (Optional)
+1. **Enable Health Alerts** toggle to monitor the health of the paired endpoints. (Optional)
 2. Enter the recipient email ID(s) in **Add recipients for Endpoint Health Alerts** to share the health alert notifications. (Optional)
 3. Set **Email frequency** in Hours and Mins to adjust the frequency of email notifications.
 4. Click **Save** to apply your changes.
+
+   ![Click Save to apply your changes.](/images/intercom/10345475/image-d536db29.png)
+
    The Health Alert is configured for the endpoint.
 
-   ![The Health Alert is configured for the endpoint.](/images/intercom/10345475/image-1f74eec5.png)
+   ![The Health Alert is configured for the endpoint.](/images/intercom/10345475/image-4f4bf2e9.png)
 
 **Add URLs to Monitor**
 
@@ -207,10 +219,10 @@ Do the following:
 2. Enter URL in **Add URL that needs to be monitored** field.
 3. Click **Add**.
 
-![Click Add.](/images/intercom/10345475/image-18f78ed1.png)
+   ![Click Add.](/images/intercom/10345475/image-8b7c827b.png)
 
-The health check server URL is added successfully.
+   The health check server URL is added successfully.
 
-![The health check server URL is added successfully.](/images/intercom/10345475/image-5c6da2df.png)
+   ![The health check server URL is added successfully.](/images/intercom/10345475/image-b4999bd3.png)
 
-The Endpoint Template is created and configured successfully.
+   The Endpoint Template is created and configured successfully.

@@ -1,19 +1,21 @@
 ---
 title: "Windows Login v2.0 - Feature-to-Capability Mapping"
-sidebarTitle: "Feature-to-Capability Mapping"
+sidebarTitle: "Windows Login v2.0 - Feature-to-Capability Mapping"
 description: "This document provides an overview of Windows Login v2.0 features, their capabilities, and corresponding Help Center resources for configuration and usage."
 icon: "file-lines"
 keywords:
+  - "Windows Login v2.0 Feature-to-Capability Mapping | Windows Login v2.0 Features | Windows Login v2.0 Capabilities | Windows Login Passwordless Authentication |"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "Feature-to-Capability Mapping"
   - "Windows"
   - "Windows Login"
   - "Windows Login V2"
   - "Feature-to-Capability Mapping Table"
-"canonical": "https://docs.oloid-demo.com/platforms/windows/windows-login/v2/windows-login-v2-0-feature-to-capability-mapping"
+canonical: "https://docs.oloid-demo.com/platforms/windows/windows-login/v2/windows-login-v2-0-feature-to-capability-mapping"
 section: "Platforms & Solutions"
 product: "Windows"
 subsection: "Windows Login > Windows Login V2"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 15068049 - https://oloid.help/en/articles/15068049-windows-login-v2-0-feature-to-capability-mapping */}
@@ -36,6 +38,12 @@ The following table provides an overview of key features, their capabilities, an
 | NFC Authentication | Contactless Authentication | Allows users to authenticate using NFC-enabled credentials or cards. | [How to Configure NFC Credential for Windows Login Application in the Tenant Admin Portal](https://oloid.help/en?utm_source=chatgpt.com) |
 | QR Code Authentication | Secure QR-Based Login | Supports passwordless authentication using dynamically generated QR codes. | [How to Configure QR Code Credential for Windows Login Application in the Tenant Admin Portal](https://oloid.help/en?utm_source=chatgpt.com) |
 | PIN Authentication | Multi-Factor Authentication (MFA) | Enables PIN as a secondary authentication factor for enhanced security. | [How to Configure PIN Credential for Windows Login Application in the Tenant Admin Portal](https://oloid.help/en?utm_source=chatgpt.com) |
+| TOTP Authentication | Time-Based MFA | Enables a time-based one-time password from an authenticator app as a second authentication factor. | [Windows Login 2.0 - How to Enable TOTP for Windows Login in the Tenant Admin Portal \](/platforms/windows/windows-login/v2/windows-login-2-0-how-to-enable-totp-for-windows-login-in-the-tenant) |
+| Okta Authentication |  | Enables Okta verification through push, passcode or phone as a second authentication factor. | [How to Configure OKTA Multi-Factor Authentication (MFA) for Windows Login Application in the Tenant Admin Portal \](/more/sso-and-mfa/how-to-configure-okta-multi-factor-authentication-mfa-for-windows) |
+| PingOne Authentication |  | Enables PingOne verification through push, passcode or phone as a second authentication factor. | [Windows Login - How to Enable PingOne Multi Factor Authentication (MFA) for Windows Login in the Tenant Admin Portal \](/more/sso-and-mfa/windows-login-how-to-enable-pingone-multi-factor-authentication-mfa) |
+| Duo Authentication |  | Enables Cisco Duo verification through push, passcode or phone as a second authentication factor. | [Windows Login - How to enable Duo MFA credential for Windows Login in the Tenant Admin Portal \](/platforms/windows/windows-login/windows-login-how-to-enable-duo-mfa-credential-for-windows-login-in) |
+| Operating Mode | Flexible Authentication Mode | Allows authentication to run on-device, through the cloud, or in Hybrid mode with cloud fallback. | [Windows Login 2.0 - How to Configure Operating Modes and Hybrid Cache Validity for Windows Login Application \](/platforms/windows/windows-login/v2/windows-login-2-0-how-to-configure-operating-modes-and-hybrid-cache) |
+| Oloid Apps | Oloid App Login Options | Allows users to log in to the Supervisor App and User Enrollment App using Oloid or Windows credentials. | [Windows Login - How to Configure Login options for Oloid Apps \](/platforms/windows/windows-login/windows-login-how-to-configure-login-options-for-oloid-apps) |
 | Presence Detection<br />(*Coming Soon*) | Continuous Authentication | Continuously monitors user presence and automatically locks the device when the authenticated user is not detected. | [Windows Presence Detection](https://oloid.help/en/collections/7487490-oloid-windows-passwordless-authenticator-windows-login?utm_source=chatgpt.com) |
 | Epic Healthcare Support | Epic EHR Authentication | Supports Epic Hyperspace workflows, including user switching and reauthentication. | [Windows Login Healthcare](https://oloid.help/en/collections/19614596-windows-login-healthcare?utm_source=chatgpt.com) |
 | Epic Fast User Switching | Shared Clinical Workstation Access | Enables clinicians to quickly switch users within Epic workflows using supported credentials. | [Windows Login Healthcare](https://oloid.help/en/collections/19614596-windows-login-healthcare?utm_source=chatgpt.com) |

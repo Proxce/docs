@@ -1,10 +1,13 @@
 ---
 title: "DeviceLock App - How to Create and Configure DeviceLock Endpoint Template in Tenant Admin Portal"
-sidebarTitle: "How to Create and Configure DeviceLock Endpoint Template in Tenant Admin Portal"
-description: "This document provides step-by-step instructions to create and configure DeviceLock Endpoint Template in Tenant Admin Portal."
+sidebarTitle: "DeviceLock App - How to Create and Configure DeviceLock Endpoint Template in Tenant Admin Portal"
+description: "This document provides step-by-step instructions to create and configure a DeviceLock Endpoint Template in the Tenant Admin Portal."
 icon: "file-lines"
 keywords:
-  - "7. | DeviceLock Endpoint Template | Configure DeviceLock Endpoint | Create DeviceLock Endpoint Template |"
+  - "DeviceLock Endpoint Template"
+  - "Create DeviceLock Endpoint Template"
+  - "Configure DeviceLock Endpoint Template"
+  - "Linked Location"
   # derived by intercom_to_mintlify.py - rebuilt on every polish
   - "How to Create and Configure DeviceLock Endpoint Template in Tenant Admin Portal"
   - "Android"
@@ -12,15 +15,16 @@ keywords:
   - "Create Endpoint Template"
   - "Configure Endpoint Template"
   - "Configure Details Tab"
-  - "Setup Configure Tab"
+  - "Configure Configure Tab"
+  - "Configure Groups"
+  - "Configure Integration"
+  - "Configure Health Setup"
   - "DeviceLock"
-  - "device lock"
-  - "Tenant Admin Portal"
-  - "admin portal"
-"canonical": "https://docs.oloid-demo.com/platforms/android/devicelock/devicelock-app-how-to-create-and-configure-devicelock-endpoint"
+canonical: "https://docs.oloid-demo.com/platforms/android/devicelock/devicelock-app-how-to-create-and-configure-devicelock-endpoint"
 section: "Platforms & Solutions"
 product: "Android"
 subsection: "Android DeviceLock"
+jira_ids: []
 ---
 
 {/* Source: Intercom article 10489271 - https://oloid.help/en/articles/10489271-devicelock-app-how-to-create-and-configure-devicelock-endpoint-template-in-tenant-admin-portal */}
@@ -28,18 +32,19 @@ subsection: "Android DeviceLock"
 
 ## Introduction
 
-The DeviceLock Endpoint Template in the Tenant Admin Portal allows admin to create and manage standardized configurations for DeviceLock endpoints, including access controls, logging preferences, integrations, and health alerts.
+The DeviceLock Endpoint Template in the Tenant Admin Portal lets the admin create and manage standard configurations for DeviceLock endpoints. These include endpoint details, linked location, access control, logging preferences, user groups, integrations and health alerts. Endpoints paired with a template inherit its configuration.
 
-## Prerequisite
+## Prerequisites
 
-You must have a Tenant Admin Account.
+- You must have admin access to the Tenant Admin Portal.
+- The **DeviceLock** application must be created and configured in the Tenant Admin Portal. For more details, refer to [DeviceLock App - How to Create and Configure DeviceLock Application in the Tenant Admin Portal](/platforms/android/devicelock/devicelock-app-how-to-create-and-configure-devicelock-application-in)
 
 ## Steps to Create Endpoint Template
 
 1. Log in to the **Tenant Admin Portal**.
-2. On the homepage, select **Endpoint** from the left menu panel.
+2. On the homepage, select **Endpoints** from the left menu panel. The **Endpoints** page is displayed.
 
-   ![On the homepage, select Endpoint from the left menu panel.](/images/intercom/10489271/image-cdb36681.png)
+   ![On the homepage, select Endpoints from the left menu panel. The Endpoints page is displayed.](/images/intercom/10489271/image-f4501403.png)
 
    The **Endpoints** page is displayed.
 3. Click **Endpoint Templates** from the top right.
@@ -62,7 +67,7 @@ You must have a Tenant Admin Account.
 
 The DeviceLock endpoint template is created and listed in Endpoint Template page.
 
-![The DeviceLock endpoint template is created and listed in Endpoint Template page.](/images/intercom/10489271/image-4ce25fd9.png)
+![The DeviceLock endpoint template is created and listed in Endpoint Template page.](/images/intercom/10489271/image-871fa01e.png)
 
 ## Steps to Configure Endpoint Template
 
@@ -72,92 +77,151 @@ The DeviceLock endpoint template is created and listed in Endpoint Template page
 
    The **Template Details** page is displayed.
 
-   ![The Template Details page is displayed.](/images/intercom/10489271/image-8a1f04d0.png)
+   ![The Template Details page is displayed.](/images/intercom/10489271/image-0f39582c.png)
 
 2. Configure the following tabs:
    1. [Details tab](#configure-details-tab)
-   2. [Configure tab](#setup-configure-tab)
+   2. [Configure tab](#configure-configure-tab)
 
 ### Configure Details Tab
 
-1. Edit **Template Name** (If required).
-2. Enter **Template Description**. (Optional)
-3. Enter name in **Name Endpoint As** text field. (Optional)
-4. Select **Time Zone** from the dropdown list. (Optional)
-5. Click **Save**.
+The **Details** tab allows you to view and update the template's basic information and the location applied to endpoints.
 
-   ![Click Save.](/images/intercom/10489271/image-ba010e3a.png)
+<Note>
+  **Note:** The **Template ID**, **Endpoint Type**, **Application Type**, **Last Updated On**, and **Created Date & Time** fields are read-only.
+</Note>
+
+1. Edit the **Template Name**.
+2. Enter the **Template Description**. (Optional)
+3. Enter the name in the **Name Endpoint As** field. (Optional)
+4. Select the **Time Zone** from the drop-down list. (Optional)
+
+   <Note>
+     **Note:** If no time zone is selected, the endpoint uses the application’s time zone.
+   </Note>
+
+5. In the **Linked Location** section, do the following (Optional):
+   1. Select the location from the **Linked Location** drop-down list.
+
+      <Note>
+        **Note:** The list shows the predefined locations from the location settings. Linking a location does not update the endpoint’s address.
+      </Note>
+
+   2. Select the **Building** from the drop-down list.
+   3. Select the **Area** from the drop-down list.
+6. Click **Save**.
+
+   ![Click Save.](/images/intercom/10489271/image-35dd744c.png)
 
    The Details tab is configured successfully.
 
-   ![The Details tab is configured successfully.](/images/intercom/10489271/image-1a31d1ec.png)
+   ![The Details tab is configured successfully.](/images/intercom/10489271/image-5865abe9.png)
 
-### Setup Configure Tab
+### Configure Configure Tab
 
-Go to configure tab and do the following:
+The **Configure** tab allows you to set up the endpoint's access, groups, integrations, and health monitoring.
 
-[Endpoint Setting](#endpoint-setting)
+Configure the following:
 
-[Groups](#groups)
+1. [Configure Endpoint Settings](#endpoint-settings)
+2. [Configure Groups](#configure-groups)
+3. [Configure Integration](#configure-integration)
+4. [Configure Health Setup](#configure-health-setup)
 
-[Integration](#integration)
+#### Endpoint Settings
 
-[Health Setup](#health-setup)
+The **Endpoint Settings** section allows you to control how the endpoint is used and what data it records.
 
-#### Endpoint Setting
+1. Click **Endpoint Settings**.
+2. Do the following:
+   1. Enable the **Use Endpoint in Admin Mode Only** toggle to restrict the endpoint to Admin Mode.
 
-1. Turn on **Use Endpoint in Admin Mode Only** toggleto disable user's access control.
-2. Turn on **Capture Location** toggle to activate the location capture on the endpoint for every transaction.
+      <Note>
+        **Note:** This disables access control for users. Use it with caution.
+      </Note>
 
-   <Note>
-     **Note:** Enable the location permission of the device to make **Capture Location** feature functional.
-   </Note>
+   2. Enable the **Capture Location** toggle to record the endpoint's location for each transaction.
 
-3. Turn on **Generate Debug Logs** toggle to activate log generation for endpoint until disabled.
+      <Note>
+        **Note:** Location permission must be enabled on the endpoint device.
+      </Note>
 
-Click **Save**.
+   3. Enable the **Generate Debug Logs** toggle to generate logs for the endpoint until the toggle is disabled.
+3. Click **Save**.
 
-![Click Save. (2)](/images/intercom/10489271/image-3d320215.png)
+   ![Click Save. (2)](/images/intercom/10489271/image-ccde227b.png)
 
-The Endpoint setting is configured successfully.
+   The **Endpoint Settings** section is configured successfully.
 
-![The Endpoint setting is configured successfully.](/images/intercom/10489271/image-cb959773.png)
+   ![The Endpoint Settings section is configured successfully.](/images/intercom/10489271/image-7cb33582.png)
 
-#### Groups
+### Configure Groups
 
-1. Select **Groups** option from left menu panel > click **Add Group**.
+The **Groups** section allows you to add groups to the template, so only users in those groups can authenticate on the endpoint.
 
-   ![Select Groups option from left menu panel &gt; click Add Group.](/images/intercom/10489271/image-71758f4d.png)
+1. Click **Groups**.
+2. Click **+ Add Group**.
 
-2. The **Add Group** pop-up box is displayed.
-3. Select **Group(s)** from the dropdown list.
+   ![Click + Add Group.](/images/intercom/10489271/image-1fad7d09.png)
+
+   The **Add Group** pop-up is displayed.
+3. Select the groups from the drop-down list.
 4. Click **Add**.
 
-   ![Click Add.](/images/intercom/10489271/838d3aed-37a7-464c-aaaa-07b25bb61911-5f63130e.png)
+   ![Click Add.](/images/intercom/10489271/838d3aed-37a7-464c-aaaa-07b25bb61911-d1fce335.png)
 
-The group is added successfully.
+   The group is added to the template successfully.
 
-![The group is added successfully.](/images/intercom/10489271/image-c4a91bc4.png)
+   ![The group is added to the template successfully.](/images/intercom/10489271/image-485e43a2.png)
 
-#### Integration
+   <Note>
+     **Note:** To remove a group, select its checkbox, and then click the **Delete** icon.
+   </Note>
 
-You can enable those **Integrations** which are requiredto perform local actions or on-premises processing.
+### Configure Integration
 
-![You can enable those Integrations which are requiredto perform local actions or on-premises processing.](/images/intercom/10489271/image-d61d469f.png)
+The **Integration** section allows you to enable integrations that perform actions after a user authenticates on the endpoint.
 
-#### Health Setup
+1. Click **Integration**.
 
-1. Turn on **Enable Health Alerts** toggle to get endpoint health notification. (Optional)
-2. Enter Email ID to whom you want to share the health alerts in **Add recipients for Endpoint health Alerts** fields. (Optional)
-3. Set **alert email frequency** in hours and minutes.
-4. Click **Save**.
-5. Enter **Server Name**.
-6. Enter URL in **Add URL that needs to be monitored**.
+   <Note>
+     **Note:** To view only active integrations, click **Enabled**.
+   </Note>
 
-Click **Add**.
+2. Enable the preferred **Integrations** toggle
+3. Click **Save**.
 
-![Click Add. (2)](/images/intercom/10489271/image-44902906.png)
+   ![Click Save. (3)](/images/intercom/10489271/image-dc307a47.png)
 
-You have successfully configured health setup.
+   The **Integration** section is configured successfully.
 
-![You have successfully configured health setup.](/images/intercom/10489271/image-cb76a9ea.png)
+### Configure Health Setup
+
+The **Health Setup** section allows you to set up health alerts and add servers whose URLs are monitored by the endpoint.
+
+1. Click **Health Setup**.
+2. Enable the **Enable Health Alerts** toggle, and then do the following:
+   1. Enter the email IDs in the **Add recipients for Endpoint Health Alerts** field.
+
+      <Note>
+        **Note:** You can add multiple email IDs separated by commas.
+      </Note>
+
+   2. Set the hours and minutes in the **Set the alert email frequency** field.
+   3. Click **Save**.
+
+      ![Click Save. (4)](/images/intercom/10489271/image-61ee2fe3.png)
+
+      The **Endpoint health-check alert settings has been updated** successfully.
+
+      ![The Endpoint health-check alert settings has been updated successfully.](/images/intercom/10489271/image-4ce676af.png)
+
+3. Enter the **Server Name**.
+4. Enter the URL in the **Add URL that needs to be monitored** field.
+5. Click **Add**.
+
+   ![Click Add. (2)](/images/intercom/10489271/image-c936d88d.png)
+
+   The server is added successfully, and the DeviceLock endpoint template is configured.
+
+   ![The server is added successfully, and the DeviceLock endpoint template is configured.](/images/intercom/10489271/image-270d9d1b.png)
